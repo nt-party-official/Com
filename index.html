@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NT Tour</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #192444;
+      --text: #f3f6ff;
+      --muted: #9fb0d9;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 16, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--card) 0%, var(--card-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">NT TOUR</div>
+    <span class="badge">Tournament App</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>NT Tour টুর্নামেন্টে স্বাগতম</h1>
+      <p>এটি NT Tour-এর শুরুর ভার্সন। ধাপে ধাপে ম্যাচ, স্লট, রুলস এবং রেজিস্ট্রেশন যুক্ত করা হবে।</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">Format</span>
+          <h2>ম্যাচ ও স্কোয়াড</h2>
+          <p>এখানে ম্যাচ ফরম্যাট, স্লট এবং সময়সূচি দেখানো হবে।</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Rules</span>
+          <h2>টুর্নামেন্ট রুলস</h2>
+          <p>খেলার নিয়মাবলি ও পয়েন্ট বা নকআউট নিয়ম এখানে থাকবে।</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Registration</span>
+          <h2>টিম এন্ট্রি</h2>
+          <p>পরের ধাপে টিমের নাম ও তথ্য জমা দেওয়ার অপশন যুক্ত হবে।</p>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
