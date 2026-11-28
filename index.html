@@ -6,95 +6,106 @@
   <title>NT Tour — Esports Tournament</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #111827;
-      --surface-2: #172033;
-      --border: #1e293b;
+      --bg: #12091d;
+      --surface: #1e1030;
+      --surface-2: #27153d;
+      --topbar-bg: #0d0716;
+      --border: #3b1e5e;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #10b981;
+      --muted: #cbbbe0;
+      --accent: #f5b700;
+      --accent-2: #16a34a;
       --danger: #ef4444;
     }
+    body.light-mode {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --topbar-bg: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; min-height: 100vh; font-size: 15px; line-height: 1.5; transition: background 0.2s, color 0.2s; }
 
     /* Top Bar */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 14px; background: #0d1322; border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 30;
+      padding: 13px 15px; background: var(--topbar-bg); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30; gap: 8px; flex-wrap: wrap;
     }
     .user-box { display: flex; align-items: center; gap: 10px; }
     .avatar {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 14px;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #f5b700, #ea580c);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; color: #090c14; font-size: 15px;
     }
-    .welcome { font-size: 11px; color: var(--muted); }
-    .userid { font-size: 12px; font-weight: 700; color: #e2e8f0; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .welcome { font-size: 12px; color: var(--muted); }
+    .userid { font-size: 14px; font-weight: 800; color: var(--text); }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .pill {
-      background: var(--surface-2); border: 1px solid #f59e0b66; color: #fbbf24;
-      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid #f5b70077; color: #fbbf24;
+      padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
+    body.light-mode .pill { color: #92400e; }
     .bell-wrap { position: relative; }
     .badge {
       position: absolute; top: -5px; right: -4px; background: var(--danger); color: #fff;
-      font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
     }
 
     /* Container */
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
 
-    /* Hero Carousel (5 Slides) */
+    /* Hero Carousel */
     .hero {
-      background: linear-gradient(135deg, #1e1b4b, #31102f 55%, #7c2d12);
-      border: 1px solid #f59e0b55; border-radius: 16px; padding: 18px 16px;
+      background: linear-gradient(135deg, #1e1030, #3b1042 55%, #7c2d12);
+      border: 1px solid #f5b70066; border-radius: 16px; padding: 20px 18px;
     }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .hero-tag {
       display: inline-block; background: var(--accent); color: #090c14;
-      font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 6px;
+      font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 6px;
     }
-    .hero-step { font-size: 11px; color: #fde68a; font-weight: 700; }
-    .hero h1 { font-size: 20px; line-height: 1.3; font-weight: 900; color: #fff; }
-    .hero p { font-size: 13px; color: #e2e8f0; margin-top: 6px; line-height: 1.5; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hero-step { font-size: 13px; color: #fde68a; font-weight: 800; }
+    .hero h1 { font-size: 23px; line-height: 1.3; font-weight: 900; color: #fff; }
+    .hero p { font-size: 15px; color: #f1f5f9; margin-top: 8px; line-height: 1.55; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .mini-btn {
-      background: rgba(15, 23, 42, 0.78); color: #fbbf24; border: 1px solid #f59e0b66;
-      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(15, 23, 42, 0.82); color: #fbbf24; border: 1px solid #f5b70077;
+      padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #475569; cursor: pointer; }
-    .dot.active { width: 20px; border-radius: 999px; background: var(--accent); }
+    .dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; cursor: pointer; }
+    .dot.active { width: 22px; border-radius: 999px; background: var(--accent); }
 
     /* Support & Notice */
     .support-card {
-      background: var(--surface); border: 1.5px solid #f59e0b88; border-radius: 14px;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1.5px solid #f5b70088; border-radius: 14px;
+      padding: 14px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .support-left { display: flex; align-items: center; gap: 10px; }
+    .support-left { display: flex; align-items: center; gap: 12px; }
     .support-icon {
-      width: 38px; height: 38px; border-radius: 50%; background: #f59e0b22;
-      color: #fbbf24; display: flex; align-items: center; justify-content: center; font-weight: 800;
+      width: 42px; height: 42px; border-radius: 50%; background: #f5b70022;
+      color: #fbbf24; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
     }
-    .support-title { font-size: 14px; font-weight: 800; }
-    .support-sub { font-size: 12px; color: #34d399; }
+    .support-title { font-size: 16px; font-weight: 900; }
+    .support-sub { font-size: 13px; color: #16a34a; font-weight: 800; }
     .contact-btn {
       background: var(--accent); color: #090c14; border: none; border-radius: 999px;
-      padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      padding: 9px 16px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap;
     }
     .notice-bar {
-      background: #172554; border: 1px solid #3b82f655; border-radius: 12px;
-      padding: 10px 12px; display: flex; align-items: center; gap: 10px; font-size: 12px;
+      background: var(--surface-2); border: 1px solid #f5b70066; border-radius: 12px;
+      padding: 12px 14px; display: flex; align-items: center; gap: 12px; font-size: 14px;
     }
-    .notice-badge { font-size: 10px; font-weight: 900; color: #93c5fd; text-transform: uppercase; }
+    .notice-badge { font-size: 12px; font-weight: 900; color: #fbbf24; text-transform: uppercase; }
 
     /* Grid & Cards */
-    .section-title { font-size: 14px; font-weight: 900; letter-spacing: 0.4px; margin-bottom: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .section-title { font-size: 17px; font-weight: 900; letter-spacing: 0.4px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
     .mode-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; cursor: pointer; transition: transform 0.14s, border-color 0.14s;
@@ -102,7 +113,7 @@
     .mode-card:hover { border-color: var(--accent); }
     .mode-card:active { transform: scale(0.98); }
     .thumb {
-      height: 112px; padding: 10px; position: relative;
+      height: 120px; padding: 12px; position: relative;
       display: flex; flex-direction: column; justify-content: flex-end;
       background: linear-gradient(135deg, #450a0a, #9a3412 60%, #f59e0b);
     }
@@ -111,33 +122,33 @@
     .thumb.t3 { background: linear-gradient(135deg, #172554, #1e3a8a 65%, #38bdf8); }
     .thumb.t4 { background: linear-gradient(135deg, #064e3b, #047857 65%, #34d399); }
     .mode-pill {
-      position: absolute; top: 8px; right: 8px; background: #e11d48; color: #fff;
-      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      position: absolute; top: 9px; right: 9px; background: #16a34a; color: #fff;
+      font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
     }
-    .thumb-title { font-size: 15px; font-weight: 900; color: #fff; text-shadow: 0 2px 8px #000; line-height: 1.15; }
-    .card-body { padding: 10px 12px; }
-    .card-name { font-size: 13px; font-weight: 800; }
-    .card-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .thumb-title { font-size: 16px; font-weight: 900; color: #fff; text-shadow: 0 2px 8px #000; line-height: 1.2; }
+    .card-body { padding: 12px; }
+    .card-name { font-size: 15px; font-weight: 800; }
+    .card-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
     /* Sub-pages / Panels */
-    .view { display: none; flex-direction: column; gap: 12px; }
+    .view { display: none; flex-direction: column; gap: 14px; }
     .view.active { display: flex; }
     .sub-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
     }
     .back-btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .sub-title { font-size: 14px; font-weight: 800; }
+    .sub-title { font-size: 16px; font-weight: 900; }
 
     /* Filter Chips */
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
       background: #cbd5e1; color: #0f172a; border: none; border-radius: 10px;
-      padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      padding: 8px 14px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .chip.active { background: var(--accent); color: #090c14; }
 
@@ -146,102 +157,102 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column;
     }
-    .m-top { padding: 12px; display: flex; gap: 10px; align-items: flex-start; position: relative; }
+    .m-top { padding: 14px; display: flex; gap: 12px; align-items: flex-start; position: relative; }
     .m-sq {
-      width: 56px; height: 56px; border-radius: 10px; background: #1e293b;
+      width: 60px; height: 60px; border-radius: 10px; background: var(--surface-2);
       display: flex; align-items: center; justify-content: center; font-weight: 900;
-      font-size: 11px; text-align: center; padding: 4px; flex-shrink: 0; color: #fbbf24;
+      font-size: 12px; text-align: center; padding: 4px; flex-shrink: 0; color: #fbbf24;
     }
     .m-id {
       position: absolute; top: 0; right: 0; background: #16a34a; color: #fff;
-      font-size: 11px; font-weight: 800; padding: 3px 10px; border-bottom-left-radius: 10px;
+      font-size: 12px; font-weight: 900; padding: 4px 11px; border-bottom-left-radius: 10px;
     }
-    .m-title { font-size: 13px; font-weight: 800; padding-right: 60px; line-height: 1.35; }
-    .m-time { font-size: 11px; color: #fb923c; margin-top: 4px; font-weight: 600; }
+    .m-title { font-size: 15px; font-weight: 900; padding-right: 68px; line-height: 1.35; }
+    .m-time { font-size: 13px; color: #fb923c; margin-top: 4px; font-weight: 700; }
     .m-stats {
       display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
-      padding: 8px 12px; border-top: 1px solid #1e293b44; border-bottom: 1px solid #1e293b44;
-      font-size: 12px;
+      padding: 10px 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      font-size: 14px;
     }
-    .m-stats small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; }
-    .m-stats strong { font-size: 13px; margin-top: 2px; display: block; }
+    .m-stats small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .m-stats strong { font-size: 15px; margin-top: 3px; display: block; }
     .m-meta-row {
-      display: flex; justify-content: space-between; padding: 7px 14px;
-      font-size: 11px; color: var(--muted);
+      display: flex; justify-content: space-between; padding: 8px 14px;
+      font-size: 13px; color: var(--muted);
     }
     .m-slot-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 4px 12px 10px;
+      padding: 6px 14px 12px;
     }
     .prog-wrap { flex: 1; }
-    .prog-bar { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); }
-    .prog-txt { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; }
+    .prog-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 5px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #f5b700, #ea580c); }
+    .prog-txt { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
     .join-btn {
-      background: linear-gradient(90deg, #10b981, #06b6d4); color: #052e16;
-      border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 900; cursor: pointer;
+      background: linear-gradient(90deg, #16a34a, #22c55e); color: #fff;
+      border: none; border-radius: 10px; padding: 10px 20px; font-size: 14px; font-weight: 900; cursor: pointer;
     }
     .join-btn.full {
       background: linear-gradient(90deg, #f97316, #ea580c); color: #fff; cursor: not-allowed;
     }
     .m-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 10px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px 12px;
     }
     .sec-btn {
-      background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border);
-      border-radius: 9px; padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .timer-bar {
       background: linear-gradient(90deg, #f43f5e, #e11d48); color: #fff;
-      text-align: center; padding: 7px; font-size: 12px; font-weight: 800; letter-spacing: 0.4px;
+      text-align: center; padding: 8px; font-size: 13px; font-weight: 900; letter-spacing: 0.4px;
     }
 
     /* Profile & Wallet */
     .box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
     }
     .menu-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px; border-bottom: 1px solid #1e293b88; cursor: pointer; font-size: 13px; font-weight: 700;
+      padding: 14px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 15px; font-weight: 800;
     }
     .menu-row:last-child { border-bottom: none; }
     .btn-gold {
       width: 100%; background: var(--accent); color: #090c14; border: none;
-      border-radius: 10px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer;
+      border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 900; cursor: pointer;
     }
     .btn-green {
-      background: #16a34a; color: #fff; border: none; border-radius: 8px;
-      padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
+      background: #16a34a; color: #fff; border: none; border-radius: 9px;
+      padding: 9px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .btn-blue {
-      background: #2563eb; color: #fff; border: none; border-radius: 8px;
-      padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
+      background: #2563eb; color: #fff; border: none; border-radius: 9px;
+      padding: 9px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
     input, select, textarea {
       width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 9px 11px; font-size: 13px; margin-top: 6px;
+      border-radius: 10px; padding: 11px 12px; font-size: 15px; margin-top: 6px;
     }
 
-    /* Floating Support Button (Bottom Right) */
+    /* Floating Support Button */
     .float-support {
-      position: fixed; right: 14px; bottom: 76px; z-index: 35;
+      position: fixed; right: 14px; bottom: 82px; z-index: 35;
       background: #4f46e5; color: #fff; border: 2px solid #fbbf24;
-      border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800;
+      border-radius: 999px; padding: 10px 15px; font-size: 13px; font-weight: 900;
       box-shadow: 0 6px 18px rgba(0,0,0,0.45); cursor: pointer;
       display: flex; align-items: center; gap: 6px;
     }
 
     /* Bottom Nav */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #0d1322;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--topbar-bg);
       border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 0 10px; z-index: 30;
+      padding: 9px 0 11px; z-index: 30;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted); display: flex;
-      flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
+      flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .nav-btn.active { color: #fbbf24; }
+    .nav-btn.active { color: #f5b700; }
 
     /* Modal */
     .modal-bg {
@@ -250,11 +261,11 @@
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      background: var(--surface); border: 1px solid #f59e0b77; border-radius: 16px;
-      max-width: 440px; width: 100%; overflow: hidden; max-height: 85vh; display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid #f5b70077; border-radius: 16px;
+      max-width: 460px; width: 100%; overflow: hidden; max-height: 86vh; display: flex; flex-direction: column;
     }
-    .modal-head { background: var(--accent); color: #090c14; padding: 12px 14px; font-weight: 900; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: 14px; overflow-y: auto; font-size: 13px; line-height: 1.6; }
+    .modal-head { background: var(--accent); color: #090c14; padding: 13px 16px; font-weight: 900; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 16px; overflow-y: auto; font-size: 15px; line-height: 1.65; }
   </style>
 </head>
 <body>
@@ -269,6 +280,7 @@
       </div>
     </div>
     <div class="top-actions">
+      <button class="pill" id="themeToggleBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
       <button class="pill" onclick="openView('view-admin')">🛠️ Admin</button>
       <div class="bell-wrap">
         <button class="pill" onclick="openView('view-notif')">🔔</button>
@@ -281,7 +293,6 @@
   <main class="container">
     <!-- HOME / PLAY VIEW -->
     <section id="view-play" class="view active">
-      <!-- 5 Slides Hero -->
       <div class="hero">
         <div class="hero-top">
           <span class="hero-tag">NT TOUR</span>
@@ -290,41 +301,38 @@
         <h1 id="slideTitle">কিভাবে ফ্রি ম্যাচে জয়েন করবেন</h1>
         <p id="slideDesc">ধাপ ১: ফ্রি ম্যাচ কার্ডে গিয়ে পছন্দের ম্যাচ সিলেক্ট করে Join বাটনে চাপুন।</p>
         <div class="hero-btns">
-          <button class="mini-btn" onclick="openModeList('free')">🎮 ফ্রি ম্যাচ দেখুন</button>
-          <button class="mini-btn" onclick="openModal('টেলিগ্রাম চ্যানেল', 'ফ্রি ম্যাচ ও কাস্টম রুম আইডি-পাসওয়ার্ডের আপডেট পেতে অবশ্যই আমাদের টেলিগ্রাম চ্যানেলে জয়েন থাকুন।')">📣 টেলিগ্রামে জয়েন থাকুন</button>
+          <button class="mini-btn" onclick="openModeList('free_giveaway')">🎁 ফ্রি গিভঅওয়ে (৪:০০ PM)</button>
+          <button class="mini-btn" onclick="openModeList('taka1_giveaway')">🪙 ১ টাকা গিভঅওয়ে</button>
         </div>
         <div class="dots" id="slideDots"></div>
       </div>
 
-      <!-- Support Card -->
       <div class="support-card">
         <div class="support-left">
           <div class="support-icon">🎧</div>
           <div>
             <div class="support-title">কোনো সাহায্য দরকার?</div>
-            <div class="support-sub">● ২৪/৭ কাস্টমার সাপোর্ট</div>
+            <div class="support-sub">● ২৪/৭ কাস্টমার সাপোর্ট (00000000000)</div>
           </div>
         </div>
         <button class="contact-btn" onclick="openSupportModal()">যোগাযোগ ›</button>
       </div>
 
-      <!-- Notice Bar -->
       <div class="notice-bar">
         <div>📢</div>
         <div>
           <div class="notice-badge">NT TOUR NOTICE</div>
-          <div>গেমের সঠিক নাম দিয়ে জয়েন করুন এবং রুম আইডি-পাসওয়ার্ডের জন্য টেলিগ্রাম ও Room Details চেক করুন।</div>
+          <div>প্রতিদিন সকাল ১০:০০ AM থেকে ম্যাচ শুরু (বিরতি: ১–২টা, ৪–৫টা, ৭–৮টা)। সাপ্তাহিক Giveaway বিকাল ৪:০০টায়।</div>
         </div>
       </div>
 
-      <!-- Free Fire Modes Grid -->
       <div>
-        <div class="section-title">FREE FIRE</div>
+        <div class="section-title">FREE FIRE — ALL MODES</div>
         <div class="grid" id="modeGrid"></div>
       </div>
     </section>
 
-    <!-- MODE MATCH LIST VIEW (10 Matches per Mode) -->
+    <!-- MODE MATCH LIST VIEW -->
     <section id="view-mode-list" class="view">
       <div class="sub-header">
         <button class="back-btn" onclick="openView('view-play')">‹ ফিরে যান</button>
@@ -338,7 +346,7 @@
     <section id="view-matches" class="view">
       <div class="sub-header">
         <div class="sub-title">MY MATCHES</div>
-        <span style="font-size:12px; color:#fbbf24; font-weight:700;" id="joinedCountText">0 Joined</span>
+        <span style="font-size:14px; color:#fbbf24; font-weight:800;" id="joinedCountText">0 Joined</span>
       </div>
       <div id="myMatchesList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </section>
@@ -347,7 +355,7 @@
     <section id="view-results" class="view">
       <div class="sub-header">
         <div class="sub-title">RESULTS</div>
-        <span style="font-size:11px; color:var(--muted);">সব মোডের রেজাল্ট</span>
+        <span style="font-size:13px; color:var(--muted);">সব মোডের রেজাল্ট</span>
       </div>
       <div class="chips" id="resultChips"></div>
       <div id="resultsList" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -356,13 +364,13 @@
     <!-- PROFILE VIEW -->
     <section id="view-profile" class="view">
       <div class="box" style="text-align:center;">
-        <div class="avatar" style="width:62px; height:62px; margin:0 auto 8px; font-size:20px;">NT</div>
-        <div style="font-size:16px; font-weight:900;" id="profName">saim2015</div>
-        <div style="font-size:12px; color:var(--muted); margin-top:2px;">NT ID: #285650</div>
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12px;">
-          <div><strong style="font-size:15px;">49</strong><br><small style="color:var(--muted);">Match Played</small></div>
-          <div><strong style="font-size:15px; color:#fbbf24;">BDT <span id="profBal">0</span></strong><br><small style="color:var(--muted);">Balance</small></div>
-          <div><strong style="font-size:15px; color:#34d399;">750</strong><br><small style="color:var(--muted);">Won</small></div>
+        <div class="avatar" style="width:66px; height:66px; margin:0 auto 10px; font-size:22px;">NT</div>
+        <div style="font-size:18px; font-weight:900;" id="profName">saim2015</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:2px;">NT ID: #285650</div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:13px;">
+          <div><strong style="font-size:16px;">49</strong><br><small style="color:var(--muted);">Match Played</small></div>
+          <div><strong style="font-size:16px; color:#fbbf24;">BDT <span id="profBal">0</span></strong><br><small style="color:var(--muted);">Balance</small></div>
+          <div><strong style="font-size:16px; color:#16a34a;">750</strong><br><small style="color:var(--muted);">Won</small></div>
         </div>
       </div>
 
@@ -386,17 +394,17 @@
         <div class="sub-title">NT TOUR WALLET</div>
         <button class="back-btn" onclick="openView('view-history')">History</button>
       </div>
-      <div class="box" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="box" style="display:flex; flex-direction:column; gap:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div><small style="color:var(--muted);">TOTAL CASH BALANCE</small><div style="font-size:20px; font-weight:900;">BDT <span id="wTotal">0</span></div></div>
+          <div><small style="color:var(--muted);">TOTAL CASH BALANCE</small><div style="font-size:22px; font-weight:900;">BDT <span id="wTotal">0</span></div></div>
           <button class="back-btn" onclick="openView('view-history')">View Transaction History ›</button>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
-          <div><small style="color:var(--muted);">WINNING CASH BALANCE</small><div style="font-size:17px; font-weight:800; color:#34d399;">BDT <span id="wWin">0</span></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
+          <div><small style="color:var(--muted);">WINNING CASH BALANCE</small><div style="font-size:18px; font-weight:800; color:#16a34a;">BDT <span id="wWin">0</span></div></div>
           <button class="btn-green" onclick="openView('view-withdraw')">WITHDRAW</button>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
-          <div><small style="color:var(--muted);">DEPOSIT CASH</small><div style="font-size:17px; font-weight:800; color:#60a5fa;">BDT <span id="wDep">0</span></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
+          <div><small style="color:var(--muted);">DEPOSIT CASH</small><div style="font-size:18px; font-weight:800; color:#60a5fa;">BDT <span id="wDep">0</span></div></div>
           <button class="btn-blue" onclick="quickAddMoney()">+ ADD MORE</button>
         </div>
       </div>
@@ -409,29 +417,29 @@
         <div class="sub-title">Withdraw Money</div>
         <span></span>
       </div>
-      <div class="box" style="background:linear-gradient(135deg,#0f172a,#0369a1);">
+      <div class="box" style="background:linear-gradient(135deg,#0f172a,#0369a1); color:#fff;">
         <small>NT Tour WALLET</small>
-        <div style="font-size:24px; font-weight:900; margin-top:4px;">BDT <span id="wdBal">0</span></div>
-        <small style="opacity:0.85;">Available Balance</small>
+        <div style="font-size:25px; font-weight:900; margin-top:4px;">BDT <span id="wdBal">0</span></div>
+        <small style="opacity:0.9;">Available Balance • Support: 00000000000</small>
       </div>
-      <div class="box" style="background:#065f46;">
-        <div style="font-weight:800; font-size:13px;">ⓘ আজকের উইথড্র লিমিট</div>
+      <div class="box" style="background:#065f46; color:#fff;">
+        <div style="font-weight:800; font-size:14px;">ⓘ আজকের উইথড্র লিমিট</div>
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; text-align:center;">
           <div style="background:rgba(0,0,0,0.2); padding:8px; border-radius:8px;"><strong>1</strong><br><small>বাকি</small></div>
           <div style="background:rgba(0,0,0,0.2); padding:8px; border-radius:8px;"><strong id="wdUsed">0</strong><br><small>ব্যবহৃত</small></div>
           <div style="background:rgba(0,0,0,0.2); padding:8px; border-radius:8px;"><strong>1</strong><br><small>প্রতিদিন</small></div>
         </div>
       </div>
-      <div class="box" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="font-weight:800; font-size:13px;">Select Payment Method</div>
+      <div class="box" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="font-weight:800; font-size:15px;">Select Payment Method</div>
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
-          <button class="sec-btn" id="pm-bKash" onclick="selectPm('bKash')">bKash</button>
-          <button class="sec-btn" id="pm-Nagad" onclick="selectPm('Nagad')">Nagad</button>
-          <button class="sec-btn" id="pm-Rocket" onclick="selectPm('Rocket')">Rocket</button>
+          <button class="sec-btn" id="pm-bKash" onclick="selectPm('bKash')">bKash (00000000000)</button>
+          <button class="sec-btn" id="pm-Nagad" onclick="selectPm('Nagad')">Nagad (00000000000)</button>
+          <button class="sec-btn" id="pm-Rocket" onclick="selectPm('Rocket')">Rocket (00000000000)</button>
         </div>
-        <label style="font-size:12px; color:var(--muted);">Mobile Number</label>
-        <input type="tel" id="wdPhone" placeholder="01XXXXXXXXX" />
-        <label style="font-size:12px; color:var(--muted);">Amount to Withdraw</label>
+        <label style="font-size:14px; color:var(--muted);">Mobile Number</label>
+        <input type="tel" id="wdPhone" value="00000000000" placeholder="00000000000" />
+        <label style="font-size:14px; color:var(--muted);">Amount to Withdraw</label>
         <input type="number" id="wdAmount" placeholder="টাকার পরিমাণ লিখুন" />
         <button class="btn-gold" onclick="submitWithdraw()">Request Withdrawal</button>
       </div>
@@ -460,10 +468,10 @@
         <span></span>
       </div>
       <div class="box">
-        <div style="font-weight:900; font-size:15px;">saim2015</div>
-        <div style="font-size:12px; color:#fbbf24;">NT ID #285650</div>
-        <div style="margin-top:10px; font-size:13px;">Email: <strong>saimrishad5@gmail.com</strong></div>
-        <div style="margin-top:4px; font-size:13px;">Mobile: <strong>01752298951</strong></div>
+        <div style="font-weight:900; font-size:16px;">saim2015</div>
+        <div style="font-size:13px; color:#fbbf24;">NT ID #285650</div>
+        <div style="margin-top:10px; font-size:14px;">Email: <strong>saimrishad5@gmail.com</strong></div>
+        <div style="margin-top:4px; font-size:14px;">Mobile: <strong>00000000000</strong></div>
       </div>
       <div class="box" style="display:flex; flex-direction:column; gap:8px;">
         <div style="font-weight:800;">Change password</div>
@@ -518,19 +526,8 @@
         <span></span>
       </div>
       <div class="box" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="font-weight:800; font-size:14px;">নতুন ম্যাচ লিস্টে যোগ করুন</div>
-        <select id="admMode">
-          <option value="br_duo">BR DUO MATCH</option>
-          <option value="br_solo">BR SOLO MATCH</option>
-          <option value="br_squad">BR SQUAD SURVIVAL</option>
-          <option value="lw_head">LW HEAD HOST</option>
-          <option value="lone_wolf">LONE WOLF</option>
-          <option value="loss_win">LOST TO WIN</option>
-          <option value="cs_squad">CLASH SQUAD</option>
-          <option value="cs_1v2">CS 1v1...2v2</option>
-          <option value="special_1tk">1 TAKA SPECIAL MODE</option>
-          <option value="free">FREE MATCH GIVEAWAY</option>
-        </select>
+        <div style="font-weight:800; font-size:15px;">নতুন ম্যাচ লিস্টে যোগ করুন</div>
+        <select id="admMode"></select>
         <input type="text" id="admTitle" placeholder="ম্যাচের নাম (যেমন: NT CUSTOM MATCH)" />
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
           <input type="number" id="admPrize" placeholder="Win Prize" value="400" />
@@ -540,15 +537,15 @@
         <button class="btn-gold" onclick="addAdminMatch()">+ ম্যাচ যুক্ত করুন</button>
       </div>
       <div class="box" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="font-weight:800; font-size:14px;">টেস্ট ব্যালেন্স অ্যাড / সেট করুন</div>
+        <div style="font-weight:800; font-size:15px;">টেস্ট ব্যালেন্স অ্যাড / সেট করুন</div>
         <input type="number" id="admBalInput" placeholder="নতুন ব্যালেন্স (BDT)" value="100" />
         <button class="btn-blue" onclick="setAdminBalance()">ব্যালেন্স আপডেট করুন</button>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Right Floating Support Button -->
-  <button class="float-support" onclick="openSupportModal()">🎧 সাপোর্ট</button>
+  <!-- Floating Support Button -->
+  <button class="float-support" onclick="openSupportModal()">🎧 সাপোর্ট (00000000000)</button>
 
   <!-- Bottom Navigation -->
   <nav class="bottom-nav">
@@ -571,94 +568,166 @@
     <div class="modal-box">
       <div class="modal-head">
         <span id="modalTitle">তথ্য</span>
-        <button style="background:#090c14; color:#fff; border:none; border-radius:6px; padding:3px 9px; font-weight:800; cursor:pointer;" onclick="closeModal()">✕</button>
+        <button style="background:#090c14; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-weight:800; cursor:pointer;" onclick="closeModal()">✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
   <script>
+    const TOURNAMENT_CONFIG = {
+      theme: {
+        default: "dark",
+        labels: { on: "ডার্ক", off: "লাইট" },
+      },
+      serialStart: 1001,
+      payoutRules: {
+        killRate: 5,
+        maxKillCapAmount: 30,
+        cs1v1Cycle: [
+          { entry: 30, win: 50 },
+          { entry: 50, win: 80 },
+        ],
+        cs2v2Cycle: [
+          { entry: 30, win: 100 },
+          { entry: 50, win: 180 },
+        ],
+        cs4v4HeadshotCycle: [
+          { entry: 30, win: 200 },
+          { entry: 50, win: 320 },
+        ],
+      },
+    };
+
+    function calculatePayout({ kills = 0, positionPrize = 0 }) {
+      const displayedKills = Math.max(0, kills);
+      const killPayout = Math.min(
+        displayedKills * TOURNAMENT_CONFIG.payoutRules.killRate,
+        TOURNAMENT_CONFIG.payoutRules.maxKillCapAmount
+      );
+      return {
+        displayedKills,
+        killPayout,
+        totalPayout: Number(positionPrize || 0) + killPayout,
+      };
+    }
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("light-mode", !isDark);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = isDark
+          ? `🌙 ${TOURNAMENT_CONFIG.theme.labels.on}`
+          : `☀️ ${TOURNAMENT_CONFIG.theme.labels.off}`;
+      }
+    }
+
+    let isDarkTheme = TOURNAMENT_CONFIG.theme.default === "dark";
+    function toggleTheme() {
+      isDarkTheme = !isDarkTheme;
+      applyTheme(isDarkTheme);
+    }
+
     const state = {
       balance: 0,
       selectedPm: "bKash",
-      currentModeKey: "br_duo",
+      currentModeKey: "br_solo",
       joinedMatches: [],
       slides: [
-        { title: "কিভাবে ফ্রি ম্যাচে জয়েন করবেন", desc: "ধাপ ১: ফ্রি ম্যাচ কার্ডে গিয়ে পছন্দের ম্যাচ সিলেক্ট করে Join বাটনে চাপুন।" },
-        { title: "ফ্রি ম্যাচে জয়েন করতে টেলিগ্রামে জয়েন থাকুন", desc: "ধাপ ২: ফ্রি ম্যাচ ও কাস্টম রুম আইডি-পাসওয়ার্ডের আপডেট আমাদের টেলিগ্রাম চ্যানেলে দেওয়া হয়—অবশ্যই জয়েন থাকুন।" },
-        { title: "সঠিক গেম নেম ও রুম আইডি নিয়ম", desc: "ধাপ ৩: গেমের আসল নাম দিয়ে জয়েন করবেন। ম্যাচ শুরুর কয়েক মিনিট আগে রুম আইডি ও পাসওয়ার্ড পাবেন।" },
-        { title: "প্রাইজ পুল ও কিল রিওয়ার্ড বুঝে নিন", desc: "ধাপ ৪: প্রতিটি ম্যাচ কার্ডের Prize Pool ও Per Kill অনুযায়ী উইনিংস যুক্ত হবে।" },
-        { title: "সহজ উইথড্র ও ২৪/৭ NT Tour সাপোর্ট", desc: "ধাপ ৫: উইনিং ব্যালেন্স থেকে বিকাশ, নগদ বা রকেটে উইথড্র রিকোয়েস্ট দিন; যেকোনো প্রয়োজনে সাপোর্টে যোগাযোগ করুন।" }
+        { title: "কিভাবে ফ্রি ও ১ টাকার গিভঅওয়েতে জয়েন করবেন", desc: "ধাপ ১: পছন্দের মোড সিলেক্ট করে প্লেয়ারের নাম ও UID দিয়ে Join বাটনে চাপুন।" },
+        { title: "ফ্রি গিভঅওয়ে সময়সূচি (বিকাল ৪:০০টা)", desc: "ধাপ ২: সাপ্তাহিক ফ্রি গিভঅওয়ে ম্যাচ বিকাল ৪:০০টায় অনুষ্ঠিত হবে। টেলিগ্রাম চ্যানেলে জয়েন থাকুন।" },
+        { title: "সঠিক গেম নেম ও UID নিয়ম", desc: "ধাপ ৩: জয়েন করার সময় প্রতিটি প্লেয়ারের সঠিক নাম ও UID দিতে হবে। ডুও/স্কোয়াডে সব প্লেয়ারের তথ্য দিন।" },
+        { title: "প্রাইজ পুল ও কিল রিওয়ার্ড নিয়ম", desc: "ধাপ ৪: প্রতি কিলে ৫ টাকা (সর্বোচ্চ ৬ কিল = ৩০ টাকা ক্যাপ) + পজিশন প্রাইজ যুক্ত হয়ে মোট হিসাব হবে।" },
+        { title: "সাপোর্ট ও উইথড্র তথ্য", desc: "ধাপ ৫: সাপোর্ট নম্বর এখন 00000000000 সেট করা আছে; উইনিং ব্যালেন্স থেকে উইথড্র দিন।" }
       ],
       modes: [
-        { key: "br_duo", name: "BR DUO MATCH", badge: "BR", tClass: "" },
-        { key: "br_solo", name: "BR SOLO MATCH", badge: "BR", tClass: "t1" },
-        { key: "br_squad", name: "BR SQUAD SURVIVAL", badge: "BSS", tClass: "t2" },
-        { key: "lw_head", name: "LW HEAD HOST", badge: "HEADSHOT", tClass: "t3" },
-        { key: "lone_wolf", name: "LONE WOLF", badge: "LW", tClass: "t4" },
-        { key: "loss_win", name: "LOST TO WIN", badge: "LTW", tClass: "t1" },
-        { key: "cs_squad", name: "CLASH SQUAD", badge: "CS", tClass: "t2" },
-        { key: "cs_1v2", name: "CS 1v1...2v2", badge: "CS", tClass: "t3" },
-        { key: "special_1tk", name: "1 TAKA SPECIAL MODE", badge: "1 TK", tClass: "t4" },
-        { key: "free", name: "FREE MATCH GIVEAWAY", badge: "FREE", tClass: "t1" }
+        { key: "br_solo", name: "BR SOLO MATCH", badge: "BR", tClass: "t1", playersCount: 1 },
+        { key: "br_duo", name: "BR DUO MATCH", badge: "BR", tClass: "", playersCount: 2 },
+        { key: "br_squad", name: "BR SQUAD SURVIVAL", badge: "BSS", tClass: "t2", playersCount: 4 },
+        { key: "lw_normal", name: "LONE WOLF NORMAL", badge: "LW", tClass: "t4", playersCount: 1 },
+        { key: "lw_head", name: "LW HEADSHOT", badge: "HEADSHOT", tClass: "t3", playersCount: 2 },
+        { key: "loss_win", name: "LONE WOLF LOSS TO WIN", badge: "LTW", tClass: "t1", playersCount: 1 },
+        { key: "cs_1v1", name: "CS 1v1", badge: "CS", tClass: "t3", playersCount: 1 },
+        { key: "cs_2v2", name: "CS 2v2", badge: "CS", tClass: "t2", playersCount: 2 },
+        { key: "cs_4v4_hs", name: "CS 4v4 HEADSHOT", badge: "CS HS", tClass: "t4", playersCount: 4 },
+        { key: "taka1_giveaway", name: "1 TAKA GIVEAWAY", badge: "1 TK", tClass: "t1", playersCount: 1 },
+        { key: "free_giveaway", name: "FREE MATCH GIVEAWAY", badge: "FREE", tClass: "t2", playersCount: 1 }
       ],
       matchesByMode: {},
       history: {
-        add: [
-          { amt: "TK 20", date: "30-10-2026 2:41:04 PM", via: "bKash", status: "+ credited" },
-          { amt: "TK 20", date: "25-10-2026 8:49:43 PM", via: "bKash", status: "+ credited" },
-          { amt: "TK 35", date: "27-08-2026 2:04:40 PM", via: "bKash", status: "+ credited" }
-        ],
-        entry: [
-          { amt: "TK 20", date: "05-11-2026 3:25:19 PM", via: "MatchEntry", status: "- debited" },
-          { amt: "TK 10", date: "04-09-2026 7:17:10 PM", via: "MatchEntry", status: "- debited" }
-        ],
+        add: [{ amt: "TK 20", date: "30-10-2026 2:41:04 PM", via: "bKash (00000000000)", status: "+ credited" }],
+        entry: [],
         wd: []
       },
       rulesMap: {
-        "BR DUO MATCH": "১. গেমের আসল নাম দিয়ে জয়েন করবেন।\n২. স্নাইপার, ডাবল ভেক্টর, কর্ড, গাড়ি, আইরিস ও ফিমেল ক্যারেক্টার নিষিদ্ধ।\n৩. রুম আইডি-পাসওয়ার্ড ম্যাচের ৪-৫ মিনিট আগে দেওয়া হবে।\n৪. হ্যাক/প্যানেল ব্যবহার করলে ব্যান করা হবে।",
-        "BR SOLO MATCH": "১. সোলো ম্যাচের সব নিয়ম বাধ্যতামূলক।\n২. সময়মতো রুমে ঢুকতে না পারলে রিফান্ড নেই।\n৩. রুম আইডি-পাসওয়ার্ড অন্যদের সাথে শেয়ার করা যাবে না।",
-        "BR SQUAD SURVIVAL": "১. Position System অনুযায়ী পুরস্কার দেওয়া হবে।\n২. স্কোয়াডের সঠিক নাম দিয়ে রেজিস্ট্রেশন করতে হবে।\n৩. হ্যাক বা গ্লিচ ব্যবহার করলে স্থায়ী ব্যান।",
-        "LW HEAD HOST": "১. শুধুমাত্র হেডশটে ড্যামেজ দিতে হবে।\n২. আইডি লেভেল কমপক্ষে ৫০ হতে হবে।\n৩. নির্ধারিত সময়ের মধ্যে না ঢুকলে রিফান্ড নেই।",
-        "LONE WOLF": "১. লোন ওল্ফ ম্যাচের নিয়ম অনুযায়ী খেলতে হবে।\n২. ম্যাচ শেষে রেজাল্ট ও রিওয়ার্ড নির্ধারিত সময়ে দেওয়া হবে।",
-        "LOST TO WIN": "১. যে আগে ৫টি রাউন্ড হারবে সেই জয়ী।\n২. গেম আইডি সঠিকভাবে মিলিয়ে জয়েন করতে হবে।",
-        "CLASH SQUAD": "১. ছাদের ওপর ওঠা বা নিষিদ্ধ গান ব্যবহার করলে রিওয়ার্ড বাতিল।\n২. রুম আইডি-পাসওয়ার্ড নির্ধারিত সময়ে দেওয়া হবে।",
-        "CS 1v1...2v2": "১. রেজিস্ট্রেশন ক্রমানুসারে টিম/প্লেয়ার ম্যাচ খেলবে।\n২. নিয়ম ভঙ্গ করলে রিওয়ার্ড দেওয়া হবে না।",
-        "1 TAKA SPECIAL MODE": "১. লিমিটেড স্লট—আগে আসলে আগে পাবেন।\n২. এন্ট্রি ১ টাকা, বিশেষ প্রাইজ পুল প্রযোজ্য।",
-        "FREE MATCH GIVEAWAY": "১. ফ্রি ম্যাচে জয়েন করতে অবশ্যই টেলিগ্রাম চ্যানেলে জয়েন থাকুন।\n২. রুম আইডি ও পাসওয়ার্ড টেলিগ্রামে ঘোষণা করা হবে।"
+        "BR SOLO MATCH": "১. সোলো ম্যাচের সঠিক নাম ও UID দিয়ে জয়েন করতে হবে।\n২. প্রতি কিলে ৫ টাকা (সর্বোচ্চ ৬ কিল = ৩০ টাকা ক্যাপ) ও পজিশন প্রাইজ প্রযোজ্য।\n৩. হ্যাক/প্যানেল বা নিষিদ্ধ আইটেম ব্যবহার করলে সাথে সাথে ব্যান।",
+        "BR DUO MATCH": "১. ডুওয়ের উভয় প্লেয়ারের সঠিক নাম ও UID দিয়ে রেজিস্ট্রেশন করতে হবে।\n২. টিমের প্রাইজ রেজিস্ট্রেশনকারীর অ্যাকাউন্টে জমা হবে।\n৩. রুম আইডি-পাসওয়ার্ড অন্যদের সাথে শেয়ার করা যাবে না।",
+        "BR SQUAD SURVIVAL": "১. স্কোয়াডের ৪ জন প্লেয়ারের সঠিক নাম ও UID দিতে হবে।\n২. পজিশন প্রাইজ + কিল প্রাইজ (সর্বোচ্চ ৩০ টাকা ক্যাপ) যোগ হবে।\n৩. সময়মতো রুমে না ঢুকলে রিফান্ড নেই।",
+        "LONE WOLF NORMAL": "১. নির্ধারিত নিয়মে Lone Wolf Normal ম্যাচ খেলতে হবে।\n২. সঠিক নাম ও UID দিয়ে জয়েন বাধ্যতামূলক।\n৩. ম্যাচ শেষে রেজাল্ট ট্যাবে ফলাফল প্রকাশ করা হবে।",
+        "LW HEADSHOT": "১. শুধুমাত্র হেডশটে ড্যামেজ দিতে হবে।\n২. বডি শট বা নিয়ম ভাঙলে রাউন্ড/ম্যাচ বাতিল হতে পারে।\n৩. সঠিক নাম ও UID দিয়ে জয়েন করতে হবে।",
+        "LONE WOLF LOSS TO WIN": "১. Loss-to-Win নিয়ম অনুযায়ী শর্ত পূরণ করলে জয়ী গণ্য হবে।\n২. সঠিক নাম ও UID দিয়ে জয়েন করতে হবে।\n৩. প্রতারণা করলে রিওয়ার্ড বাতিল।",
+        "CS 1v1": "১. ৩০ টাকা এন্ট্রিতে ৫০ টাকা এবং ৫০ টাকা এন্ট্রিতে ৮০ টাকা উইনিং প্রাইজ।\n২. সঠিক নাম ও UID দিয়ে জয়েন করতে হবে।\n৩. ছাদের ওপর ওঠা বা নিষিদ্ধ গান ব্যবহার নিষিদ্ধ।",
+        "CS 2v2": "১. ৩০ টাকা এন্ট্রিতে ১০০ টাকা এবং ৫০ টাকা এন্ট্রিতে ১৮০ টাকা উইনিং প্রাইজ (বিজয়ী ২ জনে সমান ভাগ)।\n২. ২ জন প্লেয়ারের সঠিক নাম ও UID দিতে হবে।\n৩. টিম পেআউট রেজিস্ট্রেশনকারীর অ্যাকাউন্টে যাবে।",
+        "CS 4v4 HEADSHOT": "১. ৩০ টাকা ও ৫০ টাকা এন্ট্রি ফির ধারাবাহিকতায় ম্যাচ চলবে।\n২. শুধুমাত্র হেডশট নিয়ম বাধ্যতামূলক।\n৩. ৪ জন প্লেয়ারের সঠিক নাম ও UID দিয়ে জয়েন করতে হবে।",
+        "1 TAKA GIVEAWAY": "১. এন্ট্রি ফি ১ টাকা (আলাদা ১ টাকার গিভঅওয়ে মোড)।\n২. সঠিক নাম ও UID দিয়ে জয়েন করতে হবে।\n৩. নিয়ম ভাঙলে পুরস্কার বাতিল এবং আইডি সাসপেন্ড হতে পারে।",
+        "FREE MATCH GIVEAWAY": "১. এন্ট্রি ফি ০ টাকা (ফ্রি গিভঅওয়ে মোড, প্রতি সপ্তাহে বিকাল ৪:০০টায়)।\n২. সঠিক নাম ও UID দিয়ে জয়েন করতে হবে।\n৩. রুম আইডি-পাসওয়ার্ড টেলিগ্রাম ও নির্ধারিত সময়ে দেওয়া হবে।"
       },
       notifications: [
-        { tag: "ঘোষণা", time: "আজ", title: "ফ্রি ম্যাচের নোটিস", body: "ফ্রি ম্যাচে জয়েন করতে টেলিগ্রাম চ্যানেলে জয়েন থাকুন। রুম আইডি ও পাসওয়ার্ড সেখানে দেওয়া হবে।" },
-        { tag: "NT TOUR", time: "আপডেট", title: "TODAY'S MATCH UPDATE", body: "BR Solo, BR Duo, Clash Squad, Lone Wolf ও 1 Taka Special ম্যাচে স্লট খোলা রয়েছে!" }
+        { tag: "ঘোষণা", time: "আজ", title: "১ টাকার গিভঅওয়ে ও ফ্রি গিভঅওয়ে আলাদা করা হয়েছে", body: "1 TAKA GIVEAWAY এবং FREE MATCH GIVEAWAY এখন আলাদা মোড হিসেবে রয়েছে। সাপোর্ট নম্বর: 00000000000।" },
+        { tag: "NT TOUR", time: "আপডেট", title: "ALL MODES READY", body: "BR, Lone Wolf ও CS-এর সব মোড, রুলস এবং প্লেয়ার নাম + UID জয়েনিং ফর্ম যুক্ত করা হয়েছে।" }
       ]
     };
 
-    // Build 10 matches for every mode
+    function getMatchPricing(modeKey, index) {
+      const cycleIdx = (index - 1) % 2;
+      if (modeKey === "cs_1v1") {
+        const item = TOURNAMENT_CONFIG.payoutRules.cs1v1Cycle[cycleIdx];
+        return { prize: item.win, kill: 0, fee: item.entry };
+      }
+      if (modeKey === "cs_2v2") {
+        const item = TOURNAMENT_CONFIG.payoutRules.cs2v2Cycle[cycleIdx];
+        return { prize: item.win, kill: 0, fee: item.entry };
+      }
+      if (modeKey === "cs_4v4_hs") {
+        const item = TOURNAMENT_CONFIG.payoutRules.cs4v4HeadshotCycle[cycleIdx];
+        return { prize: item.win, kill: 0, fee: item.entry };
+      }
+      if (modeKey === "taka1_giveaway") {
+        return { prize: 250, kill: 0, fee: 1 };
+      }
+      if (modeKey === "free_giveaway") {
+        return { prize: 200, kill: 0, fee: 0 };
+      }
+      return { prize: 405, kill: TOURNAMENT_CONFIG.payoutRules.killRate, fee: 10 };
+    }
+
     function initMatches() {
+      let serialCounter = TOURNAMENT_CONFIG.serialStart;
       state.modes.forEach((m, mIdx) => {
         const list = [];
         for (let i = 1; i <= 10; i++) {
-          const isFull = (m.key === "special_1tk" && i === 1);
-          const totalSpots = m.key === "free" ? 2000 : (m.key === "special_1tk" ? 350 : 48);
-          const joined = isFull ? totalSpots : Math.min(totalSpots - 1, (i * 3 + mIdx));
-          const prize = m.key === "special_1tk" ? 1250 : (m.key === "free" ? 200 : 405);
-          const kill = m.key === "special_1tk" ? 20 : (m.key === "free" ? 0 : 6);
-          const fee = m.key === "free" ? 0 : (m.key === "special_1tk" ? 1 : 10);
+          const totalSpots = m.key === "free_giveaway" ? 2000 : (m.key === "taka1_giveaway" ? 200 : 48);
+          const joined = Math.min(totalSpots - 1, (i * 3 + mIdx));
+          const pricing = getMatchPricing(m.key, i);
+          const scheduleText = m.key === "free_giveaway"
+            ? "Weekly at 04:00 PM (বিকাল ৪:০০টা)"
+            : `2026-11-28 at ${String(10 + (i % 10)).padStart(2, "0")}:00`;
           list.push({
-            id: 108400 + mIdx * 20 + i,
+            id: serialCounter++,
             modeKey: m.key,
             modeName: m.name,
+            playersCount: m.playersCount,
             title: `${m.name} #${i} || NT TOUR REGULAR`,
-            schedule: `2026-11-28 at ${String(8 + (i % 12)).padStart(2, "0")}:00`,
-            prize,
-            kill,
-            fee,
-            type: m.key.includes("duo") ? "Duo" : (m.key.includes("squad") ? "Squad" : "Solo"),
+            schedule: scheduleText,
+            prize: pricing.prize,
+            kill: pricing.kill,
+            fee: pricing.fee,
+            type: m.playersCount === 2 ? "Duo" : (m.playersCount === 4 ? "Squad" : "Solo"),
             map: "Bermuda",
             device: "MOBILE",
             totalSpots,
             joined,
-            isFull,
+            isFull: false,
             startsIn: `0${(i % 8) + 1}h:${String((i * 7) % 60).padStart(2, "0")}m:25s`
           });
         }
@@ -666,7 +735,13 @@
       });
     }
 
-    // Slide logic (5 slides)
+    function populateAdminModes() {
+      const sel = document.getElementById("admMode");
+      if (sel) {
+        sel.innerHTML = state.modes.map(m => `<option value="${m.key}">${m.name}</option>`).join("");
+      }
+    }
+
     let currentSlide = 0;
     function renderSlides() {
       const s = state.slides[currentSlide];
@@ -686,7 +761,6 @@
       renderSlides();
     }, 4500);
 
-    // Mode Grid
     function renderModeGrid() {
       document.getElementById("modeGrid").innerHTML = state.modes.map(m => {
         const count = (state.matchesByMode[m.key] || []).length;
@@ -743,10 +817,7 @@
                 <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
                 <div class="prog-txt"><span>Only ${left} spots are left</span><strong>${m.joined}/${m.totalSpots}</strong></div>
               </div>
-              ${m.isFull
-                ? `<button class="join-btn full" disabled>Match Full</button>`
-                : `<button class="join-btn" onclick="openJoinModal(${m.id}, '${m.modeKey}')">Join</button>`
-              }
+              <button class="join-btn" onclick="openJoinModal(${m.id}, '${m.modeKey}')">Join</button>
             </div>
             <div class="m-actions">
               <button class="sec-btn" onclick="openRoomModal(${m.id}, '${m.modeName}', '${m.schedule}')">Room Details</button>
@@ -761,1084 +832,60 @@
     function openJoinModal(id, modeKey) {
       const m = (state.matchesByMode[modeKey] || []).find(x => x.id === id);
       if (!m) return;
+      const pCount = m.playersCount || 1;
+      let inputsHtml = "";
+      for (let idx = 1; idx <= pCount; idx++) {
+        inputsHtml += `
+          <div style="margin-bottom:10px; padding:10px; border-radius:10px; background:var(--surface-2);">
+            <div style="font-size:13px; font-weight:800; color:#fbbf24;">Player ${idx} তথ্য</div>
+            <label style="font-size:12px;">Player ${idx} Game Name</label>
+            <input type="text" id="pName_${idx}" placeholder="প্লেয়ার ${idx}-এর নাম লিখুন" value="${idx === 1 ? 'saim2015' : ''}" />
+            <label style="font-size:12px;">Player ${idx} UID</label>
+            <input type="text" id="pUid_${idx}" placeholder="প্লেয়ার ${idx}-এর UID লিখুন" />
+          </div>
+        `;
+      }
       openModal(`Join Match #${m.id}`, `
         <div style="font-weight:900; margin-bottom:6px;">${m.title}</div>
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Prize: ${m.prize} TK | Entry: ${m.fee} TK</div>
-        <label style="font-size:12px;">Player 1 Game Name</label>
-        <input type="text" id="p1Input" placeholder="গেমের নাম লিখুন" value="saim2015" />
-        <button class="btn-gold" style="margin-top:12px;" onclick="confirmJoin(${m.id}, '${m.modeKey}')">Join Now!</button>
+        <div style="font-size:13px; color:var(--muted); margin-bottom:12px;">Prize: ${m.prize} TK | Entry: ${m.fee} TK</div>
+        ${inputsHtml}
+        <button class="btn-gold" style="margin-top:6px;" onclick="confirmJoin(${m.id}, '${m.modeKey}', ${pCount})">Join Now!</button>
       `);
     }
 
-    function confirmJoin(id, modeKey) {
-      const p1 = (document.getElementById("p1Input")?.value || "").trim();
-      if (!p1) return alert("গেমের নাম লিখুন।");
-      const m = (state.matchesByMode[modeKey] || []).find(x => x.id === id);
-      if (!m) return;
-      if (!state.joinedMatches.some(x => x.id === m.id)) {
-        state.joinedMatches.unshift({ ...m, playerName: p1 });
-        if (m.joined < m.totalSpots) m.joined += 1;
-        state.history.entry.unshift({
-          amt: `TK ${m.fee || 0}`,
-          date: new Date().toLocaleString("en-GB"),
-          via: "MatchEntry",
-          status: "- debited"
-        });
-      }
-      updateBalances();
-      renderModeMatches();
-      renderMyMatches();
-      closeModal();
-      openModal("সফলভাবে জয়েন হয়েছে", `${m.title} (#${m.id}) ম্যাচে <strong>${p1}</strong> নামে যুক্ত হয়েছেন। My Matches ট্যাবে রুম তথ্য দেখুন।`);
-    }
-
-    function openRoomModal(id, modeName, schedule) {
-      const joined = state.joinedMatches.some(x => x.id === id);
-      openModal("রুমের তথ্য", `
-        <div style="font-weight:800;">${modeName} · ${schedule} · #${id}</div>
-        <div style="margin-top:10px; padding:10px; border-radius:10px; background:#172033;">
-          ${joined
-            ? "Room ID: <strong>NT-884210</strong><br>Password: <strong>9922</strong> (ম্যাচ শুরুর আগে আপডেট হবে)"
-            : "❌ আপনি এই ম্যাচে জয়েন করেননি"
-          }
-        </div>
-      `);
-    }
-
-    function openPrizeModal(prize, kill, title) {
-      openModal("TOTAL WINPRIZE", `
-        <div style="font-weight:800; margin-bottom:8px;">${title}</div>
-        <div>👑 Winner / 1st: <strong>${prize} TK</strong></div>
-        <div>🔥 Per Kill: <strong>${kill} TK</strong></div>
-      `);
-    }
-
-    function renderMyMatches() {
-      document.getElementById("joinedCountText").textContent = `${state.joinedMatches.length} Joined`;
-      if (!state.joinedMatches.length) {
-        document.getElementById("myMatchesList").innerHTML = `<div class="box" style="text-align:center; color:var(--muted);">আপনি এখনো কোনো ম্যাচে জয়েন করেননি।</div>`;
-        return;
-      }
-      document.getElementById("myMatchesList").innerHTML = state.joinedMatches.map(m => `
-        <div class="box">
-          <div style="display:flex; justify-content:space-between; font-weight:800;">
-            <span>${m.title}</span><span style="color:#34d399;">#${m.id}</span>
-          </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">Player: ${m.playerName} • Entry: ${m.fee} TK</div>
-          <div style="font-size:12px; color:#fbbf24; margin-top:6px;">Room ID: ম্যাচ শুরুর ৫ মিনিট আগে দেওয়া হবে</div>
-        </div>
-      `).join("");
-    }
-
-    // Results filter
-    function renderResultChips() {
-      const el = document.getElementById("resultChips");
-      el.innerHTML = state.modes.map((m, idx) => `
-        <button class="chip ${idx === 0 ? "active" : ""}" onclick="filterResults('${m.key}', this)">${m.name}</button>
-      `).join("");
-      filterResults(state.modes[0].key);
-    }
-
-    function filterResults(modeKey, btn) {
-      if (btn) {
-        document.querySelectorAll("#resultChips .chip").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-      }
-      const list = (state.matchesByMode[modeKey] || []).slice(0, 10);
-      document.getElementById("resultsList").innerHTML = list.map((m, i) => `
-        <div class="box">
-          <div style="display:flex; justify-content:space-between; font-weight:800;">
-            <span>${m.title}</span><span style="color:#4ade80;">#${108300 - i}</span>
-          </div>
-          <div style="font-size:11px; color:#fb923c; margin-top:3px;">${m.schedule}</div>
-          <div class="m-stats" style="margin-top:8px;">
-            <div><small>Win Prize</small><strong>${m.prize} TK</strong></div>
-            <div><small>Per Kill</small><strong>${m.kill} TK</strong></div>
-            <div><small>Entry Fee</small><strong>${m.fee} TK</strong></div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    // Rules
-    function renderRulesTabs() {
-      const keys = Object.keys(state.rulesMap);
-      document.getElementById("ruleChips").innerHTML = keys.map((k, idx) => `
-        <button class="chip ${idx === 0 ? "active" : ""}" onclick="showRule('${k}', this)">${k}</button>
-      `).join("");
-      showRule(keys[0]);
-    }
-    function showRule(key, btn) {
-      if (btn) {
-        document.querySelectorAll("#ruleChips .chip").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-      }
-      document.getElementById("ruleContent").innerHTML = `
-        <div style="font-weight:900; color:#fbbf24; margin-bottom:8px;">${key} — Rules</div>
-        <pre style="white-space:pre-wrap; font-family:inherit; font-size:13px; line-height:1.65;">${state.rulesMap[key]}</pre>
-      `;
-    }
-
-    // Leaderboard
-    function renderLeaderboard(period, btn) {
-      if (btn) {
-        btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-      }
-      const players = [
-        { rank: 1, name: "rahim4433", won: "126 TK", kills: 11 },
-        { rank: 2, name: "fuadarabi", won: "114 TK", kills: 9 },
-        { rank: 3, name: "anis6t9", won: "108 TK", kills: 13 },
-        { rank: 4, name: "saim2015", won: "106 TK", kills: 11 }
-      ];
-      document.getElementById("lbList").innerHTML = players.map(p => `
-        <div class="box" style="display:flex; justify-content:space-between; align-items:center;">
-          <div><strong>#${p.rank} ${p.name}</strong><br><small style="color:var(--muted);">${period} • ${p.kills} kills</small></div>
-          <strong style="color:#fbbf24;">${p.won}</strong>
-        </div>
-      `).join("");
-    }
-
-    // Notifications
-    function renderNotifications() {
-      document.getElementById("notifList").innerHTML = state.notifications.map(n => `
-        <div class="box">
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:#fbbf24; font-weight:800;">
-            <span>${n.tag}</span><span>${n.time}</span>
-          </div>
-          <div style="font-weight:800; font-size:14px; margin-top:4px;">${n.title}</div>
-          <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">${n.body}</div>
-        </div>
-      `).join("");
-    }
-    function markAllRead() {
-      document.getElementById("notifBadge").textContent = "0";
-      openModal("নোটিফিকেশন", "সব নোটিফিকেশন পড়া হয়েছে হিসেবে মার্ক করা হয়েছে।");
-    }
-
-    // Wallet & History & Withdraw
-    function updateBalances() {
-      document.getElementById("topBalance").textContent = state.balance;
-      document.getElementById("profBal").textContent = state.balance;
-      document.getElementById("wTotal").textContent = state.balance;
-      document.getElementById("wWin").textContent = state.balance;
-      document.getElementById("wDep").textContent = state.balance;
-      document.getElementById("wdBal").textContent = state.balance;
-    }
-    function quickAddMoney() {
-      state.balance += 50;
-      state.history.add.unshift({ amt: "TK 50", date: new Date().toLocaleString("en-GB"), via: "bKash", status: "+ credited" });
-      updateBalances();
-      openModal("অ্যাড মানি", "টেস্ট ব্যালেন্সে ৫০ টাকা যুক্ত হয়েছে।");
-    }
-    function selectPm(pm) {
-      state.selectedPm = pm;
-      ["bKash", "Nagad", "Rocket"].forEach(k => {
-        const b = document.getElementById("pm-" + k);
-        b.style.borderColor = k === pm ? "#fbbf24" : "#1e293b";
-      });
-    }
-    function submitWithdraw() {
-      const phone = document.getElementById("wdPhone").value.trim();
-      const amt = Number(document.getElementById("wdAmount").value);
-      if (!phone || !amt || amt <= 0) return alert("সঠিক মোবাইল নম্বর ও টাকার পরিমাণ দিন।");
-      if (amt > state.balance) return alert("পর্যাপ্ত ব্যালেন্স নেই।");
-      state.balance -= amt;
-      document.getElementById("wdUsed").textContent = "1";
-      state.history.wd.unshift({ amt: `TK ${amt}`, date: new Date().toLocaleString("en-GB"), via: state.selectedPm, status: "- pending" });
-      updateBalances();
-      openModal("উইথড্র রিকোয়েস্ট", `${state.selectedPm} (${phone}) নম্বরে ${amt} TK উইথড্র রিকোয়েস্ট জমা হয়েছে।`);
-    }
-    function renderHistory(type) {
-      ["add", "entry", "wd"].forEach(t => {
-        document.getElementById("hchip-" + t).classList.toggle("active", t === type);
-      });
-      const rows = state.history[type] || [];
-      if (!rows.length) {
-        document.getElementById("historyList").innerHTML = `<div class="box" style="text-align:center; color:var(--muted);">No Transaction Found</div>`;
-        return;
-      }
-      document.getElementById("historyList").innerHTML = rows.map((r, i) => `
-        <div class="box" style="display:flex; justify-content:space-between; align-items:center;">
-          <div><strong>${i + 1}. ${r.amt}</strong><br><small style="color:var(--muted);">${r.date}</small></div>
-          <div style="text-align:right;"><span style="background:#1e293b; padding:2px 8px; border-radius:6px; font-size:11px;">${r.via}</span><br><small style="color:#34d399;">${r.status}</small></div>
-        </div>
-      `).join("");
-    }
-
-    // Admin actions
-    function addAdminMatch() {
-      const modeKey = document.getElementById("admMode").value;
-      const title = document.getElementById("admTitle").value.trim() || "NT CUSTOM MATCH";
-      const prize = Number(document.getElementById("admPrize").value) || 400;
-      const kill = Number(document.getElementById("admKill").value) || 5;
-      const fee = Number(document.getElementById("admFee").value) || 10;
-      const modeObj = state.modes.find(x => x.key === modeKey);
-      state.matchesByMode[modeKey].unshift({
-        id: Math.floor(109000 + Math.random() * 900),
-        modeKey,
-        modeName: modeObj.name,
-        title,
-        schedule: "2026-11-28 at 10:30 PM",
-        prize, kill, fee,
-        type: "Solo", map: "Bermuda", device: "MOBILE",
-        totalSpots: 48, joined: 1, isFull: false, startsIn: "01h:15m:00s"
-      });
-      openModal("ম্যাচ যুক্ত হয়েছে", `${modeObj.name} লিস্টে <strong>${title}</strong> যুক্ত করা হয়েছে।`);
-    }
-    function setAdminBalance() {
-      const val = Math.max(0, Number(document.getElementById("admBalInput").value) || 0);
-      state.balance = val;
-      updateBalances();
-      openModal("ব্যালেন্স আপডেট", `ব্যালেন্স BDT ${val} সেট করা হয়েছে।`);
-    }
-
-    // Navigation & Modal
-    function openView(viewId, navBtn) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById(viewId).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (navBtn) {
-        navBtn.classList.add("active");
-      } else if (viewId === "view-play" || viewId === "view-mode-list") {
-        document.getElementById("nav-play").classList.add("active");
-      } else if (viewId === "view-matches") {
-        document.getElementById("nav-matches").classList.add("active");
-      } else if (viewId === "view-results") {
-        document.getElementById("nav-results").classList.add("active");
-      } else {
-        document.getElementById("nav-profile").classList.add("active");
-      }
-      if (viewId === "view-history") renderHistory("add");
-      if (viewId === "view-leaderboard") renderLeaderboard("Daily");
-      if (viewId === "view-notif") renderNotifications();
-      if (viewId === "view-rules") renderRulesTabs();
-      if (viewId === "view-matches") renderMyMatches();
-      if (viewId === "view-results") renderResultChips();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openSupportModal() {
-      openModal("NT Tour সাপোর্ট", "২৪/৭ সাপোর্ট ও টেলিগ্রাম চ্যানেলের লিংক এখানে যুক্ত করতে পারবেন। ফ্রি ম্যাচ ও নোটিসের আপডেট টেলিগ্রামে পাবেন।");
-    }
-    function openModal(title, html) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = html;
-      document.getElementById("modalBg").classList.add("open");
-    }
-    function closeModal() {
-      document.getElementById("modalBg").classList.remove("open");
-    }
-
-    // Init
-    initMatches();
-    renderSlides();
-    renderModeGrid();
-    renderMyMatches();
-    updateBalances();
-    selectPm("bKash");
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NT Tour — Esports Tournament</title>
-  <style>
-    :root {
-      --bg: #070b14;
-      --surface: #111827;
-      --surface-2: #172033;
-      --border: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #10b981;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; min-height: 100vh; }
-
-    /* Top Bar */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 14px; background: #0d1322; border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 30;
-    }
-    .user-box { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 14px;
-    }
-    .welcome { font-size: 11px; color: var(--muted); }
-    .userid { font-size: 12px; font-weight: 700; color: #e2e8f0; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .pill {
-      background: var(--surface-2); border: 1px solid #f59e0b66; color: #fbbf24;
-      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-    }
-    .bell-wrap { position: relative; }
-    .badge {
-      position: absolute; top: -5px; right: -4px; background: var(--danger); color: #fff;
-      font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
-    }
-
-    /* Container */
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-
-    /* Hero Carousel (5 Slides) */
-    .hero {
-      background: linear-gradient(135deg, #1e1b4b, #31102f 55%, #7c2d12);
-      border: 1px solid #f59e0b55; border-radius: 16px; padding: 18px 16px;
-    }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .hero-tag {
-      display: inline-block; background: var(--accent); color: #090c14;
-      font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 6px;
-    }
-    .hero-step { font-size: 11px; color: #fde68a; font-weight: 700; }
-    .hero h1 { font-size: 20px; line-height: 1.3; font-weight: 900; color: #fff; }
-    .hero p { font-size: 13px; color: #e2e8f0; margin-top: 6px; line-height: 1.5; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .mini-btn {
-      background: rgba(15, 23, 42, 0.78); color: #fbbf24; border: 1px solid #f59e0b66;
-      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #475569; cursor: pointer; }
-    .dot.active { width: 20px; border-radius: 999px; background: var(--accent); }
-
-    /* Support & Notice */
-    .support-card {
-      background: var(--surface); border: 1.5px solid #f59e0b88; border-radius: 14px;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .support-left { display: flex; align-items: center; gap: 10px; }
-    .support-icon {
-      width: 38px; height: 38px; border-radius: 50%; background: #f59e0b22;
-      color: #fbbf24; display: flex; align-items: center; justify-content: center; font-weight: 800;
-    }
-    .support-title { font-size: 14px; font-weight: 800; }
-    .support-sub { font-size: 12px; color: #34d399; }
-    .contact-btn {
-      background: var(--accent); color: #090c14; border: none; border-radius: 999px;
-      padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .notice-bar {
-      background: #172554; border: 1px solid #3b82f655; border-radius: 12px;
-      padding: 10px 12px; display: flex; align-items: center; gap: 10px; font-size: 12px;
-    }
-    .notice-badge { font-size: 10px; font-weight: 900; color: #93c5fd; text-transform: uppercase; }
-
-    /* Grid & Cards */
-    .section-title { font-size: 14px; font-weight: 900; letter-spacing: 0.4px; margin-bottom: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .mode-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; cursor: pointer; transition: transform 0.14s, border-color 0.14s;
-    }
-    .mode-card:hover { border-color: var(--accent); }
-    .mode-card:active { transform: scale(0.98); }
-    .thumb {
-      height: 112px; padding: 10px; position: relative;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      background: linear-gradient(135deg, #450a0a, #9a3412 60%, #f59e0b);
-    }
-    .thumb.t1 { background: linear-gradient(135deg, #1e1b4b, #9d174d 65%, #f97316); }
-    .thumb.t2 { background: linear-gradient(135deg, #0f172a, #7f1d1d 65%, #ef4444); }
-    .thumb.t3 { background: linear-gradient(135deg, #172554, #1e3a8a 65%, #38bdf8); }
-    .thumb.t4 { background: linear-gradient(135deg, #064e3b, #047857 65%, #34d399); }
-    .mode-pill {
-      position: absolute; top: 8px; right: 8px; background: #e11d48; color: #fff;
-      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-    }
-    .thumb-title { font-size: 15px; font-weight: 900; color: #fff; text-shadow: 0 2px 8px #000; line-height: 1.15; }
-    .card-body { padding: 10px 12px; }
-    .card-name { font-size: 13px; font-weight: 800; }
-    .card-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    /* Sub-pages / Panels */
-    .view { display: none; flex-direction: column; gap: 12px; }
-    .view.active { display: flex; }
-    .sub-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-    }
-    .back-btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .sub-title { font-size: 14px; font-weight: 800; }
-
-    /* Filter Chips */
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      background: #cbd5e1; color: #0f172a; border: none; border-radius: 10px;
-      padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .chip.active { background: var(--accent); color: #090c14; }
-
-    /* Match Item Card */
-    .m-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .m-top { padding: 12px; display: flex; gap: 10px; align-items: flex-start; position: relative; }
-    .m-sq {
-      width: 56px; height: 56px; border-radius: 10px; background: #1e293b;
-      display: flex; align-items: center; justify-content: center; font-weight: 900;
-      font-size: 11px; text-align: center; padding: 4px; flex-shrink: 0; color: #fbbf24;
-    }
-    .m-id {
-      position: absolute; top: 0; right: 0; background: #16a34a; color: #fff;
-      font-size: 11px; font-weight: 800; padding: 3px 10px; border-bottom-left-radius: 10px;
-    }
-    .m-title { font-size: 13px; font-weight: 800; padding-right: 60px; line-height: 1.35; }
-    .m-time { font-size: 11px; color: #fb923c; margin-top: 4px; font-weight: 600; }
-    .m-stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
-      padding: 8px 12px; border-top: 1px solid #1e293b44; border-bottom: 1px solid #1e293b44;
-      font-size: 12px;
-    }
-    .m-stats small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; }
-    .m-stats strong { font-size: 13px; margin-top: 2px; display: block; }
-    .m-meta-row {
-      display: flex; justify-content: space-between; padding: 7px 14px;
-      font-size: 11px; color: var(--muted);
-    }
-    .m-slot-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 4px 12px 10px;
-    }
-    .prog-wrap { flex: 1; }
-    .prog-bar { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); }
-    .prog-txt { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; }
-    .join-btn {
-      background: linear-gradient(90deg, #10b981, #06b6d4); color: #052e16;
-      border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 900; cursor: pointer;
-    }
-    .join-btn.full {
-      background: linear-gradient(90deg, #f97316, #ea580c); color: #fff; cursor: not-allowed;
-    }
-    .m-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 10px;
-    }
-    .sec-btn {
-      background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border);
-      border-radius: 9px; padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .timer-bar {
-      background: linear-gradient(90deg, #f43f5e, #e11d48); color: #fff;
-      text-align: center; padding: 7px; font-size: 12px; font-weight: 800; letter-spacing: 0.4px;
-    }
-
-    /* Profile & Wallet */
-    .box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-    }
-    .menu-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px; border-bottom: 1px solid #1e293b88; cursor: pointer; font-size: 13px; font-weight: 700;
-    }
-    .menu-row:last-child { border-bottom: none; }
-    .btn-gold {
-      width: 100%; background: var(--accent); color: #090c14; border: none;
-      border-radius: 10px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer;
-    }
-    .btn-green {
-      background: #16a34a; color: #fff; border: none; border-radius: 8px;
-      padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .btn-blue {
-      background: #2563eb; color: #fff; border: none; border-radius: 8px;
-      padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    input, select, textarea {
-      width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 9px 11px; font-size: 13px; margin-top: 6px;
-    }
-
-    /* Floating Support Button (Bottom Right) */
-    .float-support {
-      position: fixed; right: 14px; bottom: 76px; z-index: 35;
-      background: #4f46e5; color: #fff; border: 2px solid #fbbf24;
-      border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45); cursor: pointer;
-      display: flex; align-items: center; gap: 6px;
-    }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #0d1322;
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 0 10px; z-index: 30;
-    }
-    .nav-btn {
-      background: none; border: none; color: var(--muted); display: flex;
-      flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .nav-btn.active { color: #fbbf24; }
-
-    /* Modal */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      z-index: 60; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-box {
-      background: var(--surface); border: 1px solid #f59e0b77; border-radius: 16px;
-      max-width: 440px; width: 100%; overflow: hidden; max-height: 85vh; display: flex; flex-direction: column;
-    }
-    .modal-head { background: var(--accent); color: #090c14; padding: 12px 14px; font-weight: 900; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: 14px; overflow-y: auto; font-size: 13px; line-height: 1.6; }
-  </style>
-</head>
-<body>
-
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="user-box">
-      <div class="avatar">NT</div>
-      <div>
-        <div class="welcome">স্বাগতম, <span id="topName">saim2015</span></div>
-        <div class="userid">NT ID: <span id="topId">#285650</span></div>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button class="pill" onclick="openView('view-admin')">🛠️ Admin</button>
-      <div class="bell-wrap">
-        <button class="pill" onclick="openView('view-notif')">🔔</button>
-        <span class="badge" id="notifBadge">18</span>
-      </div>
-      <button class="pill" onclick="openView('view-wallet')">৳ <span id="topBalance">0</span></button>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- HOME / PLAY VIEW -->
-    <section id="view-play" class="view active">
-      <!-- 5 Slides Hero -->
-      <div class="hero">
-        <div class="hero-top">
-          <span class="hero-tag">NT TOUR</span>
-          <span class="hero-step" id="slideStep">পিক ১ / ৫</span>
-        </div>
-        <h1 id="slideTitle">কিভাবে ফ্রি ম্যাচে জয়েন করবেন</h1>
-        <p id="slideDesc">ধাপ ১: ফ্রি ম্যাচ কার্ডে গিয়ে পছন্দের ম্যাচ সিলেক্ট করে Join বাটনে চাপুন।</p>
-        <div class="hero-btns">
-          <button class="mini-btn" onclick="openModeList('free')">🎮 ফ্রি ম্যাচ দেখুন</button>
-          <button class="mini-btn" onclick="openModal('টেলিগ্রাম চ্যানেল', 'ফ্রি ম্যাচ ও কাস্টম রুম আইডি-পাসওয়ার্ডের আপডেট পেতে অবশ্যই আমাদের টেলিগ্রাম চ্যানেলে জয়েন থাকুন।')">📣 টেলিগ্রামে জয়েন থাকুন</button>
-        </div>
-        <div class="dots" id="slideDots"></div>
-      </div>
-
-      <!-- Support Card -->
-      <div class="support-card">
-        <div class="support-left">
-          <div class="support-icon">🎧</div>
-          <div>
-            <div class="support-title">কোনো সাহায্য দরকার?</div>
-            <div class="support-sub">● ২৪/৭ কাস্টমার সাপোর্ট</div>
-          </div>
-        </div>
-        <button class="contact-btn" onclick="openSupportModal()">যোগাযোগ ›</button>
-      </div>
-
-      <!-- Notice Bar -->
-      <div class="notice-bar">
-        <div>📢</div>
-        <div>
-          <div class="notice-badge">NT TOUR NOTICE</div>
-          <div>গেমের সঠিক নাম দিয়ে জয়েন করুন এবং রুম আইডি-পাসওয়ার্ডের জন্য টেলিগ্রাম ও Room Details চেক করুন।</div>
-        </div>
-      </div>
-
-      <!-- Free Fire Modes Grid -->
-      <div>
-        <div class="section-title">FREE FIRE</div>
-        <div class="grid" id="modeGrid"></div>
-      </div>
-    </section>
-
-    <!-- MODE MATCH LIST VIEW (10 Matches per Mode) -->
-    <section id="view-mode-list" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-play')">‹ ফিরে যান</button>
-        <div class="sub-title" id="modeListTitle">Matches</div>
-        <button class="back-btn" onclick="renderModeMatches()">↻ রিফ্রেশ</button>
-      </div>
-      <div id="modeMatchContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
-    </section>
-
-    <!-- MY MATCHES VIEW -->
-    <section id="view-matches" class="view">
-      <div class="sub-header">
-        <div class="sub-title">MY MATCHES</div>
-        <span style="font-size:12px; color:#fbbf24; font-weight:700;" id="joinedCountText">0 Joined</span>
-      </div>
-      <div id="myMatchesList" style="display:flex; flex-direction:column; gap:10px;"></div>
-    </section>
-
-    <!-- RESULTS VIEW -->
-    <section id="view-results" class="view">
-      <div class="sub-header">
-        <div class="sub-title">RESULTS</div>
-        <span style="font-size:11px; color:var(--muted);">সব মোডের রেজাল্ট</span>
-      </div>
-      <div class="chips" id="resultChips"></div>
-      <div id="resultsList" style="display:flex; flex-direction:column; gap:10px;"></div>
-    </section>
-
-    <!-- PROFILE VIEW -->
-    <section id="view-profile" class="view">
-      <div class="box" style="text-align:center;">
-        <div class="avatar" style="width:62px; height:62px; margin:0 auto 8px; font-size:20px;">NT</div>
-        <div style="font-size:16px; font-weight:900;" id="profName">saim2015</div>
-        <div style="font-size:12px; color:var(--muted); margin-top:2px;">NT ID: #285650</div>
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12px;">
-          <div><strong style="font-size:15px;">49</strong><br><small style="color:var(--muted);">Match Played</small></div>
-          <div><strong style="font-size:15px; color:#fbbf24;">BDT <span id="profBal">0</span></strong><br><small style="color:var(--muted);">Balance</small></div>
-          <div><strong style="font-size:15px; color:#34d399;">750</strong><br><small style="color:var(--muted);">Won</small></div>
-        </div>
-      </div>
-
-      <div class="box" style="padding:4px 12px;">
-        <div class="menu-row" onclick="openView('view-wallet')"><span>💳 Wallet</span><span>›</span></div>
-        <div class="menu-row" onclick="openView('view-withdraw')"><span>💸 Withdraw</span><span>›</span></div>
-        <div class="menu-row" onclick="openView('view-history')"><span>🧾 My History</span><span>›</span></div>
-        <div class="menu-row" onclick="openView('view-myprofile')"><span>👤 My Profile</span><span>›</span></div>
-        <div class="menu-row" onclick="openView('view-rules')"><span>📘 All Rules</span><span>›</span></div>
-        <div class="menu-row" onclick="openView('view-leaderboard')"><span>🏆 Top Players / Leaderboard</span><span>›</span></div>
-        <div class="menu-row" onclick="openView('view-admin')"><span>🛠️ Admin Panel</span><span>›</span></div>
-        <div class="menu-row" onclick="openModal('NT Tour Developer', 'NT Tour ওয়েব ইন্টারফেস ও টুর্নামেন্ট ড্যাশবোর্ড প্রস্তুত।')"><span>💻 Developer Profile</span><span>›</span></div>
-        <div class="menu-row" style="color:#f87171;" onclick="openModal('Logout', 'আপনি সেশন থেকে লগআউট করেছেন।')"><span>🚪 Logout</span><span>›</span></div>
-      </div>
-    </section>
-
-    <!-- WALLET VIEW -->
-    <section id="view-wallet" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-profile')">‹ ফিরে যান</button>
-        <div class="sub-title">NT TOUR WALLET</div>
-        <button class="back-btn" onclick="openView('view-history')">History</button>
-      </div>
-      <div class="box" style="display:flex; flex-direction:column; gap:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div><small style="color:var(--muted);">TOTAL CASH BALANCE</small><div style="font-size:20px; font-weight:900;">BDT <span id="wTotal">0</span></div></div>
-          <button class="back-btn" onclick="openView('view-history')">View Transaction History ›</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
-          <div><small style="color:var(--muted);">WINNING CASH BALANCE</small><div style="font-size:17px; font-weight:800; color:#34d399;">BDT <span id="wWin">0</span></div></div>
-          <button class="btn-green" onclick="openView('view-withdraw')">WITHDRAW</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
-          <div><small style="color:var(--muted);">DEPOSIT CASH</small><div style="font-size:17px; font-weight:800; color:#60a5fa;">BDT <span id="wDep">0</span></div></div>
-          <button class="btn-blue" onclick="quickAddMoney()">+ ADD MORE</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- WITHDRAW MONEY VIEW -->
-    <section id="view-withdraw" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-wallet')">‹ ফিরে যান</button>
-        <div class="sub-title">Withdraw Money</div>
-        <span></span>
-      </div>
-      <div class="box" style="background:linear-gradient(135deg,#0f172a,#0369a1);">
-        <small>NT Tour WALLET</small>
-        <div style="font-size:24px; font-weight:900; margin-top:4px;">BDT <span id="wdBal">0</span></div>
-        <small style="opacity:0.85;">Available Balance</small>
-      </div>
-      <div class="box" style="background:#065f46;">
-        <div style="font-weight:800; font-size:13px;">ⓘ আজকের উইথড্র লিমিট</div>
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; text-align:center;">
-          <div style="background:rgba(0,0,0,0.2); padding:8px; border-radius:8px;"><strong>1</strong><br><small>বাকি</small></div>
-          <div style="background:rgba(0,0,0,0.2); padding:8px; border-radius:8px;"><strong id="wdUsed">0</strong><br><small>ব্যবহৃত</small></div>
-          <div style="background:rgba(0,0,0,0.2); padding:8px; border-radius:8px;"><strong>1</strong><br><small>প্রতিদিন</small></div>
-        </div>
-      </div>
-      <div class="box" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="font-weight:800; font-size:13px;">Select Payment Method</div>
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
-          <button class="sec-btn" id="pm-bKash" onclick="selectPm('bKash')">bKash</button>
-          <button class="sec-btn" id="pm-Nagad" onclick="selectPm('Nagad')">Nagad</button>
-          <button class="sec-btn" id="pm-Rocket" onclick="selectPm('Rocket')">Rocket</button>
-        </div>
-        <label style="font-size:12px; color:var(--muted);">Mobile Number</label>
-        <input type="tel" id="wdPhone" placeholder="01XXXXXXXXX" />
-        <label style="font-size:12px; color:var(--muted);">Amount to Withdraw</label>
-        <input type="number" id="wdAmount" placeholder="টাকার পরিমাণ লিখুন" />
-        <button class="btn-gold" onclick="submitWithdraw()">Request Withdrawal</button>
-      </div>
-    </section>
-
-    <!-- MY HISTORY VIEW -->
-    <section id="view-history" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-wallet')">‹ ফিরে যান</button>
-        <div class="sub-title">MY HISTORY</div>
-        <span></span>
-      </div>
-      <div class="chips">
-        <button class="chip active" id="hchip-add" onclick="renderHistory('add')">Add Money</button>
-        <button class="chip" id="hchip-entry" onclick="renderHistory('entry')">Match Entry</button>
-        <button class="chip" id="hchip-wd" onclick="renderHistory('wd')">Withdraw Transaction</button>
-      </div>
-      <div id="historyList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </section>
-
-    <!-- MY PROFILE DETAILS VIEW -->
-    <section id="view-myprofile" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-profile')">‹ ফিরে যান</button>
-        <div class="sub-title">My Profile</div>
-        <span></span>
-      </div>
-      <div class="box">
-        <div style="font-weight:900; font-size:15px;">saim2015</div>
-        <div style="font-size:12px; color:#fbbf24;">NT ID #285650</div>
-        <div style="margin-top:10px; font-size:13px;">Email: <strong>saimrishad5@gmail.com</strong></div>
-        <div style="margin-top:4px; font-size:13px;">Mobile: <strong>01752298951</strong></div>
-      </div>
-      <div class="box" style="display:flex; flex-direction:column; gap:8px;">
-        <div style="font-weight:800;">Change password</div>
-        <input type="password" placeholder="Current password" />
-        <input type="password" placeholder="New password" />
-        <input type="password" placeholder="Confirm new password" />
-        <button class="btn-gold" onclick="openModal('Password', 'পাসওয়ার্ড আপডেট রিকোয়েস্ট গ্রহণ করা হয়েছে।')">Update password</button>
-      </div>
-    </section>
-
-    <!-- ALL RULES VIEW -->
-    <section id="view-rules" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-profile')">‹ ফিরে যান</button>
-        <div class="sub-title">All Rules</div>
-        <span></span>
-      </div>
-      <div class="chips" id="ruleChips"></div>
-      <div class="box" id="ruleContent"></div>
-    </section>
-
-    <!-- LEADERBOARD VIEW -->
-    <section id="view-leaderboard" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-profile')">‹ ফিরে যান</button>
-        <div class="sub-title">Leaderboard</div>
-        <span></span>
-      </div>
-      <div class="chips">
-        <button class="chip active" onclick="renderLeaderboard('Daily', this)">Daily</button>
-        <button class="chip" onclick="renderLeaderboard('Weekly', this)">Weekly</button>
-        <button class="chip" onclick="renderLeaderboard('Monthly', this)">Monthly</button>
-      </div>
-      <div id="lbList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </section>
-
-    <!-- NOTIFICATION VIEW -->
-    <section id="view-notif" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-play')">‹ ফিরে যান</button>
-        <div class="sub-title">নোটিফিকেশন</div>
-        <button class="back-btn" onclick="markAllRead()">সব পড়া হয়েছে</button>
-      </div>
-      <div id="notifList" style="display:flex; flex-direction:column; gap:10px;"></div>
-    </section>
-
-    <!-- ADMIN PANEL VIEW -->
-    <section id="view-admin" class="view">
-      <div class="sub-header">
-        <button class="back-btn" onclick="openView('view-play')">‹ ফিরে যান</button>
-        <div class="sub-title">NT TOUR ADMIN PANEL</div>
-        <span></span>
-      </div>
-      <div class="box" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="font-weight:800; font-size:14px;">নতুন ম্যাচ লিস্টে যোগ করুন</div>
-        <select id="admMode">
-          <option value="br_duo">BR DUO MATCH</option>
-          <option value="br_solo">BR SOLO MATCH</option>
-          <option value="br_squad">BR SQUAD SURVIVAL</option>
-          <option value="lw_head">LW HEAD HOST</option>
-          <option value="lone_wolf">LONE WOLF</option>
-          <option value="loss_win">LOST TO WIN</option>
-          <option value="cs_squad">CLASH SQUAD</option>
-          <option value="cs_1v2">CS 1v1...2v2</option>
-          <option value="special_1tk">1 TAKA SPECIAL MODE</option>
-          <option value="free">FREE MATCH GIVEAWAY</option>
-        </select>
-        <input type="text" id="admTitle" placeholder="ম্যাচের নাম (যেমন: NT CUSTOM MATCH)" />
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
-          <input type="number" id="admPrize" placeholder="Win Prize" value="400" />
-          <input type="number" id="admKill" placeholder="Per Kill" value="5" />
-          <input type="number" id="admFee" placeholder="Entry Fee" value="10" />
-        </div>
-        <button class="btn-gold" onclick="addAdminMatch()">+ ম্যাচ যুক্ত করুন</button>
-      </div>
-      <div class="box" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="font-weight:800; font-size:14px;">টেস্ট ব্যালেন্স অ্যাড / সেট করুন</div>
-        <input type="number" id="admBalInput" placeholder="নতুন ব্যালেন্স (BDT)" value="100" />
-        <button class="btn-blue" onclick="setAdminBalance()">ব্যালেন্স আপডেট করুন</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Right Floating Support Button -->
-  <button class="float-support" onclick="openSupportModal()">🎧 সাপোর্ট</button>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-play" onclick="openView('view-play', this)">
-      <span>🎮</span><span>Play</span>
-    </button>
-    <button class="nav-btn" id="nav-matches" onclick="openView('view-matches', this)">
-      <span>📋</span><span>My Matches</span>
-    </button>
-    <button class="nav-btn" id="nav-results" onclick="openView('view-results', this)">
-      <span>📊</span><span>Results</span>
-    </button>
-    <button class="nav-btn" id="nav-profile" onclick="openView('view-profile', this)">
-      <span>👤</span><span>Profile</span>
-    </button>
-  </nav>
-
-  <!-- Universal Modal -->
-  <div class="modal-bg" id="modalBg">
-    <div class="modal-box">
-      <div class="modal-head">
-        <span id="modalTitle">তথ্য</span>
-        <button style="background:#090c14; color:#fff; border:none; border-radius:6px; padding:3px 9px; font-weight:800; cursor:pointer;" onclick="closeModal()">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
-  <script>
-    const state = {
-      balance: 0,
-      selectedPm: "bKash",
-      currentModeKey: "br_duo",
-      joinedMatches: [],
-      slides: [
-        { title: "কিভাবে ফ্রি ম্যাচে জয়েন করবেন", desc: "ধাপ ১: ফ্রি ম্যাচ কার্ডে গিয়ে পছন্দের ম্যাচ সিলেক্ট করে Join বাটনে চাপুন।" },
-        { title: "ফ্রি ম্যাচে জয়েন করতে টেলিগ্রামে জয়েন থাকুন", desc: "ধাপ ২: ফ্রি ম্যাচ ও কাস্টম রুম আইডি-পাসওয়ার্ডের আপডেট আমাদের টেলিগ্রাম চ্যানেলে দেওয়া হয়—অবশ্যই জয়েন থাকুন।" },
-        { title: "সঠিক গেম নেম ও রুম আইডি নিয়ম", desc: "ধাপ ৩: গেমের আসল নাম দিয়ে জয়েন করবেন। ম্যাচ শুরুর কয়েক মিনিট আগে রুম আইডি ও পাসওয়ার্ড পাবেন।" },
-        { title: "প্রাইজ পুল ও কিল রিওয়ার্ড বুঝে নিন", desc: "ধাপ ৪: প্রতিটি ম্যাচ কার্ডের Prize Pool ও Per Kill অনুযায়ী উইনিংস যুক্ত হবে।" },
-        { title: "সহজ উইথড্র ও ২৪/৭ NT Tour সাপোর্ট", desc: "ধাপ ৫: উইনিং ব্যালেন্স থেকে বিকাশ, নগদ বা রকেটে উইথড্র রিকোয়েস্ট দিন; যেকোনো প্রয়োজনে সাপোর্টে যোগাযোগ করুন।" }
-      ],
-      modes: [
-        { key: "br_duo", name: "BR DUO MATCH", badge: "BR", tClass: "" },
-        { key: "br_solo", name: "BR SOLO MATCH", badge: "BR", tClass: "t1" },
-        { key: "br_squad", name: "BR SQUAD SURVIVAL", badge: "BSS", tClass: "t2" },
-        { key: "lw_head", name: "LW HEAD HOST", badge: "HEADSHOT", tClass: "t3" },
-        { key: "lone_wolf", name: "LONE WOLF", badge: "LW", tClass: "t4" },
-        { key: "loss_win", name: "LOST TO WIN", badge: "LTW", tClass: "t1" },
-        { key: "cs_squad", name: "CLASH SQUAD", badge: "CS", tClass: "t2" },
-        { key: "cs_1v2", name: "CS 1v1...2v2", badge: "CS", tClass: "t3" },
-        { key: "special_1tk", name: "1 TAKA SPECIAL MODE", badge: "1 TK", tClass: "t4" },
-        { key: "free", name: "FREE MATCH GIVEAWAY", badge: "FREE", tClass: "t1" }
-      ],
-      matchesByMode: {},
-      history: {
-        add: [
-          { amt: "TK 20", date: "30-10-2026 2:41:04 PM", via: "bKash", status: "+ credited" },
-          { amt: "TK 20", date: "25-10-2026 8:49:43 PM", via: "bKash", status: "+ credited" },
-          { amt: "TK 35", date: "27-08-2026 2:04:40 PM", via: "bKash", status: "+ credited" }
-        ],
-        entry: [
-          { amt: "TK 20", date: "05-11-2026 3:25:19 PM", via: "MatchEntry", status: "- debited" },
-          { amt: "TK 10", date: "04-09-2026 7:17:10 PM", via: "MatchEntry", status: "- debited" }
-        ],
-        wd: []
-      },
-      rulesMap: {
-        "BR DUO MATCH": "১. গেমের আসল নাম দিয়ে জয়েন করবেন।\n২. স্নাইপার, ডাবল ভেক্টর, কর্ড, গাড়ি, আইরিস ও ফিমেল ক্যারেক্টার নিষিদ্ধ।\n৩. রুম আইডি-পাসওয়ার্ড ম্যাচের ৪-৫ মিনিট আগে দেওয়া হবে।\n৪. হ্যাক/প্যানেল ব্যবহার করলে ব্যান করা হবে।",
-        "BR SOLO MATCH": "১. সোলো ম্যাচের সব নিয়ম বাধ্যতামূলক।\n২. সময়মতো রুমে ঢুকতে না পারলে রিফান্ড নেই।\n৩. রুম আইডি-পাসওয়ার্ড অন্যদের সাথে শেয়ার করা যাবে না।",
-        "BR SQUAD SURVIVAL": "১. Position System অনুযায়ী পুরস্কার দেওয়া হবে।\n২. স্কোয়াডের সঠিক নাম দিয়ে রেজিস্ট্রেশন করতে হবে।\n৩. হ্যাক বা গ্লিচ ব্যবহার করলে স্থায়ী ব্যান।",
-        "LW HEAD HOST": "১. শুধুমাত্র হেডশটে ড্যামেজ দিতে হবে।\n২. আইডি লেভেল কমপক্ষে ৫০ হতে হবে।\n৩. নির্ধারিত সময়ের মধ্যে না ঢুকলে রিফান্ড নেই।",
-        "LONE WOLF": "১. লোন ওল্ফ ম্যাচের নিয়ম অনুযায়ী খেলতে হবে।\n২. ম্যাচ শেষে রেজাল্ট ও রিওয়ার্ড নির্ধারিত সময়ে দেওয়া হবে।",
-        "LOST TO WIN": "১. যে আগে ৫টি রাউন্ড হারবে সেই জয়ী।\n২. গেম আইডি সঠিকভাবে মিলিয়ে জয়েন করতে হবে।",
-        "CLASH SQUAD": "১. ছাদের ওপর ওঠা বা নিষিদ্ধ গান ব্যবহার করলে রিওয়ার্ড বাতিল।\n২. রুম আইডি-পাসওয়ার্ড নির্ধারিত সময়ে দেওয়া হবে।",
-        "CS 1v1...2v2": "১. রেজিস্ট্রেশন ক্রমানুসারে টিম/প্লেয়ার ম্যাচ খেলবে।\n২. নিয়ম ভঙ্গ করলে রিওয়ার্ড দেওয়া হবে না।",
-        "1 TAKA SPECIAL MODE": "১. লিমিটেড স্লট—আগে আসলে আগে পাবেন।\n২. এন্ট্রি ১ টাকা, বিশেষ প্রাইজ পুল প্রযোজ্য।",
-        "FREE MATCH GIVEAWAY": "১. ফ্রি ম্যাচে জয়েন করতে অবশ্যই টেলিগ্রাম চ্যানেলে জয়েন থাকুন।\n২. রুম আইডি ও পাসওয়ার্ড টেলিগ্রামে ঘোষণা করা হবে।"
-      },
-      notifications: [
-        { tag: "ঘোষণা", time: "আজ", title: "ফ্রি ম্যাচের নোটিস", body: "ফ্রি ম্যাচে জয়েন করতে টেলিগ্রাম চ্যানেলে জয়েন থাকুন। রুম আইডি ও পাসওয়ার্ড সেখানে দেওয়া হবে।" },
-        { tag: "NT TOUR", time: "আপডেট", title: "TODAY'S MATCH UPDATE", body: "BR Solo, BR Duo, Clash Squad, Lone Wolf ও 1 Taka Special ম্যাচে স্লট খোলা রয়েছে!" }
-      ]
-    };
-
-    // Build 10 matches for every mode
-    function initMatches() {
-      state.modes.forEach((m, mIdx) => {
-        const list = [];
-        for (let i = 1; i <= 10; i++) {
-          const isFull = (m.key === "special_1tk" && i === 1);
-          const totalSpots = m.key === "free" ? 2000 : (m.key === "special_1tk" ? 350 : 48);
-          const joined = isFull ? totalSpots : Math.min(totalSpots - 1, (i * 3 + mIdx));
-          const prize = m.key === "special_1tk" ? 1250 : (m.key === "free" ? 200 : 405);
-          const kill = m.key === "special_1tk" ? 20 : (m.key === "free" ? 0 : 6);
-          const fee = m.key === "free" ? 0 : (m.key === "special_1tk" ? 1 : 10);
-          list.push({
-            id: 108400 + mIdx * 20 + i,
-            modeKey: m.key,
-            modeName: m.name,
-            title: `${m.name} #${i} || NT TOUR REGULAR`,
-            schedule: `2026-11-28 at ${String(8 + (i % 12)).padStart(2, "0")}:00`,
-            prize,
-            kill,
-            fee,
-            type: m.key.includes("duo") ? "Duo" : (m.key.includes("squad") ? "Squad" : "Solo"),
-            map: "Bermuda",
-            device: "MOBILE",
-            totalSpots,
-            joined,
-            isFull,
-            startsIn: `0${(i % 8) + 1}h:${String((i * 7) % 60).padStart(2, "0")}m:25s`
-          });
+    function confirmJoin(id, modeKey, pCount) {
+      const players = [];
+      for (let idx = 1; idx <= pCount; idx++) {
+        const pName = (document.getElementById(`pName_${idx}`)?.value || "").trim();
+        const pUid = (document.getElementById(`pUid_${idx}`)?.value || "").trim();
+        if (!pName || !pUid) {
+          return alert(`Player ${idx}-এর নাম ও UID দুটোই লিখুন।`);
         }
-        state.matchesByMode[m.key] = list;
-      });
-    }
-
-    // Slide logic (5 slides)
-    let currentSlide = 0;
-    function renderSlides() {
-      const s = state.slides[currentSlide];
-      document.getElementById("slideStep").textContent = `পিক ${currentSlide + 1} / ${state.slides.length}`;
-      document.getElementById("slideTitle").textContent = s.title;
-      document.getElementById("slideDesc").textContent = s.desc;
-      document.getElementById("slideDots").innerHTML = state.slides.map((_, idx) =>
-        `<span class="dot ${idx === currentSlide ? "active" : ""}" onclick="setSlide(${idx})"></span>`
-      ).join("");
-    }
-    function setSlide(idx) {
-      currentSlide = idx;
-      renderSlides();
-    }
-    setInterval(() => {
-      currentSlide = (currentSlide + 1) % state.slides.length;
-      renderSlides();
-    }, 4500);
-
-    // Mode Grid
-    function renderModeGrid() {
-      document.getElementById("modeGrid").innerHTML = state.modes.map(m => {
-        const count = (state.matchesByMode[m.key] || []).length;
-        return `
-          <div class="mode-card" onclick="openModeList('${m.key}')">
-            <div class="thumb ${m.tClass}">
-              <span class="mode-pill">${m.badge}</span>
-              <div class="thumb-title">${m.name}</div>
-            </div>
-            <div class="card-body">
-              <div class="card-name">${m.name}</div>
-              <div class="card-meta">${count} matches found</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openModeList(modeKey) {
-      state.currentModeKey = modeKey;
-      const modeObj = state.modes.find(x => x.key === modeKey);
-      document.getElementById("modeListTitle").textContent = modeObj ? modeObj.name : "Matches";
-      renderModeMatches();
-      openView("view-mode-list");
-    }
-
-    function renderModeMatches() {
-      const list = state.matchesByMode[state.currentModeKey] || [];
-      document.getElementById("modeMatchContainer").innerHTML = list.map(m => {
-        const pct = Math.min(100, Math.round((m.joined / m.totalSpots) * 100));
-        const left = Math.max(0, m.totalSpots - m.joined);
-        return `
-          <div class="m-item">
-            <div class="m-top">
-              <div class="m-sq">${m.modeName.split(" ")[0]}<br>NT</div>
-              <div style="flex:1;">
-                <div class="m-title">${m.title}</div>
-                <div class="m-time">${m.schedule}</div>
-              </div>
-              <span class="m-id">#${m.id}</span>
-            </div>
-            <div class="m-stats">
-              <div><small>Win Prize</small><strong>${m.prize} TK</strong></div>
-              <div><small>Per Kill</small><strong>${m.kill} TK</strong></div>
-              <div><small>Entry Fee</small><strong>${m.fee} TK</strong></div>
-            </div>
-            <div class="m-meta-row">
-              <span>${m.type}</span>
-              <span>${m.map}</span>
-              <span>${m.device}</span>
-            </div>
-            <div class="m-slot-row">
-              <div class="prog-wrap">
-                <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-                <div class="prog-txt"><span>Only ${left} spots are left</span><strong>${m.joined}/${m.totalSpots}</strong></div>
-              </div>
-              ${m.isFull
-                ? `<button class="join-btn full" disabled>Match Full</button>`
-                : `<button class="join-btn" onclick="openJoinModal(${m.id}, '${m.modeKey}')">Join</button>`
-              }
-            </div>
-            <div class="m-actions">
-              <button class="sec-btn" onclick="openRoomModal(${m.id}, '${m.modeName}', '${m.schedule}')">Room Details</button>
-              <button class="sec-btn" onclick="openPrizeModal(${m.prize}, ${m.kill}, '${m.title}')">Prize Pool</button>
-            </div>
-            <div class="timer-bar">⏱ STARTS IN ${m.startsIn}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openJoinModal(id, modeKey) {
-      const m = (state.matchesByMode[modeKey] || []).find(x => x.id === id);
-      if (!m) return;
-      openModal(`Join Match #${m.id}`, `
-        <div style="font-weight:900; margin-bottom:6px;">${m.title}</div>
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Prize: ${m.prize} TK | Entry: ${m.fee} TK</div>
-        <label style="font-size:12px;">Player 1 Game Name</label>
-        <input type="text" id="p1Input" placeholder="গেমের নাম লিখুন" value="saim2015" />
-        <button class="btn-gold" style="margin-top:12px;" onclick="confirmJoin(${m.id}, '${m.modeKey}')">Join Now!</button>
-      `);
-    }
-
-    function confirmJoin(id, modeKey) {
-      const p1 = (document.getElementById("p1Input")?.value || "").trim();
-      if (!p1) return alert("গেমের নাম লিখুন।");
-      const m = (state.matchesByMode[modeKey] || []).find(x => x.id === id);
-      if (!m) return;
-      if (!state.joinedMatches.some(x => x.id === m.id)) {
-        state.joinedMatches.unshift({ ...m, playerName: p1 });
-        if (m.joined < m.totalSpots) m.joined += 1;
-        state.history.entry.unshift({
-          amt: `TK ${m.fee || 0}`,
-          date: new Date().toLocaleString("en-GB"),
-          via: "MatchEntry",
-          status: "- debited"
-        });
+        players.push({ name: pName, uid: pUid });
       }
+      const m = (state.matchesByMode[modeKey] || []).find(x => x.id === id);
+      if (!m) return;
+      const summaryText = players.map((p, i) => `P${i + 1}: ${p.name} (${p.uid})`).join(", ");
+      state.joinedMatches.unshift({ ...m, playerName: summaryText });
+      if (m.joined < m.totalSpots) m.joined += 1;
+      state.history.entry.unshift({
+        amt: `TK ${m.fee || 0}`,
+        date: new Date().toLocaleString("en-GB"),
+        via: "MatchEntry",
+        status: "- debited"
+      });
       updateBalances();
       renderModeMatches();
       renderMyMatches();
       closeModal();
-      openModal("সফলভাবে জয়েন হয়েছে", `${m.title} (#${m.id}) ম্যাচে <strong>${p1}</strong> নামে যুক্ত হয়েছেন। My Matches ট্যাবে রুম তথ্য দেখুন।`);
+      openModal("সফলভাবে জয়েন হয়েছে", `${m.title} (#${m.id}) ম্যাচে যুক্ত হয়েছেন।<br><small style="color:var(--muted);">${summaryText}</small>`);
     }
 
     function openRoomModal(id, modeName, schedule) {
       const joined = state.joinedMatches.some(x => x.id === id);
       openModal("রুমের তথ্য", `
         <div style="font-weight:800;">${modeName} · ${schedule} · #${id}</div>
-        <div style="margin-top:10px; padding:10px; border-radius:10px; background:#172033;">
+        <div style="margin-top:10px; padding:10px; border-radius:10px; background:var(--surface-2);">
           ${joined
             ? "Room ID: <strong>NT-884210</strong><br>Password: <strong>9922</strong> (ম্যাচ শুরুর আগে আপডেট হবে)"
             : "❌ আপনি এই ম্যাচে জয়েন করেননি"
@@ -1848,10 +895,11 @@
     }
 
     function openPrizeModal(prize, kill, title) {
+      const sampleCalc = calculatePayout({ kills: 6, positionPrize: prize });
       openModal("TOTAL WINPRIZE", `
         <div style="font-weight:800; margin-bottom:8px;">${title}</div>
         <div>👑 Winner / 1st: <strong>${prize} TK</strong></div>
-        <div>🔥 Per Kill: <strong>${kill} TK</strong></div>
+        <div>🔥 Per Kill: <strong>${kill} TK</strong> (সর্বোচ্চ ৬ কিল = ${sampleCalc.killPayout} TK ক্যাপ)</div>
       `);
     }
 
@@ -1864,15 +912,14 @@
       document.getElementById("myMatchesList").innerHTML = state.joinedMatches.map(m => `
         <div class="box">
           <div style="display:flex; justify-content:space-between; font-weight:800;">
-            <span>${m.title}</span><span style="color:#34d399;">#${m.id}</span>
+            <span>${m.title}</span><span style="color:#16a34a;">#${m.id}</span>
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">Player: ${m.playerName} • Entry: ${m.fee} TK</div>
-          <div style="font-size:12px; color:#fbbf24; margin-top:6px;">Room ID: ম্যাচ শুরুর ৫ মিনিট আগে দেওয়া হবে</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px;">Players: ${m.playerName} • Entry: ${m.fee} TK</div>
+          <div style="font-size:13px; color:#fbbf24; margin-top:6px;">Room ID: ম্যাচ শুরুর ৫ মিনিট আগে দেওয়া হবে</div>
         </div>
       `).join("");
     }
 
-    // Results filter
     function renderResultChips() {
       const el = document.getElementById("resultChips");
       el.innerHTML = state.modes.map((m, idx) => `
@@ -1890,9 +937,9 @@
       document.getElementById("resultsList").innerHTML = list.map((m, i) => `
         <div class="box">
           <div style="display:flex; justify-content:space-between; font-weight:800;">
-            <span>${m.title}</span><span style="color:#4ade80;">#${108300 - i}</span>
+            <span>${m.title}</span><span style="color:#16a34a;">#${TOURNAMENT_CONFIG.serialStart - 100 + i}</span>
           </div>
-          <div style="font-size:11px; color:#fb923c; margin-top:3px;">${m.schedule}</div>
+          <div style="font-size:12px; color:#fb923c; margin-top:3px;">${m.schedule}</div>
           <div class="m-stats" style="margin-top:8px;">
             <div><small>Win Prize</small><strong>${m.prize} TK</strong></div>
             <div><small>Per Kill</small><strong>${m.kill} TK</strong></div>
@@ -1902,7 +949,6 @@
       `).join("");
     }
 
-    // Rules
     function renderRulesTabs() {
       const keys = Object.keys(state.rulesMap);
       document.getElementById("ruleChips").innerHTML = keys.map((k, idx) => `
@@ -1916,12 +962,11 @@
         btn.classList.add("active");
       }
       document.getElementById("ruleContent").innerHTML = `
-        <div style="font-weight:900; color:#fbbf24; margin-bottom:8px;">${key} — Rules</div>
-        <pre style="white-space:pre-wrap; font-family:inherit; font-size:13px; line-height:1.65;">${state.rulesMap[key]}</pre>
+        <div style="font-weight:900; font-size:16px; color:#fbbf24; margin-bottom:8px;">${key} — Rules</div>
+        <pre style="white-space:pre-wrap; font-family:inherit; font-size:14px; line-height:1.7;">${state.rulesMap[key]}</pre>
       `;
     }
 
-    // Leaderboard
     function renderLeaderboard(period, btn) {
       if (btn) {
         btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
@@ -1941,15 +986,14 @@
       `).join("");
     }
 
-    // Notifications
     function renderNotifications() {
       document.getElementById("notifList").innerHTML = state.notifications.map(n => `
         <div class="box">
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:#fbbf24; font-weight:800;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#fbbf24; font-weight:800;">
             <span>${n.tag}</span><span>${n.time}</span>
           </div>
-          <div style="font-weight:800; font-size:14px; margin-top:4px;">${n.title}</div>
-          <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">${n.body}</div>
+          <div style="font-weight:800; font-size:15px; margin-top:4px;">${n.title}</div>
+          <div style="font-size:14px; color:var(--muted); margin-top:4px;">${n.body}</div>
         </div>
       `).join("");
     }
@@ -1958,7 +1002,6 @@
       openModal("নোটিফিকেশন", "সব নোটিফিকেশন পড়া হয়েছে হিসেবে মার্ক করা হয়েছে।");
     }
 
-    // Wallet & History & Withdraw
     function updateBalances() {
       document.getElementById("topBalance").textContent = state.balance;
       document.getElementById("profBal").textContent = state.balance;
@@ -1969,7 +1012,7 @@
     }
     function quickAddMoney() {
       state.balance += 50;
-      state.history.add.unshift({ amt: "TK 50", date: new Date().toLocaleString("en-GB"), via: "bKash", status: "+ credited" });
+      state.history.add.unshift({ amt: "TK 50", date: new Date().toLocaleString("en-GB"), via: "bKash (00000000000)", status: "+ credited" });
       updateBalances();
       openModal("অ্যাড মানি", "টেস্ট ব্যালেন্সে ৫০ টাকা যুক্ত হয়েছে।");
     }
@@ -1977,17 +1020,17 @@
       state.selectedPm = pm;
       ["bKash", "Nagad", "Rocket"].forEach(k => {
         const b = document.getElementById("pm-" + k);
-        b.style.borderColor = k === pm ? "#fbbf24" : "#1e293b";
+        b.style.borderColor = k === pm ? "#fbbf24" : "var(--border)";
       });
     }
     function submitWithdraw() {
       const phone = document.getElementById("wdPhone").value.trim();
       const amt = Number(document.getElementById("wdAmount").value);
-      if (!phone || !amt || amt <= 0) return alert("সঠিক মোবাইল নম্বর ও টাকার পরিমাণ দিন।");
+      if (!phone || !amt || amt <= 0) return alert("সঠিক নম্বর ও টাকার পরিমাণ দিন।");
       if (amt > state.balance) return alert("পর্যাপ্ত ব্যালেন্স নেই।");
       state.balance -= amt;
       document.getElementById("wdUsed").textContent = "1";
-      state.history.wd.unshift({ amt: `TK ${amt}`, date: new Date().toLocaleString("en-GB"), via: state.selectedPm, status: "- pending" });
+      state.history.wd.unshift({ amt: `TK ${amt}`, date: new Date().toLocaleString("en-GB"), via: `${state.selectedPm} (${phone})`, status: "- pending" });
       updateBalances();
       openModal("উইথড্র রিকোয়েস্ট", `${state.selectedPm} (${phone}) নম্বরে ${amt} TK উইথড্র রিকোয়েস্ট জমা হয়েছে।`);
     }
@@ -2003,12 +1046,11 @@
       document.getElementById("historyList").innerHTML = rows.map((r, i) => `
         <div class="box" style="display:flex; justify-content:space-between; align-items:center;">
           <div><strong>${i + 1}. ${r.amt}</strong><br><small style="color:var(--muted);">${r.date}</small></div>
-          <div style="text-align:right;"><span style="background:#1e293b; padding:2px 8px; border-radius:6px; font-size:11px;">${r.via}</span><br><small style="color:#34d399;">${r.status}</small></div>
+          <div style="text-align:right;"><span style="background:var(--surface-2); padding:3px 9px; border-radius:6px; font-size:12px;">${r.via}</span><br><small style="color:#16a34a; font-weight:800;">${r.status}</small></div>
         </div>
       `).join("");
     }
 
-    // Admin actions
     function addAdminMatch() {
       const modeKey = document.getElementById("admMode").value;
       const title = document.getElementById("admTitle").value.trim() || "NT CUSTOM MATCH";
@@ -2020,10 +1062,12 @@
         id: Math.floor(109000 + Math.random() * 900),
         modeKey,
         modeName: modeObj.name,
+        playersCount: modeObj.playersCount,
         title,
-        schedule: "2026-11-28 at 10:30 PM",
+        schedule: modeKey === "free_giveaway" ? "Weekly at 04:00 PM" : "2026-11-28 at 10:30 PM",
         prize, kill, fee,
-        type: "Solo", map: "Bermuda", device: "MOBILE",
+        type: modeObj.playersCount === 2 ? "Duo" : (modeObj.playersCount === 4 ? "Squad" : "Solo"),
+        map: "Bermuda", device: "MOBILE",
         totalSpots: 48, joined: 1, isFull: false, startsIn: "01h:15m:00s"
       });
       openModal("ম্যাচ যুক্ত হয়েছে", `${modeObj.name} লিস্টে <strong>${title}</strong> যুক্ত করা হয়েছে।`);
@@ -2035,7 +1079,6 @@
       openModal("ব্যালেন্স আপডেট", `ব্যালেন্স BDT ${val} সেট করা হয়েছে।`);
     }
 
-    // Navigation & Modal
     function openView(viewId, navBtn) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(viewId).classList.add("active");
@@ -2061,7 +1104,7 @@
     }
 
     function openSupportModal() {
-      openModal("NT Tour সাপোর্ট", "২৪/৭ সাপোর্ট ও টেলিগ্রাম চ্যানেলের লিংক এখানে যুক্ত করতে পারবেন। ফ্রি ম্যাচ ও নোটিসের আপডেট টেলিগ্রামে পাবেন।");
+      openModal("NT Tour সাপোর্ট", "২৪/৭ সাপোর্ট নম্বর: <strong>00000000000</strong>। ফ্রি গিভঅওয়ে বিকাল ৪:০০টায় ও ১ টাকার গিভঅওয়ে আলাদা মোডে রাখা হয়েছে।");
     }
     function openModal(title, html) {
       document.getElementById("modalTitle").textContent = title;
@@ -2073,7 +1116,9 @@
     }
 
     // Init
+    applyTheme(isDarkTheme);
     initMatches();
+    populateAdminModes();
     renderSlides();
     renderModeGrid();
     renderMyMatches();
