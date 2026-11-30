@@ -1,1205 +1,1910 @@
+```html
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NT Tour - Official Esports Tournament</title>
+  <title>NT Tour - Esports Tournament App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ntDark: '#0b0e17',
+            ntCard: '#141927',
+            ntCardHover: '#1b2236',
+            ntGold: '#f5b800',
+            ntOrange: '#ff6b00',
+            ntGreen: '#10b981',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg-body: #07080d;
-      --bg-app: #0e1018;
-      --card-bg: #161926;
-      --card-border: #282d42;
-      --gold: #ffb800;
-      --orange: #ff5500;
-      --red: #e11d48;
-      --green: #10b981;
-      --text-white: #ffffff;
-      --text-gray: #9ca3af;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      background-color: var(--bg-body);
-      color: var(--text-white);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
     }
-
-    .app-shell {
-      width: 100%;
-      max-width: 460px;
-      background-color: var(--bg-app);
-      min-height: 100vh;
-      position: relative;
-      padding-bottom: 84px;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
-      overflow-x: hidden;
+    /* Custom Marquee Animation */
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
     }
-
-    /* Top Header */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 15px;
-      background: linear-gradient(180deg, #171a29 0%, #0e1018 100%);
-      border-bottom: 1px solid var(--card-border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .user-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar-ring {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--orange), var(--gold));
-      padding: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 12px rgba(255, 184, 0, 0.35);
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #12141f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--gold);
-    }
-
-    .user-meta h4 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .user-meta p {
-      font-size: 11px;
-      color: var(--text-gray);
-      margin-top: 1px;
-    }
-
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-pill {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .badge-red {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 10px;
-    }
-
-    .balance-pill {
-      background: linear-gradient(135deg, #241c0d, #191c2b);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(255, 184, 0, 0.2);
-    }
-
-    /* Screens */
-    .screen {
-      display: none;
-      padding: 14px;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    /* Hero Banner Slider */
-    .hero-banner {
-      background: linear-gradient(135deg, #450a0a 0%, #9a3412 50%, #1e1b4b 100%);
-      border: 1.5px solid var(--orange);
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-      position: relative;
-      box-shadow: 0 8px 20px rgba(255, 85, 0, 0.2);
-      cursor: pointer;
-    }
-
-    .hero-tag {
+    .animate-marquee {
       display: inline-block;
-      background: var(--gold);
-      color: #000;
-      font-size: 10px;
-      font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 5px;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
-    }
-
-    .hero-banner h2 {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 5px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
-    }
-
-    .hero-banner p {
-      font-size: 12px;
-      color: #fde68a;
-      font-weight: 600;
-    }
-
-    .slider-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .s-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
-      transition: all 0.2s;
-    }
-
-    .s-dot.active {
-      width: 20px;
-      border-radius: 4px;
-      background: var(--gold);
-    }
-
-    /* Support Card */
-    .support-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .support-info h5 {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .support-info span {
-      font-size: 11px;
-      color: var(--text-gray);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #f59e0b);
-      color: #000;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Notice Strip */
-    .notice-strip {
-      background: #141a2b;
-      border-left: 4px solid #38bdf8;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: #e2e8f0;
-      margin-bottom: 18px;
-      line-height: 1.4;
-    }
-
-    /* Section Header */
-    .sec-head {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.6px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Game Modes Grid */
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .mode-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .mode-card:active {
-      transform: scale(0.97);
-      border-color: var(--gold);
-    }
-
-    .mode-cover {
-      height: 105px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .bg-duo { background: linear-gradient(135deg, #dc2626, #7f1d1d); }
-    .bg-solo { background: linear-gradient(135deg, #ea580c, #7c2d12); }
-    .bg-squad { background: linear-gradient(135deg, #059669, #064e3b); }
-    .bg-lw { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
-    .bg-4v4 { background: linear-gradient(135deg, #e11d48, #881337); }
-    .bg-special { background: linear-gradient(135deg, #d97706, #78350f); }
-
-    .mode-pill {
-      align-self: flex-end;
-      background: rgba(0, 0, 0, 0.75);
-      color: var(--gold);
-      border: 1px solid rgba(255, 184, 0, 0.5);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-
-    .mode-cover-text {
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1.15;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-    }
-
-    .mode-footer {
-      padding: 10px;
-      background: #121520;
-    }
-
-    .mode-footer h4 {
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-
-    .mode-footer span {
-      font-size: 11px;
-      color: var(--text-gray);
-    }
-
-    /* Match List Screen */
-    .nav-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .btn-back {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .match-card {
-      background: var(--card-bg);
-      border: 1px solid #313752;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    }
-
-    .m-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
-
-    .m-title {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #fff;
-      max-width: 78%;
-    }
-
-    .m-id {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--green);
-      background: rgba(16, 185, 129, 0.12);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    .m-time {
-      font-size: 11px;
-      color: var(--gold);
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .prize-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #0f121c;
-      border: 1px solid #23283b;
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .p-col span {
-      display: block;
-      font-size: 10px;
-      color: var(--text-gray);
-      margin-bottom: 2px;
-    }
-
-    .p-col strong {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .p-col.highlight strong {
-      color: var(--gold);
-    }
-
-    .info-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #d1d5db;
-      margin-bottom: 12px;
-    }
-
-    .slot-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .slot-bar {
-      flex: 1;
-      height: 6px;
-      background: #272c3f;
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 4px;
-    }
-
-    .slot-fill {
-      height: 100%;
-      background: var(--green);
-    }
-
-    .btn-join {
-      background: var(--green);
-      color: #000;
-      border: none;
-      padding: 8px 20px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-join.joined {
-      background: #374151;
-      color: #9ca3af;
-    }
-
-    .action-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .btn-sub {
-      background: #111420;
-      border: 1px solid #374151;
-      color: #f3f4f6;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .countdown-strip {
-      background: rgba(255, 184, 0, 0.12);
-      border: 1px solid rgba(255, 184, 0, 0.35);
-      color: var(--gold);
-      text-align: center;
-      padding: 7px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    /* All Rules Screen */
-    .rule-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .r-tab {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
       white-space: nowrap;
-      cursor: pointer;
+      animation: marquee 16s linear infinite;
     }
-
-    .r-tab.active {
-      background: var(--gold);
-      color: #000;
-      border-color: var(--gold);
+    /* Hide scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Shimmer loading */
+    @keyframes pulseFast {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.9; }
     }
-
-    .rule-panel {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 13px;
-      line-height: 1.65;
+    .skeleton { animation: pulseFast 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    /* Bell ring */
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(0); }
+      15% { transform: rotate(14deg); }
+      30% { transform: rotate(-12deg); }
+      45% { transform: rotate(8deg); }
+      60% { transform: rotate(-6deg); }
     }
-
-    .rule-panel h3 {
-      color: var(--gold);
-      font-size: 15px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .rule-panel li {
-      list-style: none;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #2a2f45;
-    }
-
-    /* Profile & Wallet */
-    .profile-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--card-border);
-    }
-
-    .menu-row {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Modals */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
-    }
-
-    .modal-bg.open {
-      display: flex;
-    }
-
-    .prize-popup {
-      background: #ffffff;
-      color: #111827;
-      width: 100%;
-      max-width: 350px;
-      border-radius: 18px;
-      padding: 20px 18px;
-      text-align: center;
-      position: relative;
-      border: 3px solid var(--gold);
-    }
-
-    .dark-popup {
-      background: #181b29;
-      color: #fff;
-      width: 100%;
-      max-width: 350px;
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      position: relative;
-      border: 1.5px solid var(--gold);
-    }
-
-    .close-circle {
-      position: absolute;
-      top: -40px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .p-line {
-      padding: 8px 0;
-      font-size: 14px;
-      font-weight: 700;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 10px 12px;
-      margin: 8px 0;
-      border-radius: 8px;
-      border: 1px solid #374151;
-      background: #0f121c;
-      color: #fff;
-      font-size: 13px;
-    }
-
-    /* Bottom Navigation */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 460px;
-      background: #121521;
-      border-top: 1px solid var(--card-border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 9px 0;
-      z-index: 50;
-    }
-
-    .b-tab {
-      background: none;
-      border: none;
-      color: var(--text-gray);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .b-tab.active {
-      color: var(--gold);
-    }
-
-    .b-tab span.ico {
-      font-size: 17px;
-    }
+    .animate-bell { animation: bellRing 2.5s infinite; transform-origin: top center; }
   </style>
 </head>
-<body>
+<body class="bg-gray-100 dark:bg-[#090c14] text-gray-900 dark:text-white transition-colors duration-300 select-none">
 
-<div class="app-shell">
-  <!-- Header -->
-  <header class="top-bar">
-    <div class="user-box">
-      <div class="avatar-ring"><div class="avatar-inner">NT</div></div>
-      <div class="user-meta">
-        <h4>স্বাগতম, saim2015</h4>
-        <p>NT Tour ID: #285650</p>
+  <!-- Mobile App Shell -->
+  <div id="app-shell" class="max-w-md mx-auto min-h-screen bg-gray-50 dark:bg-[#0d111c] shadow-2xl relative flex flex-col border-x border-gray-200 dark:border-gray-800/70">
+
+    <!-- ==================== TOP HEADER (Shown on Main Tabs) ==================== -->
+    <header id="main-header" class="sticky top-0 z-30 bg-white/95 dark:bg-[#111625]/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800/80 px-3.5 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div onclick="switchTab('profile')" class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 to-orange-600 cursor-pointer">
+          <img id="header-avatar" src="https://placehold.co/100x100/1e293b/f5b800?text=NT" alt="Avatar" class="w-full h-full object-cover rounded-full" />
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100">স্বাগতম, <span id="header-username" class="text-amber-500">saim2015</span></span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+            <span>NT ID: <span id="header-ntid" class="text-gray-700 dark:text-gray-200">#285650</span></span>
+            <button onclick="copyText('285650', 'NT ID কপি করা হয়েছে!')" class="text-amber-500 hover:text-amber-400 p-0.5">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="top-right">
-      <button class="icon-pill" onclick="showNotice('নোটিফিকেশন', 'NT Tour-এ স্বাগতম! আজকের সব ম্যাচ লাইভ আছে। রুম আইডি ও পাসওয়ার্ড ম্যাচের ৫-১০ মিনিট আগে দেওয়া হবে।')">
-        🔔
-        <span class="badge-red">২০</span>
+
+      <div class="flex items-center gap-2.5">
+        <!-- Notification Bell -->
+        <button onclick="openSubView('notifications')" class="relative w-9 h-9 rounded-full bg-gray-100 dark:bg-[#1a2234] flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-[#232d45] transition">
+          <i class="fa-solid fa-bell animate-bell text-amber-500"></i>
+          <span class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full shadow">20</span>
+        </button>
+        <!-- Wallet Pill -->
+        <button onclick="openSubView('wallet')" class="flex items-center gap-1.5 bg-gradient-to-r from-[#1a2234] to-[#222c42] border border-amber-500/40 px-3 py-1.5 rounded-full shadow-inner">
+          <span class="w-5 h-5 rounded-full bg-amber-500 text-black font-extrabold text-xs flex items-center justify-center">৳</span>
+          <span id="header-balance" class="text-sm font-extrabold text-white">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SUB-VIEW HEADER (Shown on Inner Screens) ==================== -->
+    <header id="sub-header" class="hidden sticky top-0 z-30 bg-white dark:bg-[#111625] border-b border-gray-200 dark:border-gray-800 px-3.5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button onclick="goBack()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-[#1b2236] flex items-center justify-center text-gray-800 dark:text-white active:scale-95 transition">
+          <i class="fa-solid fa-chevron-left text-sm"></i>
+        </button>
+        <h1 id="sub-header-title" class="text-base font-bold tracking-wide truncate max-w-[230px]">Title</h1>
+      </div>
+      <button id="sub-header-refresh" onclick="triggerRefresh()" class="hidden w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center active:rotate-180 transition-transform duration-500">
+        <i class="fa-solid fa-arrows-rotate text-sm"></i>
       </button>
-      <div class="balance-pill" onclick="goScreen('profileScreen')">
-        💰 ৳ <span id="userBalance">0</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- 1. HOME SCREEN -->
-  <section id="homeScreen" class="screen active">
-    <div class="hero-banner" onclick="openBannerNotice()">
-      <span class="hero-tag">NT TOUR OFFICIAL</span>
-      <h2 id="slideTitle">ফ্রি ম্যাচ খেলতে চাইলে টেলিগ্রাম চ্যানেলে জয়েন হন</h2>
-      <p id="slideSub">বিস্তারিত জানতে ব্যানারে ট্যাপ করুন ➔</p>
-      <div class="slider-dots">
-        <span class="s-dot active"></span>
-        <span class="s-dot"></span>
-        <span class="s-dot"></span>
-      </div>
-    </div>
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main id="main-content" class="flex-1 pb-24 overflow-y-auto no-scrollbar">
 
-    <div class="support-card">
-      <div class="support-info">
-        <h5>🎧 কোনো সাহায্য দরকার?</h5>
-        <span>২৪/৭ কাস্টমার সাপোর্ট (Telegram)</span>
-      </div>
-      <button class="btn-gold" onclick="showNotice('টেলিগ্রাম সাপোর্ট', 'যেকোনো সমস্যার সমাধান পেতে আমাদের অফিশিয়াল টেলিগ্রাম সাপোর্টে মেসেজ দিন এবং এডমিনের রিপ্লাইয়ের জন্য অপেক্ষা করুন।')">যোগাযোগ</button>
-    </div>
-
-    <div class="notice-strip">
-      📢 <strong>NOTICE:</strong> কোনো প্রয়োজনে টেলিগ্রামে জয়েন করুন এবং এডমিনকে ইনবক্স করে অপেক্ষা করুন।
-    </div>
-
-    <div class="sec-head">🔥 FREE FIRE TOURNAMENTS</div>
-    <div class="modes-grid">
-      <div class="mode-card" onclick="openMode('BR DUO MATCH')">
-        <div class="mode-cover bg-duo">
-          <span class="mode-pill">BR</span>
-          <div class="mode-cover-text">BR DUO<br>MATCH</div>
-        </div>
-        <div class="mode-footer">
-          <h4>BR DUO MATCH</h4>
-          <span>42 matches found</span>
-        </div>
-      </div>
-
-      <div class="mode-card" onclick="openMode('BR SOLO MATCH')">
-        <div class="mode-cover bg-solo">
-          <span class="mode-pill">BR</span>
-          <div class="mode-cover-text">BR SOLO<br>MATCH</div>
-        </div>
-        <div class="mode-footer">
-          <h4>BR SOLO MATCH</h4>
-          <span>34 matches found</span>
-        </div>
-      </div>
-
-      <div class="mode-card" onclick="openMode('BR SQUAD SURVIVAL')">
-        <div class="mode-cover bg-squad">
-          <span class="mode-pill">BSS</span>
-          <div class="mode-cover-text">BR SQUAD<br>SURVIVAL</div>
-        </div>
-        <div class="mode-footer">
-          <h4>BR SQUAD SURVIVAL</h4>
-          <span>12 matches found</span>
-        </div>
-      </div>
-
-      <div class="mode-card" onclick="openMode('LONE WOLF HEADSHOT')">
-        <div class="mode-cover bg-lw">
-          <span class="mode-pill">HEADSHOT</span>
-          <div class="mode-cover-text">LONE WOLF<br>HEADSHOT</div>
-        </div>
-        <div class="mode-footer">
-          <h4>LW HEADSHOT</h4>
-          <span>39 matches found</span>
-        </div>
-      </div>
-
-      <div class="mode-card" onclick="openMode('4v4 NT PARTY HEADSHOT')">
-        <div class="mode-cover bg-4v4">
-          <span class="mode-pill">4v4 CS</span>
-          <div class="mode-cover-text">4v4 NT PARTY<br>HEADSHOT</div>
-        </div>
-        <div class="mode-footer">
-          <h4>4v4 NT PARTY HEADSHOT</h4>
-          <span>18 matches found</span>
-        </div>
-      </div>
-
-      <div class="mode-card" onclick="openMode('NT TOUR SPECIAL MODE')">
-        <div class="mode-cover bg-special">
-          <span class="mode-pill">SPECIAL</span>
-          <div class="mode-cover-text">NT TOUR<br>SPECIAL MODE</div>
-        </div>
-        <div class="mode-footer">
-          <h4>NT TOUR SPECIAL</h4>
-          <span>10 matches found</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. MATCH LIST SCREEN -->
-  <section id="matchScreen" class="screen">
-    <div class="nav-header">
-      <button class="btn-back" onclick="goScreen('homeScreen')">←</button>
-      <h3 id="modeHeading" style="font-size:16px; font-weight:800;">Matches</h3>
-    </div>
-    <div id="matchContainer"></div>
-  </section>
-
-  <!-- 3. MY MATCHES SCREEN -->
-  <section id="myMatchesScreen" class="screen">
-    <div class="sec-head">📋 MY JOINED MATCHES</div>
-    <div id="joinedListContainer">
-      <div class="rule-panel" style="text-align:center; padding:30px 15px;">
-        <p style="color:var(--text-gray);">আপনি এখনো কোনো ম্যাচে জয়েন করেননি। Play ট্যাব থেকে ম্যাচে জয়েন করুন।</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. ALL RULES SCREEN -->
-  <section id="rulesScreen" class="screen">
-    <div class="sec-head">🛡️ ALL RULES - NT TOUR</div>
-    <div class="rule-tabs">
-      <button class="r-tab active" onclick="renderRule('cs', this)">CS 1v1   2v2</button>
-      <button class="r-tab" onclick="renderRule('nt4v4', this)">4v4 NT PARTY HEADSHOT</button>
-      <button class="r-tab" onclick="renderRule('special', this)">NT TOUR SPECIAL MODE</button>
-      <button class="r-tab" onclick="renderRule('lw', this)">LONE WOLF</button>
-    </div>
-    <div id="ruleBox" class="rule-panel"></div>
-  </section>
-
-  <!-- 5. PROFILE SCREEN -->
-  <section id="profileScreen" class="screen">
-    <div class="profile-box">
-      <div class="avatar-ring" style="width:62px; height:62px; margin:0 auto 10px;">
-        <div class="avatar-inner" style="font-size:20px;">NT</div>
-      </div>
-      <h3 style="font-size:17px;">saim2015</h3>
-      <p style="font-size:12px; color:var(--text-gray);">NT Tour Verified Player</p>
-
-      <div class="stat-grid">
-        <div>
-          <strong style="font-size:16px;">49</strong>
-          <div style="font-size:11px; color:var(--text-gray);">Match Played</div>
-        </div>
-        <div>
-          <strong style="font-size:16px; color:var(--gold);">BDT <span id="profBal">0</span></strong>
-          <div style="font-size:11px; color:var(--text-gray);">Balance</div>
-        </div>
-        <div>
-          <strong style="font-size:16px; color:var(--green);">750</strong>
-          <div style="font-size:11px; color:var(--text-gray);">Total Won</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="menu-row" onclick="openWithdrawModal()">
-      <span>💸 Withdraw Money (৮২ - ৩০৫ টাকা)</span>
-      <span>➔</span>
-    </div>
-
-    <div class="menu-row" onclick="goScreen('rulesScreen')">
-      <span>📖 All Tournament Rules</span>
-      <span>➔</span>
-    </div>
-
-    <div class="menu-row" onclick="showNotice('Top Players', '১. dipto7 - 100 TK\n২. FIREX7 - 100 TK\n৩. TacticalGuy - 80 TK')">
-      <span>🏆 Top Players</span>
-      <span>➔</span>
-    </div>
-  </section>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-bar">
-    <button class="b-tab active" onclick="goScreen('homeScreen', this)">
-      <span class="ico">🎮</span>
-      <span>Play</span>
-    </button>
-    <button class="b-tab" onclick="goScreen('myMatchesScreen', this)">
-      <span class="ico">📋</span>
-      <span>My Matches</span>
-    </button>
-    <button class="b-tab" onclick="goScreen('rulesScreen', this)">
-      <span class="ico">🛡️</span>
-      <span>All Rules</span>
-    </button>
-    <button class="b-tab" onclick="goScreen('profileScreen', this)">
-      <span class="ico">👤</span>
-      <span>Profile</span>
-    </button>
-  </nav>
-</div>
-
-<!-- PRIZE POOL POPUP -->
-<div id="prizeModal" class="modal-bg" onclick="closePop('prizeModal')">
-  <div class="prize-popup" onclick="event.stopPropagation()">
-    <button class="close-circle" onclick="closePop('prizeModal')">✕</button>
-    <h3 style="font-size:17px; font-weight:900; margin-bottom:4px;">TOTAL WINPRIZE</h3>
-    <p id="prizeMatchName" style="font-size:11px; color:#4b5563; margin-bottom:12px;">DUO TIME II MOBEIL II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন || ❤️</p>
-    <div class="p-line">🏆 Winner - 50 Taka</div>
-    <div class="p-line">🥈 2nd Position - 40 Taka</div>
-    <div class="p-line">🥉 3rd Position - 30 Taka</div>
-    <div class="p-line">🏅 4th Position - 20 Taka</div>
-    <div class="p-line">🏅 5th Position - 10 Taka</div>
-    <div class="p-line">🔫 Per Kill : 05 Taka</div>
-    <div class="p-line" style="border:none; color:#b45309; font-size:15px; font-weight:900;">💰 Total Prize Pool: 405 Taka</div>
-  </div>
-</div>
-
-<!-- NOTICE POPUP -->
-<div id="noticeModal" class="modal-bg" onclick="closePop('noticeModal')">
-  <div class="dark-popup" onclick="event.stopPropagation()">
-    <button class="close-circle" onclick="closePop('noticeModal')">✕</button>
-    <h3 id="nTitle" style="color:var(--gold); font-size:16px; margin-bottom:10px;">নোটিশ</h3>
-    <p id="nBody" style="font-size:13px; line-height:1.6; white-space:pre-line; color:#e5e7eb;"></p>
-  </div>
-</div>
-
-<!-- WITHDRAW POPUP -->
-<div id="withdrawModal" class="modal-bg" onclick="closePop('withdrawModal')">
-  <div class="dark-popup" onclick="event.stopPropagation()">
-    <button class="close-circle" onclick="closePop('withdrawModal')">✕</button>
-    <h3 style="color:var(--gold); font-size:16px; margin-bottom:6px;">Withdraw Request</h3>
-    <p style="font-size:11px; color:var(--text-gray); margin-bottom:10px;">সর্বনিম্ন ৮২ টাকা থেকে সর্বোচ্চ ৩০৫ টাকা পর্যন্ত উইথড্র করতে পারবেন।</p>
-    <select id="wMethod" class="form-input">
-      <option value="Bkash">Bkash (Personal)</option>
-      <option value="Nagad">Nagad (Personal)</option>
-    </select>
-    <input type="number" id="wNumber" class="form-input" placeholder="বিকাশ / নগদ নাম্বার দিন" />
-    <input type="number" id="wAmount" class="form-input" placeholder="টাকার পরিমাণ (৮২ - ৩০৫)" />
-    <button class="btn-gold" style="width:100%; margin-top:8px; padding:10px;" onclick="submitWithdraw()">উইথড্র কনফার্ম করুন</button>
-  </div>
-</div>
-
-<script>
-  // 1. Banner Slider Data
-  const slides = [
-    { title: "ফ্রি ম্যাচ খেলতে চাইলে টেলিগ্রাম চ্যানেলে জয়েন হন", sub: "বিস্তারিত জানতে ব্যানারে ট্যাপ করুন ➔" },
-    { title: "কিভাবে টাকা অ্যাড মানি করবেন?", sub: "সহজ নিয়ম দেখতে এখানে ট্যাপ করুন ➔" },
-    { title: "কিভাবে ম্যাচ জয়েন করে রুম আইডি পাসওয়ার্ড নিবেন", sub: "সম্পূর্ণ গাইডলাইন দেখতে ট্যাপ করুন ➔" }
-  ];
-  let curSlide = 0;
-  setInterval(() => {
-    curSlide = (curSlide + 1) % slides.length;
-    document.getElementById('slideTitle').innerText = slides[curSlide].title;
-    document.getElementById('slideSub').innerText = slides[curSlide].sub;
-    document.querySelectorAll('.s-dot').forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === curSlide);
-    });
-  }, 3500);
-
-  function openBannerNotice() {
-    showNotice(
-      "NT Tour অফিশিয়াল নোটিশ",
-      "১. ম্যাচ শুরু হওয়ার ৫-১০ মিনিট আগে Room Details বাটনে রুম আইডি ও পাসওয়ার্ড দেওয়া হবে।\n২. যেকোনো প্রয়োজনে আমাদের অফিশিয়াল টেলিগ্রাম সাপোর্টে মেসেজ দিন।"
-    );
-  }
-
-  // 2. Match Database (Guaranteed populated for every mode)
-  const matchesDB = {
-    "BR DUO MATCH": [
-      { id: "#108678", title: "DUO TIME II MOBEIL II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন || ❤️", time: "2026-11-29 at 09:00 AM", win: "405 TK", kill: "5 TK", fee: "10 TK", type: "Duo", map: "Bermuda", left: 46, total: 48, starts: "06h:47m:14s" },
-      { id: "#108679", title: "DUO TIME II MOBEIL II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন || ❤️", time: "2026-11-29 at 09:30 AM", win: "405 TK", kill: "5 TK", fee: "10 TK", type: "Duo", map: "Bermuda", left: 46, total: 48, starts: "07h:17m:14s" }
-    ],
-    "BR SOLO MATCH": [
-      { id: "#108685", title: "SOLO RUSH MOBILE || শুধুমাত্র মোবাইল প্লেয়ারদের জন্য || 🔥", time: "2026-11-29 at 10:00 AM", win: "405 TK", kill: "5 TK", fee: "10 TK", type: "Solo", map: "Bermuda", left: 42, total: 48, starts: "07h:45m:00s" }
-    ],
-    "BR SQUAD SURVIVAL": [
-      { id: "#108690", title: "SQUAD SURVIVAL BATTLE || ফুল স্কোয়াড এন্ট্রি নিন || 🏆", time: "2026-11-29 at 11:00 AM", win: "405 TK", kill: "5 TK", fee: "10 TK", type: "Squad", map: "Bermuda", left: 44, total: 48, starts: "08h:30m:00s" }
-    ],
-    "LONE WOLF HEADSHOT": [
-      { id: "#108695", title: "LONE WOLF 1v1 HEADSHOT ONLY || নো গ্রেনেড, নো স্কিল || 🎯", time: "2026-11-29 at 11:30 AM", win: "405 TK", kill: "5 TK", fee: "10 TK", type: "1v1", map: "Iron Cage", left: 1, total: 2, starts: "09h:00m:00s" }
-    ],
-    "4v4 NT PARTY HEADSHOT": [
-      { id: "#108701", title: "4v4 NT PARTY HEADSHOT TOURNAMENT || নো গ্লুওয়াল ব্রেক, নো স্কিল || 🔥", time: "2026-11-29 at 02:00 PM", win: "405 TK", kill: "5 TK", fee: "10 TK", type: "4v4 CS", map: "Bermuda", left: 4, total: 8, starts: "11h:30m:00s" }
-    ],
-    "NT TOUR SPECIAL MODE": [
-      { id: "#108705", title: "NT TOUR SPECIAL CUSTOM || স্পেশাল রুলস ও প্রাইজ পুল || ⭐", time: "2026-11-29 at 04:00 PM", win: "405 TK", kill: "5 TK", fee: "10 TK", type: "4v4", map: "Bermuda", left: 6, total: 8, starts: "13h:30m:00s" }
-    ]
-  };
-
-  let joinedMatches = [];
-
-  function openMode(modeName) {
-    document.getElementById('modeHeading').innerText = modeName;
-    const list = matchesDB[modeName] || matchesDB["BR DUO MATCH"];
-    const container = document.getElementById('matchContainer');
-
-    container.innerHTML = list.map(m => {
-      const filled = m.total - m.left;
-      const pct = Math.max(8, Math.round((filled / m.total) * 100));
-      const isJoined = joinedMatches.includes(m.id);
-
-      return `
-        <div class="match-card">
-          <div class="m-top">
-            <div>
-              <div class="m-title">${m.title}</div>
-              <div class="m-time">📅 ${m.time}</div>
-            </div>
-            <span class="m-id">${m.id}</span>
-          </div>
-
-          <div class="prize-row">
-            <div class="p-col highlight">
-              <span>WIN PRIZE</span>
-              <strong>${m.win}</strong>
-            </div>
-            <div class="p-col">
-              <span>PER KILL</span>
-              <strong>${m.kill}</strong>
-            </div>
-            <div class="p-col">
-              <span>ENTRY FEE</span>
-              <strong>${m.fee}</strong>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <div>${m.type}</div>
-            <div>${m.map}</div>
-            <div>MOBILE</div>
-          </div>
-
-          <div class="slot-row">
-            <div style="flex:1;">
-              <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-gray);">
-                <span>Only ${m.left} spots left</span>
-                <span>${filled}/${m.total}</span>
+      <!-- ==================== TAB 1: PLAY ==================== -->
+      <section id="tab-play" class="p-3.5 space-y-4">
+        <!-- Promo Banner Carousel -->
+        <div class="relative rounded-2xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-800">
+          <div id="banner-track" class="flex transition-transform duration-500 ease-out">
+            <!-- Slide 1 -->
+            <div class="min-w-full bg-gradient-to-r from-[#1e1b4b] via-[#311042] to-[#7c2d12] p-4 flex items-center justify-between relative overflow-hidden">
+              <div class="z-10 space-y-1.5 max-w-[65%]">
+                <span class="bg-amber-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">NT TOUR OFFICIAL</span>
+                <h2 class="text-lg font-extrabold text-white leading-tight font-bengali">টেলিগ্রাম চ্যানেলে জয়েন হন সবার আগে</h2>
+                <p class="text-[11px] text-amber-200 font-bengali">রুম আইডি ও পাসওয়ার্ড সবার আগে পেতে যুক্ত থাকুন</p>
               </div>
-              <div class="slot-bar"><div class="slot-fill" style="width:${pct}%"></div></div>
+              <div class="w-20 h-20 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-4xl text-sky-400 shadow-lg">
+                <i class="fa-brands fa-telegram"></i>
+              </div>
             </div>
-            <button class="btn-join ${isJoined ? 'joined' : ''}" onclick="joinMatch('${m.id}', '${m.title}', '${m.time}')">
-              ${isJoined ? 'Joined' : 'Join'}
+            <!-- Slide 2 -->
+            <div class="min-w-full bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#1e3a8a] p-4 flex items-center justify-between">
+              <div class="space-y-1.5 max-w-[65%]">
+                <span class="bg-emerald-400 text-black text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">FREE GIVEAWAY</span>
+                <h2 class="text-lg font-extrabold text-white leading-tight font-bengali">ফ্রি ম্যাচ খেলতে চাইলে টেলিগ্রাম চ্যানেলে জয়েন হন</h2>
+                <p class="text-[11px] text-emerald-200 font-bengali">প্রতিদিন ফ্রি গিভওয়ে ম্যাচ জিতে নিন ২০০ টাকা!</p>
+              </div>
+              <div class="w-20 h-20 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-4xl text-amber-400">
+                <i class="fa-solid fa-gift"></i>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="min-w-full bg-gradient-to-r from-[#1e293b] via-[#0f172a] to-[#b45309] p-4 flex items-center justify-between">
+              <div class="space-y-1.5 max-w-[65%]">
+                <span class="bg-pink-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">TUTORIAL</span>
+                <h2 class="text-lg font-extrabold text-white leading-tight font-bengali">কিভাবে টাকা অ্যাড মানি করবেন</h2>
+                <p class="text-[11px] text-gray-300 font-bengali">বিকাশ ও নগদের মাধ্যমে অটোমেটিক ডিপোজিট গাইড</p>
+              </div>
+              <div class="w-20 h-20 rounded-2xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center text-4xl text-pink-400">
+                <i class="fa-solid fa-wallet"></i>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="min-w-full bg-gradient-to-r from-[#450a0a] via-[#7f1d1d] to-[#1e1b4b] p-4 flex items-center justify-between">
+              <div class="space-y-1.5 max-w-[65%]">
+                <span class="bg-red-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">100% TRUSTED</span>
+                <h2 class="text-lg font-extrabold text-white leading-tight font-bengali">DAILY WITHDRAW PROOF দেখে নেন</h2>
+                <p class="text-[11px] text-red-200 font-bengali">১-২ ঘণ্টার মধ্যে পেমেন্ট গ্যারান্টি</p>
+              </div>
+              <div class="w-20 h-20 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-4xl text-amber-400">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+            </div>
+          </div>
+          <!-- Dots -->
+          <div id="banner-dots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
+            <span class="w-4 h-1.5 rounded-full bg-amber-400 transition-all"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></span>
+          </div>
+        </div>
+
+        <!-- Support Bar -->
+        <div onclick="showToast('সাপোর্ট: টেলিগ্রাম এডমিনকে ইনবক্স করুন (লিংক শীঘ্রই যুক্ত হবে)')" class="bg-white dark:bg-[#151b2b] border border-gray-200 dark:border-gray-800 rounded-xl p-3 flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold font-bengali">কোনো সাহায্য দরকার?</h3>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400">২৪/৭ কাস্টমার সাপোর্ট</p>
+            </div>
+          </div>
+          <span class="bg-amber-500 text-black text-xs font-bold px-3 py-1.5 rounded-full shadow font-bengali">যোগাযোগ ›</span>
+        </div>
+
+        <!-- Animated Marquee Notice Bar -->
+        <div class="bg-sky-950/60 border border-sky-500/30 rounded-xl px-3 py-2 flex items-center gap-2.5 overflow-hidden">
+          <div class="shrink-0 flex items-center gap-1 bg-sky-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md">
+            <i class="fa-solid fa-bullhorn"></i> NOTICE
+          </div>
+          <div class="overflow-hidden flex-1">
+            <p class="animate-marquee text-xs font-semibold text-sky-200 font-bengali">
+              যেকোনো প্রয়োজনে টেলিগ্রামে জয়েন করুন এবং এডমিনকে ইনবক্স করে অপেক্ষা করুন... প্রতিটি ম্যাচের ১০ মিনিট আগে রুম আইডি ও পাসওয়ার্ড দেওয়া হবে।
+            </p>
+          </div>
+        </div>
+
+        <!-- FREE FIRE Categories Grid -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold tracking-wider uppercase text-gray-800 dark:text-gray-200 flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-amber-500 rounded-full"></span> FREE FIRE
+            </h2>
+            <span class="text-[11px] text-amber-500 font-semibold">10 Modes Active</span>
+          </div>
+
+          <div id="categories-grid" class="grid grid-cols-2 gap-3">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MY MATCHES ==================== -->
+      <section id="tab-mymatches" class="hidden p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold tracking-wide">MY MATCHES</h2>
+          <span id="mymatches-count" class="text-xs bg-amber-500/15 text-amber-500 font-bold px-2.5 py-1 rounded-full">0 Joined</span>
+        </div>
+        <div id="mymatches-list" class="space-y-3">
+          <!-- Starts empty as requested -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RESULTS ==================== -->
+      <section id="tab-results" class="hidden space-y-3">
+        <div class="px-3.5 pt-3">
+          <h2 class="text-base font-extrabold tracking-wide mb-2.5">Match Results</h2>
+          <!-- Horizontal Category Filter -->
+          <div id="results-category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div id="results-match-list" class="px-3.5 space-y-3 pb-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PROFILE ==================== -->
+      <section id="tab-profile" class="hidden p-3.5 space-y-4">
+        <!-- Profile Avatar & Stats Card -->
+        <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-4 text-center shadow-lg relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-purple-600/20"></div>
+          
+          <!-- Avatar with Camera Upload (Image/Video) -->
+          <div class="relative w-20 h-20 mx-auto mt-2">
+            <div class="w-full h-full rounded-full p-1 bg-gradient-to-tr from-amber-400 to-orange-600 shadow-lg overflow-hidden">
+              <img id="profile-avatar-img" src="https://placehold.co/150x150/1e293b/f5b800?text=NT" alt="Profile" class="w-full h-full object-cover rounded-full" />
+              <video id="profile-avatar-vid" class="hidden w-full h-full object-cover rounded-full" autoplay loop muted playsinline></video>
+            </div>
+            <label for="avatar-upload" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-amber-500 text-black flex items-center justify-center shadow-md cursor-pointer border-2 border-[#141927] active:scale-90 transition">
+              <i class="fa-solid fa-camera text-xs"></i>
+            </label>
+            <input id="avatar-upload" type="file" accept="image/*,video/*" class="hidden" onchange="handleAvatarChange(event)" />
+          </div>
+
+          <!-- Username & Copy -->
+          <div class="mt-2.5 flex items-center justify-center gap-2">
+            <h2 id="profile-username" class="text-lg font-extrabold">saim2015</h2>
+            <button onclick="copyText(appState.user.username, 'ইউজারনেম কপি হয়েছে!')" class="text-gray-400 hover:text-amber-500 text-sm">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400">NT ID: #<span id="profile-ntid">285650</span></p>
+
+          <!-- 3 Stats Columns (Starts at 0 for new user) -->
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-gray-200 dark:border-gray-800">
+            <div>
+              <div id="stat-played" class="text-base font-extrabold text-gray-900 dark:text-white">0</div>
+              <div class="text-[11px] text-gray-500">Match Played</div>
+            </div>
+            <div class="border-x border-gray-200 dark:border-gray-800">
+              <div class="text-base font-extrabold text-amber-500">BDT <span id="stat-balance">0</span></div>
+              <div class="text-[11px] text-gray-500">Balance</div>
+            </div>
+            <div>
+              <div id="stat-won" class="text-base font-extrabold text-emerald-500">0</div>
+              <div class="text-[11px] text-gray-500">Won</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Menu List -->
+        <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl divide-y divide-gray-200 dark:divide-gray-800/80 overflow-hidden shadow">
+          <button onclick="openSubView('wallet')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-[#1a2234] transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center"><i class="fa-solid fa-wallet"></i></div>
+              <span class="font-semibold text-sm">Wallet</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+
+          <button onclick="openSubView('withdraw')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-[#1a2234] transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-money-bill-transfer"></i></div>
+              <span class="font-semibold text-sm">Withdraw</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+
+          <button onclick="openSubView('my-profile')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-[#1a2234] transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center"><i class="fa-regular fa-user"></i></div>
+              <span class="font-semibold text-sm">My Profile</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+
+          <!-- Theme Toggle with Sun/Moon Emojis + Notice Popup -->
+          <div onclick="toggleTheme()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-[#1a2234] transition cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div id="theme-emoji-box" class="w-9 h-9 rounded-xl bg-amber-500/15 text-lg flex items-center justify-center">🌙</div>
+              <span class="font-semibold text-sm">Theme</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="theme-label" class="text-xs font-bold text-gray-500 dark:text-gray-400">Dark</span>
+              <div id="theme-switch-bg" class="w-11 h-6 rounded-full bg-amber-500 p-0.5 flex items-center transition-all">
+                <div id="theme-switch-dot" class="w-5 h-5 rounded-full bg-white shadow transform translate-x-5 transition-transform flex items-center justify-center text-[11px]">🌙</div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openSubView('all-rules')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-[#1a2234] transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></div>
+              <span class="font-semibold text-sm">All Rules</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+
+          <button onclick="openSubView('top-players')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-[#1a2234] transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center"><i class="fa-solid fa-chart-line"></i></div>
+              <span class="font-semibold text-sm">Top Players</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+        </div>
+
+        <!-- Exit App / Logout Button -->
+        <button onclick="openExitModal()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold text-sm shadow-lg active:scale-[0.98] transition">
+          Exit / Logout
+        </button>
+      </section>
+
+      <!-- ==================== DYNAMIC SUB-VIEWS CONTAINER ==================== -->
+      <section id="sub-views-container" class="hidden p-3.5 space-y-4">
+        <!-- Injected dynamically when user opens Match List, Match Details, Result Details, Wallet, Withdraw, Add Money, Notifications, All Rules, Top Players, My Profile -->
+      </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-white/95 dark:bg-[#111625]/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 px-2 py-1.5 flex items-center justify-around">
+      <button onclick="switchTab('play')" data-tab="play" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-amber-500 transition">
+        <i class="fa-solid fa-gamepad text-lg"></i>
+        <span class="text-[11px] font-bold">Play</span>
+      </button>
+      <button onclick="switchTab('mymatches')" data-tab="mymatches" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-500 dark:text-gray-400 transition">
+        <i class="fa-solid fa-clipboard-list text-lg"></i>
+        <span class="text-[11px] font-semibold">My Matches</span>
+      </button>
+      <button onclick="switchTab('results')" data-tab="results" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-500 dark:text-gray-400 transition">
+        <i class="fa-solid fa-chart-simple text-lg"></i>
+        <span class="text-[11px] font-semibold">Results</span>
+      </button>
+      <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-500 dark:text-gray-400 transition">
+        <i class="fa-solid fa-user-astronaut text-lg"></i>
+        <span class="text-[11px] font-semibold">Profile</span>
+      </button>
+    </nav>
+
+    <!-- ==================== CUSTOM MODAL OVERLAY ==================== -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+      <div id="custom-modal-box" class="bg-white dark:bg-[#161c2e] border border-gray-200 dark:border-gray-700/80 w-full max-w-sm rounded-2xl p-5 shadow-2xl transform transition-all">
+        <!-- Modal content injected here -->
+      </div>
+    </div>
+
+    <!-- ==================== TOAST MESSAGE ==================== -->
+    <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-gray-900 dark:bg-amber-500 text-white dark:text-black text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap font-bengali">
+      Notification
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== APP STATE & CONFIGURATION ====================
+    const appState = {
+      activeTab: 'play',
+      viewStack: [],
+      user: {
+        username: 'saim2015',
+        ntId: '285650',
+        phone: '01700000000',
+        email: 'saim2015@gmail.com',
+        balance: 0,
+        winningBalance: 0,
+        depositBalance: 0,
+        matchesPlayed: 0,
+        totalWon: 0,
+        avatarUrl: 'https://placehold.co/150x150/1e293b/f5b800?text=NT',
+        isVideoAvatar: false
+      },
+      joinedMatches: [], // Starts empty as requested
+      transactions: {
+        addMoney: [],
+        matchEntry: [],
+        withdraw: []
+      },
+      selectedDepositAmount: 0,
+      selectedPaymentMethod: '',
+      selectedWithdrawMethod: '',
+      selectedResultCategory: 'br-duo',
+      selectedRuleCategory: 'br-duo',
+      leaderboardTab: 'daily'
+    };
+
+    // ==================== GAME CATEGORIES & MATCHES DATA ====================
+    const categories = [
+      { id: 'br-duo', name: 'BR DUO MATCH', badge: 'BR', badgeColor: 'bg-red-600', count: '42 matches found', gradient: 'from-amber-700 to-red-900', icon: 'fa-user-group' },
+      { id: 'br-solo', name: 'BR SOLO MATCH', badge: 'BR', badgeColor: 'bg-red-600', count: '34 matches found', gradient: 'from-orange-700 to-stone-900', icon: 'fa-person-rifle' },
+      { id: 'br-squad', name: 'BR SQUAD SURVIVAL', badge: 'BSS', badgeColor: 'bg-pink-600', count: '10 matches found', gradient: 'from-emerald-700 to-teal-950', icon: 'fa-users' },
+      { id: 'lw-headshot', name: 'LONE WOLF HEADSHOT', badge: 'HEADSHOT', badgeColor: 'bg-rose-600', count: '39 matches found', gradient: 'from-red-700 to-neutral-900', icon: 'fa-crosshairs' },
+      { id: 'lone-wolf', name: 'LONE WOLF', badge: 'LW', badgeColor: 'bg-indigo-600', count: '52 matches found', gradient: 'from-blue-800 to-slate-900', icon: 'fa-wolf-pack-battalion' },
+      { id: 'lost-to-win', name: 'LOST TO WIN', badge: 'LTW', badgeColor: 'bg-purple-600', count: '62 matches found', gradient: 'from-purple-800 to-amber-900', icon: 'fa-skull-crossbones' },
+      { id: 'clash-squad', name: 'CLASH SQUAD', badge: 'CS', badgeColor: 'bg-pink-600', count: '34 matches found', gradient: 'from-sky-800 to-indigo-950', icon: 'fa-shield-halved' },
+      { id: 'cs-1v1', name: 'CS 1v1..2v2', badge: 'CS', badgeColor: 'bg-pink-600', count: '31 matches found', gradient: 'from-cyan-800 to-slate-900', icon: 'fa-swords' },
+      { id: 'nt-special', name: 'NT TOUR SPECIAL MODE', sub: '১ টাকার স্পেশাল ম্যাচ', badge: 'SPECIAL MODE', badgeColor: 'bg-rose-600', count: '8 matches found', gradient: 'from-blue-600 via-indigo-800 to-amber-600', icon: 'fa-crown' },
+      { id: 'free-match', name: 'FREE MATCH', sub: 'FREE MATCH GIVEAWAY', badge: 'FREE', badgeColor: 'bg-pink-600', count: '5 matches found', gradient: 'from-amber-500 via-orange-600 to-purple-900', icon: 'fa-gift' }
+    ];
+
+    const matchesByCategory = {
+      'br-duo': [
+        { serial: '#108973', title: 'DUO TIME II MOBILE II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন', time: '2026-11-30 at 09:00 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Duo', map: 'Bermuda', maxSlots: 48, joined: 14, countdown: '03h:54m:23s', participants: ['XF_RIHAN', 'RONG PERSON', 'MD, SIFATISL'] },
+        { serial: '#108975', title: 'DUO TIME II MOBILE II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন', time: '2026-11-30 at 09:30 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Duo', map: 'Bermuda', maxSlots: 48, joined: 8, countdown: '04h:24m:23s', participants: ['UL-TRON', 'ABN SAKIB'] }
+      ],
+      'br-solo': [
+        { serial: '#108752', title: 'Solo Time | Mobile | Regular রুম ঢুকার পর কেউ আনরেজিস্ট্রেশন প্লেয়ার ইনভাইট করবেন না', time: '2026-11-30 at 10:00 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Solo', map: 'Bermuda', maxSlots: 48, joined: 22, countdown: '04h:54m:10s', participants: ['tipusikder12', 'RR.SPEED69x!', 'Hossain.69x$'] }
+      ],
+      'br-squad': Array.from({ length: 10 }, (_, i) => ({
+        serial: `#1002${20 + i}`,
+        title: `BR SQUAD SURVIVAL MATCH #${i + 1} || সবাই সবার SQUAD নিয়ে জয়েন করবেন`,
+        time: `2026-11-30 at 0${(i % 8) + 1}:00 PM`,
+        winPrize: 250,
+        perKill: 0,
+        entryFee: 5,
+        type: 'Squad',
+        map: 'Bermuda',
+        maxSlots: 48,
+        joined: 12 + i * 2,
+        countdown: `0${i + 1}h:30m:00s`,
+        participants: ['EXP-ATT4CK', 'TWR JUNAID X', 'MAHIN exe!']
+      })),
+      'lw-headshot': [
+        { serial: '#108791', title: 'LONE WOLF 2v2 || 1.3 v 2.4 || (Headshot Only)', time: '2026-11-30 at 11:30 AM', winPrize: 100, perKill: 0, entryFee: 30, type: '2v2', map: 'Iron Cage', maxSlots: 4, joined: 2, countdown: '01h:15m:00s', participants: ['FRS.P4iNX', 'STØME'] }
+      ],
+      'lone-wolf': [
+        { serial: '#108839', title: 'LONE WOLF || 2 V 2 || 1.3 V 2.4 || ম্যাচ এ কোনো রুলস নেই', time: '2026-11-30 at 12:00 PM', winPrize: 160, perKill: 0, entryFee: 50, type: '2v2', map: 'Iron Cage', maxSlots: 4, joined: 1, countdown: '02h:10m:00s', participants: ['TEAM_√.7'] }
+      ],
+      'lost-to-win': [
+        { serial: '#108899', title: 'LOSS TO WIN (যে আগে ৫ টি রাউন্ড হারবে সেই উইনার) ২ জন প্লেয়ার ম্যাচ', time: '2026-11-30 at 01:00 PM', winPrize: 70, perKill: 0, entryFee: 40, type: 'Solo (1v1)', map: 'Map 1', maxSlots: 2, joined: 1, countdown: '00h:45m:12s', participants: ['vanitas'] }
+      ],
+      'clash-squad': [
+        { serial: '#108939', title: 'CS 4V 4 || 1,3,5,7vs 2,4,6,8 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 02:30 PM', winPrize: 200, perKill: 0, entryFee: 30, type: 'Squad', map: 'Bermuda', maxSlots: 8, joined: 4, countdown: '02h:20m:00s', participants: ['Rxe-', '!!乂NARUTO!', 'fahim', 'TAMIM'] },
+        { serial: '#108940', title: 'CS 4V 4 PRO || 1,3,5,7vs 2,4,6,8 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 03:30 PM', winPrize: 320, perKill: 0, entryFee: 50, type: 'Squad', map: 'Bermuda', maxSlots: 8, joined: 2, countdown: '03h:20m:00s', participants: ['PRIME MAHIN', '111 Asil'] }
+      ],
+      'cs-1v1': [
+        { serial: '#108972', title: 'CS 1 VS 1 || 1,,v,,2,, || ছাদের উপর উঠবেন না', time: '2026-11-30 at 04:00 PM', winPrize: 80, perKill: 0, entryFee: 50, type: '1v1', map: 'Bermuda', maxSlots: 2, joined: 1, countdown: '01h:50m:00s', participants: ['LE MAHIN'] },
+        { serial: '#108974', title: 'CS 2VS 2 || 1,,3,,V,,2,,4 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 04:30 PM', winPrize: 160, perKill: 0, entryFee: 50, type: '2v2', map: 'Bermuda', maxSlots: 4, joined: 2, countdown: '02h:50m:00s', participants: ['THR VIPER', 'LE MAHIN'] }
+      ],
+      'nt-special': [
+        {
+          serial: '#86907',
+          title: 'NT TOUR SPECIAL MATCH - লিমিটেড স্লট প্রথম ৪৮ জন ঢুকতে পারবেন রুমের মধ্যে স্পেশাল ম্যাচ 🚨',
+          time: '2026-12-05 at 10:00 PM',
+          winPrize: 1000,
+          perKill: 20,
+          entryFee: 1,
+          type: 'Solo',
+          map: 'Bermuda',
+          maxSlots: 48,
+          joined: 18,
+          countdown: '17h:05m:50s',
+          prizeBreakdown: [
+            { rank: '🥇 Winner', amount: '60 Taka' },
+            { rank: '🥈 2nd Position', amount: '40 Taka' },
+            { rank: '🥉 3rd Position', amount: '20 Taka' },
+            { rank: '🔫 Per Kill', amount: '20 Taka' },
+            { rank: '🏆 Total Prize Pool', amount: '1000 Taka' }
+          ],
+          participants: ['BDGッOLI~', '▶IRX-HAMZA»', 'Prime Rahim', 'JAHID']
+        },
+        {
+          serial: '#86908',
+          title: 'NT TOUR SPECIAL MATCH - ১ টাকার স্পেশাল ধামাকা ম্যাচ 🚨',
+          time: '2026-12-10 at 10:00 PM',
+          winPrize: 1000,
+          perKill: 20,
+          entryFee: 1,
+          type: 'Solo',
+          map: 'Bermuda',
+          maxSlots: 48,
+          joined: 6,
+          countdown: '05d 17h:05m:50s',
+          prizeBreakdown: [
+            { rank: '🥇 Winner', amount: '60 Taka' },
+            { rank: '🥈 2nd Position', amount: '40 Taka' },
+            { rank: '🥉 3rd Position', amount: '20 Taka' },
+            { rank: '🔫 Per Kill', amount: '20 Taka' },
+            { rank: '🏆 Total Prize Pool', amount: '1000 Taka' }
+          ],
+          participants: ['SABBIR BHAI', 'SG..OSMAN♡']
+        }
+      ],
+      'free-match': [
+        {
+          serial: '#98820',
+          title: 'ফ্রী ম্যাচ! রুম আইডি এবং পাসওয়ার্ড টেলিগ্রাম চ্যানেলে দেওয়া হয় তাই সকলেই টেলিগ্রাম চ্যানেলে জয়েন করে আমাদের সাথে থাকুন (লিংক শীঘ্রই যুক্ত হবে)',
+          time: '2026-12-04 at 04:00 PM',
+          winPrize: 200,
+          perKill: 0,
+          entryFee: 0,
+          type: 'Solo',
+          map: 'Bermuda',
+          maxSlots: 2000,
+          joined: 1257,
+          countdown: '04d 11h:04m:13s',
+          prizeBreakdown: [
+            { rank: '🥇 Winner', amount: '50 Taka' },
+            { rank: '🥈 2nd Position', amount: '40 Taka' },
+            { rank: '🥉 3rd Position', amount: '30 Taka' },
+            { rank: '🎖️ 4-7 Top Position', amount: '20 Taka' },
+            { rank: '🏆 Total Prize Pool', amount: '200 Taka' }
+          ],
+          isFreeMatch: true,
+          participants: ['XF_RIHAN', 'RONG PERSON', 'MD, SIFATISL', 'UL-TRON', 'ABN SAKIB']
+        },
+        {
+          serial: '#98821',
+          title: 'ফ্রী ম্যাচ গিভওয়ে! রুম আইডি ও পাসওয়ার্ড টেলিগ্রাম চ্যানেলে দেওয়া হবে',
+          time: '2026-12-11 at 04:00 PM',
+          winPrize: 200,
+          perKill: 0,
+          entryFee: 0,
+          type: 'Solo',
+          map: 'Bermuda',
+          maxSlots: 2000,
+          joined: 582,
+          countdown: '11d 11h:04m:18s',
+          prizeBreakdown: [
+            { rank: '🥇 Winner', amount: '50 Taka' },
+            { rank: '🥈 2nd Position', amount: '40 Taka' },
+            { rank: '🥉 3rd Position', amount: '30 Taka' },
+            { rank: '🎖️ 4-7 Top Position', amount: '20 Taka' },
+            { rank: '🏆 Total Prize Pool', amount: '200 Taka' }
+          ],
+          isFreeMatch: true,
+          participants: ['BIJOY!!!....', 'Mr.Bambo*!']
+        }
+      ]
+    };
+
+    // ==================== COMPLETED MATCH RESULTS DATA ====================
+    const resultsData = {
+      'br-duo': [
+        { serial: '#108972', title: 'DUO TIME II MOBILE II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন', time: '2026-11-30 at 08:55 AM', prizePool: 405, perKill: 5, entryFee: 10, published: false, players: [] },
+        {
+          serial: '#108719', title: 'DUO TIME II MOBILE II REGULAR || রাত ১২:০০ টার স্পেশাল ম্যাচ', time: '2026-11-29 at 11:59 PM', prizePool: 405, perKill: 5, entryFee: 10, published: true,
+          players: [
+            { name: 'Cory5o3W', kills: 4, won: 60, winner: true },
+            { name: 'bNxT.XSabbir~', kills: 6, won: 45, winner: false },
+            { name: 'Znc Clean', kills: 5, won: 40, winner: false },
+            { name: 'ZFxMAINK69', kills: 4, won: 35, winner: true },
+            { name: 'TNR ANIK', kills: 2, won: 30, winner: false }
+          ]
+        }
+      ],
+      'br-solo': [
+        {
+          serial: '#108751', title: 'Solo Time | Mobile | Regular রুম ঢুকার পর কেউ আনরেজিস্ট্রেশন করবেন না', time: '2026-11-29 at 11:59 PM', prizePool: 405, perKill: 5, entryFee: 10, published: true,
+          players: [
+            { name: 'tipusikder12', kills: 4, won: 74, winner: true },
+            { name: 'RR.SPEED69x!', kills: 3, won: 58, winner: false },
+            { name: 'Hossain.69x$', kills: 4, won: 54, winner: false },
+            { name: 'boySha12', kills: 5, won: 40, winner: false }
+          ]
+        }
+      ],
+      'br-squad': [
+        {
+          serial: '#100215', title: 'BR SQUAD SURVIVAL MATCH || সবাই সবার SQUAD নিয়ে জয়েন করবেন', time: '2026-11-05 at 08:00 PM', prizePool: 250, perKill: 0, entryFee: 5, published: true,
+          players: [
+            { name: 'EXP-ATT4CK', kills: 0, won: 20, winner: true },
+            { name: 'TWR JUNAID X', kills: 0, won: 20, winner: true },
+            { name: 'MAHIN exe!', kills: 0, won: 20, winner: true },
+            { name: 'DOCTOR-TASLI', kills: 0, won: 20, winner: true }
+          ]
+        }
+      ],
+      'lw-headshot': [
+        {
+          serial: '#108790', title: 'LONE WOLF 2v2 || 1.3 v 2.4 || (Headshot Only)', time: '2026-11-29 at 11:30 PM', prizePool: 100, perKill: 0, entryFee: 30, published: true,
+          players: [
+            { name: 'FRS.P4iNX', kills: 0, won: 50, winner: true },
+            { name: 'STØME', kills: 0, won: 50, winner: true },
+            { name: 'HANIF"""FF', kills: 0, won: 0, winner: false },
+            { name: '★TREKE XPLO?', kills: 0, won: 0, winner: false }
+          ]
+        }
+      ],
+      'lone-wolf': [
+        {
+          serial: '#108838', title: 'LONE WOLF || 2 V 2 || 1.3 V 2.4 || ম্যাচ এ কোনো রুলস নেই', time: '2026-11-29 at 10:30 PM', prizePool: 160, perKill: 0, entryFee: 50, published: true,
+          players: [
+            { name: 'TEAM_√.7', kills: 0, won: 80, winner: true },
+            { name: 'ismail 100k', kills: 0, won: 80, winner: true },
+            { name: 'RB-ESH4Nx10!', kills: 0, won: 0, winner: false }
+          ]
+        }
+      ],
+      'lost-to-win': [
+        { serial: '#108898', title: 'LOSS TO WIN (যে আগে ৫ টি রাউন্ড হারবে সেই উইনার)', time: '2026-11-29 at 10:00 PM', prizePool: 70, perKill: 0, entryFee: 40, published: false, players: [] },
+        {
+          serial: '#108895', title: 'LOSS TO WIN (যে আগে ৫ টি রাউন্ড হারবে সেই উইনার)', time: '2026-11-29 at 09:20 PM', prizePool: 70, perKill: 0, entryFee: 40, published: true,
+          players: [
+            { name: 'vanitas', kills: 0, won: 70, winner: true },
+            { name: 'Prime Riyan', kills: 0, won: 0, winner: false }
+          ]
+        }
+      ],
+      'clash-squad': [
+        {
+          serial: '#108938', title: 'CS 4V 4 || 1,3,5,7vs 2,4,6,8 || ছাদের উপর উঠবেন না', time: '2026-11-29 at 11:20 PM', prizePool: 200, perKill: 0, entryFee: 30, published: true,
+          players: [
+            { name: 'Rxe-', kills: 0, won: 50, winner: true },
+            { name: '!!乂NARUTO!', kills: 0, won: 50, winner: true },
+            { name: 'fahim', kills: 0, won: 50, winner: true },
+            { name: 'TAMIM', kills: 0, won: 50, winner: true }
+          ]
+        }
+      ],
+      'cs-1v1': [
+        {
+          serial: '#108971', title: 'CS 1 VS 1 || 1,,v,,2,, || ছাদের উপর উঠবেন না', time: '2026-11-29 at 11:30 PM', prizePool: 80, perKill: 0, entryFee: 50, published: true,
+          players: [
+            { name: 'LE MAHIN', kills: 0, won: 80, winner: true },
+            { name: 'THR VIPER', kills: 0, won: 0, winner: false }
+          ]
+        }
+      ],
+      'nt-special': [
+        {
+          serial: '#86905', title: 'NT TOUR SPECIAL MATCH - লিমিটেড স্লট প্রথম ৪৮ জন ঢুকতে পারবেন রুমের মধ্যে স্পেশাল ম্যাচ 🚨', time: '2026-11-25 at 10:00 PM', prizePool: 1000, perKill: 20, entryFee: 1, published: true,
+          players: [
+            { name: 'BDGッOLI~', kills: 5, won: 160, winner: true },
+            { name: '▶IRX-HAMZA»', kills: 4, won: 120, winner: false },
+            { name: 'Prime Rahim', kills: 6, won: 120, winner: false },
+            { name: 'JAHID', kills: 4, won: 100, winner: false },
+            { name: 'ALVI', kills: 3, won: 60, winner: false }
+          ]
+        }
+      ],
+      'free-match': [
+        {
+          serial: '#98816', title: 'ফ্রী ম্যাচ! রুম আইডি এবং পাসওয়ার্ড টেলিগ্রাম চ্যানেলে দেওয়া হয়', time: '2026-11-06 at 04:00 PM', prizePool: 200, perKill: 0, entryFee: 0, published: true,
+          players: [
+            { name: '(GwRocky2.0)', kills: 0, won: 50, winner: true },
+            { name: '『PIASH』', kills: 0, won: 40, winner: false },
+            { name: 'AURA ASIF', kills: 0, won: 30, winner: false },
+            { name: 'Ajdnxbxbx', kills: 0, won: 20, winner: false }
+          ]
+        }
+      ]
+    };
+
+    // ==================== BENGALI RULES DATA ====================
+    const rulesData = {
+      'br-duo': `1. ম্যাচে কোনো গাড়ি চালানো যাবে না। যে গাড়ি চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না ❌\n2. ম্যাচে মধ্যে কোনো প্রকার স্নাইপার চালানো যাবে না ❌ যদি চালান তাকে ঐ ম্যাচের রেওয়ার্ড দেওয়া হবে না ❌ না ম্যাচে Female ক্যারেক্টার দিয়ে খেললে বেন খেলা যাবে না ❌ Female ক্যারেক্টার দিয়ে খেললে কোনো প্রকার রেওয়ার্ড পাবেন না ❌ BR ম্যাচ এ ৬ কিলের অধিক/বেশি করলে ডাবল এর রেওয়ার্ড দেওয়া হবে ✅\n3. ম্যাচে ডাবল ভেক্টর / শর্ট গান চালানো যাবে না ❌ যে ডাবল ভেক্টর / শর্ট গান চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না ❌\n4. ম্যাচ টাইমের ৪-৫ মিনিট আগে পাসওয়ার্ড দেওয়া হবে ✅ কাস্টম রুমে এন্ট্রি এডমিন আপনাদের কিল দেখে ডাবল স্ক্রিন রেকর্ডিং ভিডিও দিতে হবে। তারপর রিফান্ড পাবেন ⭕ নেট সমস্যা বা সার্ভার প্রবলেম এর কারণে কেউ যদি কাস্টম রুমে জয়েন করতে না পারেন, তাহলে কোন প্রকার রিফান্ড দেওয়া হবে না ❌\n5. আপনার ফ্রি ফায়ার আইডি লেভেল ৫০ এর নিচে হলে কাস্টম রুম থেকে কিক করা হবে এবং কোন প্রকার রিফান্ড দেওয়া হবে না ❌\n6. কাস্টম রুমে ঠিক টাইমে ঢুকতে না পারলে কোন রিফান্ড পাবেন না ❌ যাতে জয়েন ব্যতীত কোন বাহিরের প্লেয়ার ইনভাইট করবেন না ❌ কাস্টম রুমের আইডি এবং পাসওয়ার্ড অন্যদের মাঝে শেয়ার করবেন না।\n7. কাস্টম রুম শেষ হওয়ার ২০-২৫ মিনিটের মধ্যে সবাই সবার রিওয়ার্ড পেয়ে যাবেন। যদি ২০-২৫ মিনিটের মধ্যে রিওয়ার্ড না পান তাহলে এক ঘণ্টা অপেক্ষা করবেন তারপর না পাইলে আমাদের টেলিগ্রামে জানাবেন ✅\n8. যদি কোনো প্লেয়ার হ্যাক বা প্যানেল ব্যবহার করে তাহলে তাকে ব্যান করা হবে ❌\n9. একদিনে একবারের বেশি উইথড্র দেওয়া যাবে না। কেউ যদি একদিনে দুইবার উইথড্র দেয় তাহলে উইথড্রর পুরো টাকা ডিপোজিট ব্যালেন্সে অ্যাড করে দেওয়া হবে ❌\n10. উইথড্র লিমিট সর্বোচ্চ ৩০৫ টাকা ✅ উইথড্র এর টাকা বিকাশ দিলে ৩০ মিনিটের মধ্যে পেয়ে যাবেন আর নগদ দিলে ২ ঘণ্টার মধ্যে পেয়ে যাবেন। পারলে সবাই বিকাশে দেওয়া চেষ্টা করবেন ✅\n11. যেকোনো সমস্যার জন্য টেলিগ্রাম সাপোর্ট মেসেজ দিবেন ✅\n12. এডমিনের সিদ্ধান্ত চূড়ান্ত সিদ্ধান্ত।`,
+      'br-squad': `➡️ CHARACTER YES | ➡️ Vehicles Yes | ➡️ ALL GUN ALLOW\n✅ ম্যাচ সময়ের ২-৪ মিনিট আগে ROOM DETAILS ও পাসওয়ার্ড দেওয়া হবে ✅ সময়মতো ঢুকতে না পারলে কোন প্রকার রিফান্ড পাবেন না ❌ যদি রুম ফুল থাকে তাহলে অবজারভে যাই থাকি থাকে অবজার্ভে যাবেন ✅\n! কোন কারণ ছাড়া ভুল ক্রমে রুম থেকে কিক মারলে স্ক্রিন রেকর্ড দিতে হবে। অবশ্যই (Host Has Banned You From The Room) এই লিখা থাকা অবস্থায় স্ক্রিনশট দিয়ে দিতে না পারলে রিফান্ড দেওয়া সম্ভব না।\nID Name Stylish হলে অবশ্যই Stylish Name লিখে রেজিস্ট্রেশন করতে হবে।\n🚫 Unregistered প্লেয়ার যে ইনভাইট দিবে তাকে সহ রুম থেকে কিক দেয়া হবে। এবং ওই ম্যাচে রিফান্ড পাবেন না।\n🚫 সন্দেহজনক User কে কোন নোটিশ ছাড়াই BAN করা হবে।\n🚫 কোন প্রকার Glitch ব্যবহার করলে BAN করা হবে\n🚫 কোনো পিসি প্লেয়ার গ্রহণযোগ্য না।\n🚫 ম্যাচে জয়েন করার পরে কোনো ধরনের রিফান্ড করা হবে না।\n> কাস্টম রুমে জয়েন করার পরে কারো কোনো SERVER PROBLEM/NETWORK ISSUE হলে তার দায়িত্ব "NT TOUR" কর্তৃপক্ষ দায়ী থাকবে না। এবং কোন প্রকার রিফান্ড পাবেন না।`,
+      'lw-headshot': `DEFAULT COIN : unlimited | ROUND : 5 | LIMITED AMMO : YES ✅ | CHARACTER SKILL: NO ❌ | GUN ABILITY : NO ❌\n১. ম্যাচে সব গান চালানো যাবে LONE WOLF কোন রুলস নেই।\n২. ম্যাচ টাইমের ২-৪ মিনিট আগে পাসওয়ার্ড দেওয়া হবে। নেট সমস্যা বা সার্ভার প্রবলেম এর কারণে কেউ যদি কাস্টম রুমে জয়েন করতে না পারেন, তাহলে রিফান্ড দেওয়া হবে না\n👉 ম্যাচে ৪ জনের মধ্যে যদি ১ জন প্লেয়ার না আসে তাহলে ১/১ হবে আর যেই প্লেয়ার খেলবে না তাকে রিফান্ড দেওয়া হবে\n৩. ম্যাচে যদি (2 VS 2) হয় তাহলে ১ নাম্বার রেজিস্ট্রেশন প্লেয়ার এর সাথে ৩ নাম্বার রেজিস্ট্রেশন প্লেয়ার খেলবে এবং ২ নাম্বার রেজিস্ট্রেশন প্লেয়ার এর সাথে ৪ নাম্বার রেজিস্ট্রেশন প্লেয়ার খেলবে।\n৪. CS/LONE WOLF ম্যাচ শেষ হওয়ার পর যে টিম উইন হবে সাথে সাথে সাপোর্টে স্ক্রিনশট দিবেন। কাস্টম রুম শেষ হওয়ার ১০-২০ মিনিটের মধ্যে সবাই সবার রিওয়ার্ড পেয়ে যাবেন।`,
+      'lone-wolf': `DEFAULT COIN : unlimited | ROUND : 5 | LIMITED AMMO : YES ✅ | CHARACTER SKILL: NO ❌ | GUN ABILITY : NO ❌\n১. ম্যাচে সব গান চালানো যাবে LONE WOLF কোন রুলস নেই।\n২. ম্যাচ টাইমের ২-৪ মিনিট আগে পাসওয়ার্ড দেওয়া হবে।\n৩. ম্যাচে যদি (2 VS 2) হয় তাহলে ১ নাম্বার রেজিস্ট্রেশন প্লেয়ার এর সাথে ৩ নাম্বার রেজিস্ট্রেশন প্লেয়ার খেলবে এবং ২ নাম্বার রেজিস্ট্রেশন প্লেয়ার এর সাথে ৪ নাম্বার রেজিস্ট্রেশন প্লেয়ার খেলবে।\n৪. এডমিনের সিদ্ধান্ত চূড়ান্ত সিদ্ধান্ত।`,
+      'lost-to-win': `১. যে হারবে সেই জয়ী। যে আগে ৫ টি রাউন্ড হারবে সেই ম্যাচের উইনার বা জয়ী\n২. ম্যাচে যোগ দেওয়ার সময় অবশ্যই আপনার গেম আইডি সঠিকভাবে মিলিয়ে নিবেন। গেম আইডি ছাড়া বা অন্য কিছু লিখে জয়েন করলে ম্যাচ খেলতে দেওয়া হবে না।\n৩. আপনি যে আইডি দিয়ে খেলবেন, সেই আইডি লেভেল কমপক্ষে ৪০ হতে হবে এর কম হলে আপনাকে ম্যাচ খেলতে দেওয়া হবে না।\n৪. NT Tour এ একটির বেশি একাউন্ট অথবা একটির বেশি গেম আইডি থাকলে নোটিশ ছাড়া ব্যান করা হবে 🚫`,
+      'clash-squad': `DEFAULT COIN : 9950 | ROUND : 7 ✅ | LIMITED AMMO : NO ❌ | CHARACTER SKILL: NO ❌ | GUN ABILITY : NO ❌\nম্যাচে ভিতরে কোন ঘরের ছাদে ওপর ওঠা নাই। উঠলে রেওয়ার্ড পাবেন না 🚫\n১. ম্যাচে DOUBLE VECTOR, MAG-7, TROGON, M590 চালানো যাবে না। যে চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না।\n২. ম্যাচে কোনো প্রকার লঞ্চার চালানো যাবে না ❌ গ্রেনেড/ফ্ল্যাশ ❌ এসব কিছু ইউজ করবেন না আর ম্যাচের মধ্যে ঘরের উপর কিংবা কোন কিছুর উপর উঠবে না ❌\n৩. ম্যাচ টাইমের ৪-৫ মিনিট আগে পাসওয়ার্ড দেওয়া হবে।\n৪. আপনার ফ্রি ফায়ার আইডি লেভেল ৫০ এর নিচে হলে কাস্টম রুম থেকে কিক করা হবে এবং কোন প্রকার রিফান্ড দেওয়া হবে না।`,
+      'cs-1v1': `DEFAULT COIN : 9950 | ROUND : 7 ✅ | LIMITED AMMO : NO ❌ | CHARACTER SKILL: NO ❌ | GUN ABILITY : NO ❌\n১. ম্যাচে DOUBLE VECTOR, MAG-7, TROGON, M590 চালানো যাবে না।\n২. ম্যাচে কোনো প্রকার লঞ্চার/গ্রেনেড/ফ্ল্যাশ চালানো যাবে না ❌ এবং ঘরের ছাদের উপর উঠবে না ❌\n৩. ম্যাচ টাইমের ৪-৫ মিনিট আগে পাসওয়ার্ড দেওয়া হবে।\n৪. এডমিনের সিদ্ধান্ত চূড়ান্ত সিদ্ধান্ত।`,
+      'nt-special': `NT TOUR SPECIAL MODE (১ টাকার স্পেশাল ম্যাচ - BR Duo/Solo Classic Rules):\n1. ম্যাচে কোনো গাড়ি চালানো যাবে না। যে গাড়ি চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না ❌\n2. ম্যাচে মধ্যে কোনো প্রকার স্নাইপার চালানো যাবে না ❌ এবং Female ক্যারেক্টার দিয়ে খেলা যাবে না ❌\n3. ম্যাচে ডাবল ভেক্টর / শর্ট গান চালানো যাবে না ❌\n4. ম্যাচ টাইমের ৪-৫ মিনিট আগে পাসওয়ার্ড দেওয়া হবে ✅\n5. আপনার ফ্রি ফায়ার আইডি লেভেল ৫০ এর নিচে হলে কাস্টম রুম থেকে কিক করা হবে।\n6. কাস্টম রুম শেষ হওয়ার ২০-২৫ মিনিটের মধ্যে সবাই সবার রিওয়ার্ড পেয়ে যাবেন।\n7. এডমিনের সিদ্ধান্ত চূড়ান্ত সিদ্ধান্ত।`,
+      'free-match': `FREE MATCH GIVEAWAY RULES:\n১. ম্যাচে কোনো গাড়ি চালানো যাবে না। যে গাড়ি চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না।\n২. ম্যাচ মধ্যে কোনো প্রকার স্নাইপার চালানো যাবে না। যদি চালান তাকে ঐ ম্যাচের রেওয়ার্ড দেওয়া হবে না।\n৩. ডাবল ভেক্টর চালানো যাবে না। যে ডাবল ভেক্টর চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না।\n৪. ম্যাচ টাইমের ৪-৫ মিনিট আগে পাসওয়ার্ড দেওয়া হবে টেলিগ্রাম চ্যানেলে।\n৫. আপনার ফ্রি ফায়ার আইডি লেভেল ৫০ এর নিচে হলে কাস্টম রুম থেকে কিক করা হবে এবং কোন প্রকার রিফান্ড দেওয়া হবে না।\n৬. কাস্টম রুম শেষ হওয়ার ১০-১৫ মিনিটের মধ্যে সবাই সবার রিওয়ার্ড পেয়ে যাবেন।\n৭. এডমিনের সিদ্ধান্ত চূড়ান্ত সিদ্ধান্ত।`
+    };
+
+    // ==================== TOP PLAYERS DATA ====================
+    const topPlayersData = {
+      daily: [
+        { name: 'tamim1890', kills: 9, matches: 3, won: 104 },
+        { name: 'mdhosen0', kills: 10, matches: 4, won: 90 },
+        { name: 'rifadmk', kills: 7, matches: 2, won: 87 },
+        { name: 'md22', kills: 6, matches: 1, won: 76 },
+        { name: 'fuadarabi', kills: 6, matches: 2, won: 74 },
+        { name: 'Mdmain', kills: 3, matches: 2, won: 63 },
+        { name: 'MdParvez07', kills: 3, matches: 1, won: 58 },
+        { name: 'siamhasan12', kills: 3, matches: 1, won: 58 },
+        { name: 'ONLYDIROX', kills: 4, matches: 1, won: 54 },
+        { name: 'mdrifat59', kills: 2, matches: 1, won: 43 }
+      ],
+      weekly: [
+        { name: 'tamim1890', kills: 45, matches: 14, won: 540 },
+        { name: 'BDGッOLI~', kills: 38, matches: 12, won: 490 },
+        { name: 'rifadmk', kills: 31, matches: 11, won: 410 },
+        { name: 'fuadarabi', kills: 28, matches: 10, won: 365 },
+        { name: 'siamhasan12', kills: 22, matches: 9, won: 290 }
+      ],
+      monthly: [
+        { name: 'enam1122', kills: 399, matches: 115, won: 4888 },
+        { name: 'rahim4433', kills: 393, matches: 110, won: 4860 },
+        { name: 'mahin7711', kills: 377, matches: 105, won: 4571 },
+        { name: 'hasira', kills: 388, matches: 83, won: 4437 },
+        { name: 'asaddd', kills: 439, matches: 157, won: 4173 },
+        { name: 'ashikur55', kills: 329, matches: 84, won: 3926 },
+        { name: 'Nxt111', kills: 383, matches: 102, won: 3885 }
+      ]
+    };
+
+    // ==================== NOTIFICATIONS LIST (20 Messages, NT Tour rebranded, no links) ====================
+    const notificationsList = [
+      { type: 'যোগ্য', time: '৭ ঘণ্টা আগে - রাত ৮:০৫', title: '8:20 pm BR Duo ম্যাচ নোটিশ 🎯', body: '8:20 pm BR Duo ম্যাচের রেজাল্ট পাওয়া যায় নাই যারা পজিশন হয়েছেন তারা সাপোর্টে স্ক্রিনশট জমা দেন।' },
+      { type: 'যোগ্য', time: '১৭ ঘণ্টা আগে - সকাল ১১:৪০', title: '🔥 TODAY MATCH NOTICE 🔥', body: '⭐ BR SOLO // BR DUO | ⭐ BR SQUAD SURVIVAL | ⭐ CS 4V4 II 2V2 | ⭐ LOSS TO WIN | ⭐ LONE WOLF HEADSHOT | 🎉 ম্যাচে স্লট খালি আছে!' },
+      { type: 'যোগ্য', time: '১ দিন আগে - রাত ৮:২৪', title: '🔥 MATCH OPEN 🔥', body: 'BR SOLO I BR DUO | CS 4V4 | CS 2V2 | LONE WOLF | স্লট খালি, সাহস থাকলে জয়েন করো!' },
+      { type: 'যোগ্য', time: '১ দিন আগে - দুপুর ১:১৪', title: 'লাস্ট ওয়ার্নিং নোটিশ 🚨', body: 'অনাকাঙ্ক্ষিত প্লেয়ার ইনভাইট দিলে ফ্রি কিল নেওয়ার কারণে তার একাউন্ট ব্যালেন্স জিরো করে দেওয়া হলো ❌' },
+      { type: 'যোগ্য', time: '২ দিন আগে - সকাল ১০:০৩', title: '「 MATCH NOTICE 」', body: '🔥 সারাদিনের জমজমাট ম্যাচ! BR II BR SQUAD SURVIVAL, CS 4V4, LONE WOLF II HEADSHOT' },
+      ...Array.from({ length: 15 }, (_, i) => ({
+        type: 'যোগ্য',
+        time: `${i + 3} দিন আগে`,
+        title: `NT TOUR আপডেট নোটিশ #${i + 6} ⚡`,
+        body: `১ টাকার স্পেশাল ম্যাচ এবং ডেইলি ফ্রি গিভওয়ে ম্যাচে জয়েন করে জিতে নিন আকর্ষণীয় পুরস্কার।`
+      }))
+    ];
+
+    // ==================== INITIALIZATION & UI UPDATERS ====================
+    function initApp() {
+      renderCategoriesGrid();
+      renderResultsTabs();
+      renderResultsList();
+      renderMyMatches();
+      updateHeaderAndStats();
+      startBannerCarousel();
+    }
+
+    function updateHeaderAndStats() {
+      document.getElementById('header-username').textContent = appState.user.username;
+      document.getElementById('header-ntid').textContent = `#${appState.user.ntId}`;
+      document.getElementById('header-balance').textContent = appState.user.balance;
+      document.getElementById('profile-username').textContent = appState.user.username;
+      document.getElementById('profile-ntid').textContent = appState.user.ntId;
+      document.getElementById('stat-played').textContent = appState.user.matchesPlayed;
+      document.getElementById('stat-balance').textContent = appState.user.balance;
+      document.getElementById('stat-won').textContent = appState.user.totalWon;
+    }
+
+    // Banner Carousel Auto-Slide
+    let bannerIdx = 0;
+    function startBannerCarousel() {
+      setInterval(() => {
+        bannerIdx = (bannerIdx + 1) % 4;
+        const track = document.getElementById('banner-track');
+        if (track) track.style.transform = `translateX(-${bannerIdx * 100}%)`;
+        const dots = document.getElementById('banner-dots')?.children;
+        if (dots) {
+          Array.from(dots).forEach((dot, idx) => {
+            dot.className = idx === bannerIdx ? 'w-4 h-1.5 rounded-full bg-amber-400 transition-all' : 'w-1.5 h-1.5 rounded-full bg-white/40 transition-all';
+          });
+        }
+      }, 3500);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      appState.viewStack = [];
+      document.getElementById('sub-views-container').classList.add('hidden');
+      document.getElementById('sub-header').classList.add('hidden');
+      document.getElementById('main-header').classList.remove('hidden');
+      document.getElementById('bottom-nav').classList.remove('hidden');
+
+      ['play', 'mymatches', 'results', 'profile'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabId);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabId;
+        btn.className = isCurrent
+          ? 'nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-amber-500 transition'
+          : 'nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-500 dark:text-gray-400 transition';
+      });
+
+      if (tabId === 'mymatches') renderMyMatches();
+      if (tabId === 'results') renderResultsList();
+      updateHeaderAndStats();
+    }
+
+    function openSubView(viewName, payload = null) {
+      appState.viewStack.push({ viewName, payload });
+      renderCurrentSubView();
+    }
+
+    function goBack() {
+      appState.viewStack.pop();
+      if (appState.viewStack.length === 0) {
+        switchTab(appState.activeTab);
+      } else {
+        renderCurrentSubView();
+      }
+    }
+
+    function renderCurrentSubView() {
+      const current = appState.viewStack[appState.viewStack.length - 1];
+      if (!current) return switchTab(appState.activeTab);
+
+      ['play', 'mymatches', 'results', 'profile'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+      });
+      document.getElementById('main-header').classList.add('hidden');
+      document.getElementById('sub-header').classList.remove('hidden');
+      document.getElementById('sub-views-container').classList.remove('hidden');
+
+      const titleEl = document.getElementById('sub-header-title');
+      const refreshBtn = document.getElementById('sub-header-refresh');
+      refreshBtn.classList.add('hidden');
+
+      const container = document.getElementById('sub-views-container');
+
+      switch (current.viewName) {
+        case 'category-matches':
+          const cat = categories.find(c => c.id === current.payload);
+          titleEl.textContent = cat.name;
+          refreshBtn.classList.remove('hidden');
+          renderCategoryMatchesScreen(cat, container);
+          break;
+        case 'match-details':
+          titleEl.textContent = 'Details Page';
+          renderMatchDetailsScreen(current.payload, container);
+          break;
+        case 'result-details':
+          titleEl.textContent = 'Match result';
+          renderResultDetailsScreen(current.payload, container);
+          break;
+        case 'wallet':
+          titleEl.textContent = 'My Wallet';
+          renderWalletScreen(container);
+          break;
+        case 'transaction-history':
+          titleEl.textContent = 'MY HISTORY';
+          renderTransactionHistoryScreen(container);
+          break;
+        case 'withdraw':
+          titleEl.textContent = 'Withdraw Money';
+          renderWithdrawScreen(container);
+          break;
+        case 'add-money':
+          titleEl.textContent = 'Payment';
+          renderAddMoneyStep1(container);
+          break;
+        case 'add-money-methods':
+          titleEl.textContent = 'Payment';
+          renderAddMoneyStep2(container);
+          break;
+        case 'add-money-gateway':
+          titleEl.textContent = 'Payment';
+          renderAddMoneyStep3(current.payload, container);
+          break;
+        case 'my-profile':
+          titleEl.textContent = 'My Profile';
+          renderMyProfileScreen(container);
+          break;
+        case 'all-rules':
+          titleEl.textContent = 'All Rules';
+          renderAllRulesScreen(container);
+          break;
+        case 'top-players':
+          titleEl.textContent = 'Leaderboard';
+          renderTopPlayersScreen(container);
+          break;
+        case 'notifications':
+          titleEl.textContent = 'নোটিফিকেশন';
+          renderNotificationsScreen(container);
+          break;
+      }
+    }
+
+    // ==================== RENDER PLAY CATEGORIES ====================
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = categories.map(cat => `
+        <div onclick="openSubView('category-matches', '${cat.id}')" class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-md active:scale-[0.97] transition cursor-pointer flex flex-col">
+          <div class="h-28 bg-gradient-to-br ${cat.gradient} relative p-2.5 flex flex-col justify-between overflow-hidden">
+            <div class="flex justify-between items-start z-10">
+              <span class="text-[9px] font-extrabold text-white/80 tracking-wider">NT TOUR</span>
+              <span class="${cat.badgeColor} text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow">${cat.badge}</span>
+            </div>
+            <div class="z-10">
+              ${cat.sub ? `<div class="text-[10px] font-bold text-amber-300 font-bengali leading-tight">${cat.sub}</div>` : ''}
+              <div class="text-sm font-black text-white leading-tight drop-shadow">${cat.name}</div>
+            </div>
+            <i class="fa-solid ${cat.icon} absolute -bottom-2 -right-2 text-6xl text-white/10"></i>
+          </div>
+          <div class="p-2.5 text-center bg-white dark:bg-[#141927]">
+            <div class="text-xs font-extrabold text-gray-800 dark:text-gray-100 truncate">${cat.name}</div>
+            <div class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">${cat.count}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== RENDER CATEGORY MATCH LIST + REFRESH ====================
+    function triggerRefresh() {
+      const current = appState.viewStack[appState.viewStack.length - 1];
+      if (!current || current.viewName !== 'category-matches') return;
+      const container = document.getElementById('sub-views-container');
+      container.innerHTML = `
+        <div class="space-y-3 py-2">
+          <div class="text-xs font-bold text-gray-400">Loading matches...</div>
+          ${[1, 2].map(() => `
+            <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 space-y-3 skeleton">
+              <div class="flex gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gray-800"></div>
+                <div class="flex-1 space-y-2">
+                  <div class="h-4 bg-gray-800 rounded w-3/4"></div>
+                  <div class="h-3 bg-gray-800 rounded w-1/2"></div>
+                </div>
+              </div>
+              <div class="h-12 bg-gray-800 rounded-xl"></div>
+              <div class="h-9 bg-gray-800 rounded-xl"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      setTimeout(() => {
+        const cat = categories.find(c => c.id === current.payload);
+        renderCategoryMatchesScreen(cat, container);
+        showToast('ম্যাচ লিস্ট রিফ্রেশ করা হয়েছে!');
+      }, 650);
+    }
+
+    function renderCategoryMatchesScreen(cat, container) {
+      const matches = matchesByCategory[cat.id] || [];
+      container.innerHTML = matches.map((m, idx) => {
+        const isJoined = appState.joinedMatches.some(jm => jm.serial === m.serial);
+        const spotsLeft = Math.max(0, m.maxSlots - m.joined);
+        const progressPct = Math.min(100, Math.round((m.joined / m.maxSlots) * 100));
+
+        return `
+          <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow-lg space-y-3 relative">
+            <!-- Serial Number Badge -->
+            <span class="absolute top-3 right-3 bg-amber-500 text-black text-[11px] font-extrabold px-2 py-0.5 rounded-md shadow">${m.serial}</span>
+
+            <!-- Match Header -->
+            <div onclick="openSubView('match-details', { catId: '${cat.id}', idx: ${idx} })" class="flex items-start gap-3 pr-16 cursor-pointer">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-white text-xl shrink-0 shadow">
+                <i class="fa-solid ${cat.icon}"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold leading-snug font-bengali text-gray-900 dark:text-white">${m.title}</h3>
+                <p class="text-[11px] text-amber-500 font-semibold mt-1">${m.time}</p>
+              </div>
+            </div>
+
+            <!-- Prize / Per Kill / Entry Grid -->
+            <div class="grid grid-cols-3 gap-2 text-center bg-gray-50 dark:bg-[#0e1320] p-2.5 rounded-xl border border-gray-200 dark:border-gray-800/80">
+              <div>
+                <div class="text-[10px] text-gray-500 uppercase font-bold">WIN PRIZE</div>
+                <div class="text-sm font-extrabold text-gray-900 dark:text-white mt-0.5">${m.winPrize} TK</div>
+              </div>
+              <div class="border-x border-gray-200 dark:border-gray-800">
+                <div class="text-[10px] text-gray-500 uppercase font-bold">PER KILL</div>
+                <div class="text-sm font-extrabold text-gray-900 dark:text-white mt-0.5">${m.perKill} TK</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-gray-500 uppercase font-bold">ENTRY FEE</div>
+                <div class="text-sm font-extrabold text-amber-500 mt-0.5">${m.entryFee} TK</div>
+              </div>
+            </div>
+
+            <!-- Type / Map / Device -->
+            <div class="flex items-center justify-between text-xs font-bold px-2 text-gray-700 dark:text-gray-300">
+              <span>${m.type}</span>
+              <span>${m.map}</span>
+              <span class="text-[11px] text-gray-400">MOBILE</span>
+            </div>
+
+            <!-- Progress + Join Button -->
+            <div class="flex items-center gap-3">
+              <div class="flex-1">
+                <div class="w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: ${progressPct}%"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-semibold">
+                  <span>Only ${spotsLeft} spots are left</span>
+                  <span>${m.joined}/${m.maxSlots}</span>
+                </div>
+              </div>
+              <button onclick="joinMatch('${cat.id}', ${idx})" class="px-5 py-2 rounded-xl font-extrabold text-xs shadow transition active:scale-95 ${isJoined ? 'bg-gray-700 text-emerald-400 border border-emerald-500/40' : 'bg-emerald-500 hover:bg-emerald-400 text-black'}">
+                ${isJoined ? 'Joined ✓' : 'Join'}
+              </button>
+            </div>
+
+            <!-- Room Details & Prize Pool Buttons -->
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button onclick="showRoomDetailsModal('${m.serial}', '${m.title.replace(/'/g, '')}', '${m.time}', ${isJoined})" class="py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-400 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-key"></i> Room Details
+              </button>
+              <button onclick="showPrizePoolModal('${cat.id}', ${idx})" class="py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-400 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-trophy"></i> Prize Pool
+              </button>
+            </div>
+
+            <!-- Countdown Footer -->
+            <div class="bg-rose-950/50 border border-rose-500/30 rounded-xl py-2 px-3 flex items-center justify-center gap-2 text-rose-400 text-xs font-extrabold">
+              <i class="fa-regular fa-clock"></i> STARTS IN ${m.countdown}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== JOIN MATCH LOGIC ====================
+    function joinMatch(catId, idx) {
+      const m = matchesByCategory[catId][idx];
+      if (appState.joinedMatches.some(jm => jm.serial === m.serial)) {
+        showToast('আপনি ইতিমধ্যে এই ম্যাচে জয়েন করেছেন!');
+        return;
+      }
+      if (appState.user.balance < m.entryFee) {
+        openModal(`
+          <div class="text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-500 mx-auto flex items-center justify-center text-2xl"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <h3 class="text-base font-extrabold text-red-400">পর্যাপ্ত ব্যালেন্স নেই!</h3>
+            <p class="text-xs text-gray-400 font-bengali">এই ম্যাচে জয়েন করতে <b>৳${m.entryFee}</b> প্রয়োজন। আপনার বর্তমান ব্যালেন্স <b>৳${appState.user.balance}</b>।</p>
+            <div class="flex gap-2 pt-2">
+              <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-800 text-xs font-bold">বন্ধ করুন</button>
+              <button onclick="closeModal(); openSubView('add-money')" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-black text-xs font-extrabold">টাকা অ্যাড করুন</button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      // Deduct entry fee & update user stats legally
+      appState.user.balance -= m.entryFee;
+      appState.user.matchesPlayed += 1;
+      m.joined += 1;
+      m.participants.unshift(appState.user.username);
+
+      appState.joinedMatches.unshift({
+        serial: m.serial,
+        title: m.title,
+        time: m.time,
+        entryFee: m.entryFee,
+        wonAmount: 0
+      });
+
+      if (m.entryFee > 0) {
+        appState.transactions.matchEntry.unshift({
+          amount: m.entryFee,
+          date: new Date().toLocaleString('en-GB'),
+          serial: m.serial
+        });
+      }
+
+      updateHeaderAndStats();
+      renderCurrentSubView();
+      showToast(`সফলভাবে ${m.serial} ম্যাচে জয়েন সম্পন্ন হয়েছে!`);
+    }
+
+    // ==================== ROOM DETAILS & PRIZE POOL POPUPS ====================
+    function showRoomDetailsModal(serial, title, time, isJoined) {
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-gray-800 pb-2.5">
+            <div class="flex items-center gap-2 text-emerald-400 font-extrabold text-sm">
+              <i class="fa-solid fa-circle-info"></i> রুমের তথ্য
+            </div>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="text-xs font-bold text-gray-300">${time} • ${serial}</div>
+          ${isJoined
+            ? `<div class="bg-emerald-500/15 border border-emerald-500/40 rounded-xl p-3 text-xs text-emerald-300 font-bengali">✅ আপনি এই ম্যাচে জয়েন করেছেন! ম্যাচ শুরুর ৫-১০ মিনিট আগে এখানে Room ID এবং Password দেওয়া হবে।</div>`
+            : `<div class="bg-red-500/15 border border-red-500/40 rounded-xl p-3 flex items-center gap-2 text-xs text-red-400 font-bold font-bengali"><i class="fa-solid fa-circle-xmark"></i> আপনি এই ম্যাচে জয়েন করেননি</div>`
+          }
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold font-bengali">বন্ধ করুন</button>
+        </div>
+      `);
+    }
+
+    function showPrizePoolModal(catId, idx) {
+      const m = matchesByCategory[catId][idx];
+      const breakdownHtml = m.prizeBreakdown
+        ? m.prizeBreakdown.map(item => `
+            <div class="flex justify-between items-center py-1.5 border-b border-gray-800/70 text-xs">
+              <span class="font-bold text-gray-200">${item.rank}</span>
+              <span class="font-extrabold text-amber-400">${item.amount}</span>
+            </div>
+          `).join('')
+        : `
+            <div class="flex justify-between items-center py-1.5 border-b border-gray-800/70 text-xs">
+              <span class="font-bold text-gray-200">🥇 Winner Prize</span>
+              <span class="font-extrabold text-amber-400">${m.winPrize} Taka</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 text-xs">
+              <span class="font-bold text-gray-200">🔫 Per Kill</span>
+              <span class="font-extrabold text-emerald-400">${m.perKill} Taka</span>
+            </div>
+          `;
+
+      openModal(`
+        <div class="space-y-3 text-center">
+          <button onclick="closeModal()" class="w-7 h-7 rounded-full bg-gray-800 text-gray-300 mx-auto flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+          <h3 class="text-base font-black text-amber-400 tracking-wide">TOTAL WINPRIZE</h3>
+          <p class="text-[11px] text-gray-400 font-bengali leading-relaxed">${m.title}</p>
+          <div class="bg-[#0e1320] rounded-xl p-3 text-left border border-gray-800">
+            ${breakdownHtml}
+          </div>
+          ${m.isFreeMatch ? `<p class="text-[11px] text-sky-300 font-bengali">ফ্রি ম্যাচের পাসওয়ার্ড টেলিগ্রাম চ্যানেলে দেওয়া হবে তাই সবার আগে টেলিগ্রাম চ্যানেলে জয়েন হয়ে থাকেন 💥</p>` : ''}
+        </div>
+      `);
+    }
+
+    // ==================== MATCH DETAILS & PARTICIPANTS SCREEN ====================
+    function renderMatchDetailsScreen({ catId, idx }, container) {
+      const m = matchesByCategory[catId][idx];
+      const ruleText = rulesData[catId] || rulesData['br-duo'];
+      container.innerHTML = `
+        <div class="space-y-3.5">
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex justify-between items-start gap-2">
+              <h2 class="text-sm font-extrabold font-bengali leading-snug">${m.title}</h2>
+              <span class="bg-amber-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded">${m.serial}</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+              <span class="bg-gray-800 px-2.5 py-1 rounded-lg">Type: <b class="text-amber-400">${m.type}</b></span>
+              <span class="bg-gray-800 px-2.5 py-1 rounded-lg">Version: <b class="text-amber-400">TPP</b></span>
+              <span class="bg-gray-800 px-2.5 py-1 rounded-lg">Map: <b class="text-amber-400">${m.map}</b></span>
+              <span class="bg-gray-800 px-2.5 py-1 rounded-lg">Entry Fee: <b class="text-emerald-400">${m.entryFee} TK</b></span>
+            </div>
+            <div class="text-xs text-gray-400">Match Schedule: <span class="text-white font-semibold">${m.time}</span></div>
+          </div>
+
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase text-amber-400">Prize Details</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-[#0d111c] p-2.5 rounded-xl border border-gray-800 text-xs">Winning Prize: <b class="text-amber-400">${m.winPrize} TK</b></div>
+              <div class="bg-[#0d111c] p-2.5 rounded-xl border border-gray-800 text-xs">Per Kill: <b class="text-emerald-400">${m.perKill} TK</b></div>
+            </div>
+            <div class="bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold p-2 rounded-lg text-center">
+              Room details will be shared before 5-10 minutes of match start time.
+            </div>
+          </div>
+
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase text-amber-400">Match Instructions and Rules</h3>
+            <pre class="whitespace-pre-wrap font-bengali text-xs text-gray-300 leading-relaxed">${ruleText}</pre>
+          </div>
+
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-xs font-extrabold uppercase text-amber-400">Registered Participants</h3>
+              <span class="text-[11px] text-gray-400">${m.participants.length} Players</span>
+            </div>
+            <div class="space-y-1.5">
+              ${m.participants.map((p, i) => `
+                <div class="flex items-center gap-3 bg-[#0d111c] px-3 py-2 rounded-xl border border-gray-800/80 text-xs">
+                  <span class="w-5 h-5 rounded-full bg-gray-800 text-amber-400 font-bold flex items-center justify-center text-[10px]">${i + 1}</span>
+                  <span class="font-bold ${p === appState.user.username ? 'text-emerald-400' : 'text-gray-200'}">${p} ${p === appState.user.username ? '(You)' : ''}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== MY MATCHES SCREEN ====================
+    function renderMyMatches() {
+      const listEl = document.getElementById('mymatches-list');
+      document.getElementById('mymatches-count').textContent = `${appState.joinedMatches.length} Joined`;
+
+      if (appState.joinedMatches.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-8 text-center space-y-2">
+            <div class="w-14 h-14 rounded-full bg-gray-800 text-gray-500 mx-auto flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <h3 class="text-sm font-extrabold">কোনো ম্যাচে জয়েন করা হয়নি</h3>
+            <p class="text-xs text-gray-500 font-bengali">আপনি যখন Play ট্যাব থেকে কোনো ম্যাচে জয়েন করবেন, তখন সেটি অটোমেটিক এখানে যুক্ত হবে।</p>
+            <button onclick="switchTab('play')" class="mt-2 px-5 py-2 rounded-xl bg-amber-500 text-black text-xs font-extrabold">ম্যাচ দেখুন</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = appState.joinedMatches.map((jm, idx) => `
+        <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow relative">
+          <span class="absolute top-3 right-3 bg-sky-500/20 text-sky-400 text-[11px] font-extrabold px-2 py-0.5 rounded">TK ${jm.entryFee}</span>
+          <div class="flex items-start gap-3 pr-14">
+            <span class="text-sm font-black text-gray-400 mt-1">${idx + 1}</span>
+            <div>
+              <h3 class="text-xs font-extrabold text-emerald-400 font-bengali">${jm.title}</h3>
+              <p class="text-[11px] text-gray-400 mt-1">${jm.time}</p>
+              <p class="text-xs font-bold mt-1">Won Amount: <span class="text-amber-400">${jm.wonAmount} TK</span></p>
+            </div>
+          </div>
+          <span class="absolute bottom-3 right-3 text-xs font-bold text-gray-500">${jm.serial}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== RESULTS SCREEN & LEADERBOARD ====================
+    function renderResultsTabs() {
+      const container = document.getElementById('results-category-tabs');
+      container.innerHTML = categories.map(cat => {
+        const active = appState.selectedResultCategory === cat.id;
+        return `
+          <button onclick="selectResultCategory('${cat.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${active ? 'bg-amber-500 text-black shadow' : 'bg-white dark:bg-[#141927] text-gray-500 dark:text-gray-300 border border-gray-200 dark:border-gray-800'}">
+            ${cat.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectResultCategory(catId) {
+      appState.selectedResultCategory = catId;
+      renderResultsTabs();
+      renderResultsList();
+    }
+
+    function renderResultsList() {
+      const list = resultsData[appState.selectedResultCategory] || [];
+      const container = document.getElementById('results-match-list');
+      container.innerHTML = list.map((res, idx) => `
+        <div onclick="openSubView('result-details', { catId: '${appState.selectedResultCategory}', idx: ${idx} })" class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow space-y-3 cursor-pointer active:scale-[0.99] transition relative">
+          <span class="absolute top-3 right-3 bg-emerald-500 text-black text-[11px] font-extrabold px-2 py-0.5 rounded">${res.serial}</span>
+          <div class="pr-16">
+            <h3 class="text-xs font-extrabold font-bengali">${res.title}</h3>
+            <p class="text-[11px] text-amber-500 font-semibold mt-1">${res.time}</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center bg-gray-50 dark:bg-[#0e1320] p-2 rounded-xl border border-gray-200 dark:border-gray-800">
+            <div>
+              <div class="text-[10px] text-gray-500 font-bold">WIN PRIZE</div>
+              <div class="text-xs font-extrabold mt-0.5">${res.prizePool} TK</div>
+            </div>
+            <div class="border-x border-gray-200 dark:border-gray-800">
+              <div class="text-[10px] text-gray-500 font-bold">PER KILL</div>
+              <div class="text-xs font-extrabold mt-0.5">${res.perKill}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-gray-500 font-bold">ENTRY FEE</div>
+              <div class="text-xs font-extrabold text-amber-500 mt-0.5">${res.entryFee}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderResultDetailsScreen({ catId, idx }, container) {
+      const res = resultsData[catId][idx];
+      if (!res.published || res.players.length === 0) {
+        container.innerHTML = `
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-10 text-center space-y-3 mt-6">
+            <h3 class="text-base font-extrabold">No players yet</h3>
+            <p class="text-xs text-gray-400">The result for this match hasn't been published.</p>
+            <button onclick="renderCurrentSubView()" class="px-6 py-2.5 rounded-xl bg-amber-500 text-black text-xs font-extrabold">Try again</button>
+          </div>
+        `;
+        return;
+      }
+
+      const p1 = res.players[0];
+      const p2 = res.players[1];
+      const p3 = res.players[2];
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 space-y-2">
+            <h2 class="text-xs font-extrabold font-bengali">${res.title}</h2>
+            <p class="text-[11px] text-gray-400">${res.time}</p>
+            <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+              <div class="bg-[#0d111c] p-2 rounded-xl border border-gray-800"><div class="text-[10px] text-gray-500">PRIZE POOL</div><div class="text-sm font-extrabold text-amber-400">৳${res.prizePool}</div></div>
+              <div class="bg-[#0d111c] p-2 rounded-xl border border-gray-800"><div class="text-[10px] text-gray-500">PER KILL</div><div class="text-sm font-extrabold text-emerald-400">৳${res.perKill}</div></div>
+              <div class="bg-[#0d111c] p-2 rounded-xl border border-gray-800"><div class="text-[10px] text-gray-500">ENTRY FEE</div><div class="text-sm font-extrabold">৳${res.entryFee}</div></div>
+            </div>
+          </div>
+
+          <!-- TOP PLAYERS PODIUM -->
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4">
+            <div class="text-[11px] font-extrabold text-gray-400 uppercase mb-3">TOP PLAYERS</div>
+            <div class="grid grid-cols-3 gap-2 items-end text-center">
+              ${p2 ? `<div class="space-y-1"><div class="w-10 h-10 rounded-full bg-gray-600 text-white font-black flex items-center justify-center mx-auto">2</div><div class="text-[11px] font-bold truncate">${p2.name}</div><div class="text-[10px] text-amber-400 font-bold">৳${p2.won} • ${p2.kills} kills</div></div>` : '<div></div>'}
+              ${p1 ? `<div class="space-y-1"><div class="w-12 h-12 rounded-full bg-amber-500 text-black font-black text-lg flex items-center justify-center mx-auto shadow-lg">1</div><div class="text-xs font-extrabold truncate">${p1.name}</div><div class="text-[11px] text-emerald-400 font-extrabold">৳${p1.won} • ${p1.kills} kills</div></div>` : '<div></div>'}
+              ${p3 ? `<div class="space-y-1"><div class="w-10 h-10 rounded-full bg-amber-800 text-white font-black flex items-center justify-center mx-auto">3</div><div class="text-[11px] font-bold truncate">${p3.name}</div><div class="text-[10px] text-amber-400 font-bold">৳${p3.won} • ${p3.kills} kills</div></div>` : '<div></div>'}
+            </div>
+          </div>
+
+          <!-- ALL PLAYERS LIST -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold text-gray-400 px-1">
+              <span>All players</span>
+              <span>${res.players.length} players</span>
+            </div>
+            ${res.players.map((pl, idx) => `
+              <div class="bg-[#141927] border border-gray-800 rounded-xl px-3.5 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'} font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
+                  <div>
+                    <div class="text-xs font-extrabold">${pl.name}</div>
+                    <div class="text-[11px] text-gray-400">${pl.kills} kills</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${pl.winner ? `<span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold px-2 py-0.5 rounded">WINNER</span>` : ''}
+                  <span class="text-sm font-black text-emerald-400">৳${pl.won}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== WALLET & TRANSACTION HISTORY ====================
+    function renderWalletScreen(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-gray-400 font-bold">TOTAL CASH BALANCE</div>
+              <div class="text-2xl font-black text-white mt-0.5">BDT ${appState.user.balance}</div>
+            </div>
+            <button onclick="openSubView('transaction-history')" class="text-xs font-bold text-amber-400 flex items-center gap-1">
+              View Transaction History <i class="fa-solid fa-chevron-right"></i>
             </button>
           </div>
 
-          <div class="action-pair">
-            <button class="btn-sub" onclick="showNotice('Room Details (${m.id})', 'ম্যাচ শুরু হওয়ার ৫-১০ মিনিট আগে এখানে Room ID এবং Password দেওয়া হবে।')">🔑 Room Details</button>
-            <button class="btn-sub" onclick="openPrizeModal('${m.title}')">🏆 Prize Pool</button>
+          <!-- Winning Cash Balance -->
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-trophy"></i> WINNING CASH BALANCE</div>
+              <div class="text-xl font-black mt-1">BDT ${appState.user.winningBalance}</div>
+            </div>
+            <button onclick="openSubView('withdraw')" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-extrabold text-xs flex items-center gap-1.5 shadow active:scale-95 transition">
+              <i class="fa-solid fa-building-columns"></i> WITHDRAW
+            </button>
           </div>
 
-          <div class="countdown-strip">⏱️ STARTS IN ${m.starts}</div>
+          <!-- Deposit Cash Balance -->
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-wallet"></i> DEPOSIT CASH</div>
+              <div class="text-xl font-black mt-1">BDT ${appState.user.depositBalance}</div>
+            </div>
+            <button onclick="openSubView('add-money')" class="px-4 py-2.5 rounded-xl bg-sky-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow active:scale-95 transition">
+              <i class="fa-solid fa-circle-plus"></i> ADD MORE
+            </button>
+          </div>
+
+          <!-- Tutorial Videos -->
+          <div class="space-y-2.5 pt-2">
+            ${[
+              { en: 'HOW TO ADD MONEY?', bn: 'কিভাবে টাকা অ্যাড করবেন' },
+              { en: 'HOW TO COLLECT ROOM ID?', bn: 'কিভাবে রুম আইডি পাবেন' },
+              { en: 'HOW TO JOIN IN A MATCH?', bn: 'কিভাবে ম্যাচে জয়েন করবেন' }
+            ].map(v => `
+              <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] font-bold text-red-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span> ${v.en}</div>
+                  <div class="text-xs font-extrabold font-bengali mt-0.5">${v.bn}</div>
+                </div>
+                <button onclick="showToast('YouTube ভিডিও লিংক শীঘ্রই যুক্ত করা হবে!')" class="px-3.5 py-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-1.5 font-bengali">
+                  <i class="fa-solid fa-play"></i> ভিডিওটি দেখুন
+                </button>
+              </div>
+            `).join('')}
+          </div>
         </div>
       `;
-    }).join('');
-
-    goScreen('matchScreen');
-  }
-
-  function joinMatch(id, title, time) {
-    if (joinedMatches.includes(id)) {
-      showNotice('ইতিমধ্যে জয়েন করা আছে', 'আপনি এই ম্যাচে ইতিমধ্যে জয়েন করেছেন। My Matches ট্যাবে বিস্তারিত দেখুন।');
-      return;
     }
-    joinedMatches.push(id);
-    showNotice('সফলভাবে জয়েন হয়েছে!', `ম্যাচ ${id}-এ আপনার এন্ট্রি কনফার্ম হয়েছে। My Matches ট্যাবে গিয়ে রুম ডিটেইলস চেক করুন।`);
-    renderMyMatches();
-    const curMode = document.getElementById('modeHeading').innerText;
-    openMode(curMode);
-  }
 
-  function renderMyMatches() {
-    const box = document.getElementById('joinedListContainer');
-    if (joinedMatches.length === 0) return;
-    box.innerHTML = joinedMatches.map(id => `
-      <div class="match-card">
-        <div class="m-top">
-          <div class="m-title">NT Tour Match Entry Confirmed</div>
-          <span class="m-id">${id}</span>
+    let activeHistoryTab = 'addMoney';
+    function renderTransactionHistoryScreen(container) {
+      const items = appState.transactions[activeHistoryTab] || [];
+      container.innerHTML = `
+        <div class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="activeHistoryTab='addMoney'; renderCurrentSubView()" class="py-2 rounded-xl text-xs font-extrabold ${activeHistoryTab === 'addMoney' ? 'bg-amber-400 text-black' : 'bg-[#141927] text-gray-400'}">Add Money</button>
+            <button onclick="activeHistoryTab='matchEntry'; renderCurrentSubView()" class="py-2 rounded-xl text-xs font-extrabold ${activeHistoryTab === 'matchEntry' ? 'bg-amber-400 text-black' : 'bg-[#141927] text-gray-400'}">Match Entry</button>
+            <button onclick="activeHistoryTab='withdraw'; renderCurrentSubView()" class="py-2 rounded-xl text-xs font-extrabold ${activeHistoryTab === 'withdraw' ? 'bg-amber-400 text-black' : 'bg-[#141927] text-gray-400'}">Withdraw Transaction</button>
+          </div>
+
+          ${items.length === 0
+            ? `<div class="bg-[#141927] border border-gray-800 rounded-2xl p-10 text-center text-gray-400 text-xs font-bold">No Transaction Found</div>`
+            : `<div class="space-y-2">${items.map((tx, i) => `
+                <div class="bg-[#141927] border border-gray-800 rounded-xl p-3 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs font-bold text-gray-500">${i + 1}</span>
+                    <div>
+                      <div class="text-xs font-extrabold text-amber-400">TK ${tx.amount}</div>
+                      <div class="text-[11px] text-gray-400">${tx.date}</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs font-bold">${tx.method || tx.serial || 'NT Tour'}</div>
+                    <div class="text-[11px] font-bold ${activeHistoryTab === 'addMoney' ? 'text-emerald-400' : 'text-red-400'}">
+                      ${activeHistoryTab === 'addMoney' ? '+ credited' : '- debited'}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}</div>`
+          }
         </div>
-        <p style="font-size:12px; color:var(--gold); margin-bottom:8px;">স্ট্যাটাস: জয়েন সম্পন্ন হয়েছে ✅</p>
-        <button class="btn-sub" style="width:100%;" onclick="showNotice('Room Details (${id})', 'ম্যাচ শুরু হওয়ার ৫-১০ মিনিট আগে এখানে রুম আইডি ও পাসওয়ার্ড প্রকাশ করা হবে।')">🔑 Room ID & Password দেখুন</button>
-      </div>
-    `).join('');
-  }
-
-  // 3. Rules Data
-  const rulesSet = {
-    cs: {
-      title: "Clash Squad Match Rules (1v1 / 2v2)",
-      list: [
-        "DEFAULT COIN: 9950 | ROUND: 7 | LIMITED AMMO: NO | CHARACTER SKILL: NO | GUN ATTRIBUTE: NO",
-        "১. ম্যাচে DOUBLE VECTOR, MAG-7, TROGON, M590 চালানো যাবে না। চালালে রিওয়ার্ড বাতিল হবে।",
-        "২. গ্রেনেড, ফ্ল্যাশ, স্মোক ব্যবহার করা বা ঘরের ছাদে ওঠা সম্পূর্ণ নিষিদ্ধ।",
-        "৩. ম্যাচ টাইমের ৫-৯ মিনিট আগে পাসওয়ার্ড দেওয়া হবে। লেট করলে রিফান্ড দেওয়া হবে না।",
-        "৪. ফ্রি ফায়ার আইডি লেভেল ৫০ এর নিচে হলে কিক করা হবে এবং রিফান্ড দেওয়া হবে না।"
-      ]
-    },
-    nt4v4: {
-      title: "4v4 NT Party Headshot Tournament Rules",
-      list: [
-        "MODE: 4v4 Headshot Only | CHARACTER SKILL: NO | GUN ATTRIBUTE: NO | LOADOUT: NO",
-        "১. শুধুমাত্র হেডশট কিল গ্রহণযোগ্য হবে, বডি কিল কাউন্ট হবে না।",
-        "২. ম্যাচে গ্লুওয়াল (Gloo Wall) ফাটানো সম্পূর্ণ নিষিদ্ধ।",
-        "৩. গ্লুওয়াল দিয়ে জোনে আটকানো বা প্রতিপক্ষকে ব্লক করা যাবে না।",
-        "৪. ক্যারেক্টার স্কিল, গান অ্যাট্রিবিউট এবং লোডআউট সম্পূর্ণ অফ থাকবে।",
-        "৫. রুলস অমান্য করলে পুরো টিম ডিসকোয়ালিফাই হবে এবং কোনো রিফান্ড পাবে না।"
-      ]
-    },
-    special: {
-      title: "NT Tour Special Mode Rules",
-      list: [
-        "১. NT Tour স্পেশাল ম্যাচে এডমিনের নির্ধারিত গান ও কাস্টম সেটিংস মেনে খেলতে হবে।",
-        "২. গ্লুওয়াল ফাটানো, জোনে আটকানো বা কোনো বাগ/হ্যাক ব্যবহার করলে সাথে সাথে ব্যান করা হবে।",
-        "৩. ম্যাচ শেষ হওয়ার ৫-১০ মিনিটের মধ্যে সবার উইনিং প্রাইজ ওয়ালেটে যোগ হবে।",
-        "৪. যেকোনো বিষয়ে এডমিনের সিদ্ধান্তই চূড়ান্ত।"
-      ]
-    },
-    lw: {
-      title: "Lone Wolf Headshot Rules",
-      list: [
-        "১. শুধুমাত্র হেডশট প্রযোজ্য। গ্রেনেড বা ফ্ল্যাশ ব্যবহার করা যাবে না।",
-        "২. গ্লুওয়াল দিয়ে জোনে আটকানো বা ছাদে ওঠা নিষিদ্ধ।",
-        "৩. ম্যাচ জয়ের পর উইন স্ক্রিনশট টেলিগ্রাম সাপোর্টে পাঠাতে হবে।"
-      ]
+      `;
     }
-  };
 
-  function renderRule(key, tabBtn) {
-    if (tabBtn) {
-      document.querySelectorAll('.r-tab').forEach(t => t.classList.remove('active'));
-      tabBtn.classList.add('active');
+    // ==================== WITHDRAW SCREEN (Min 82 TK, bKash & Nagad ONLY, NT ID on Card) ====================
+    function renderWithdrawScreen(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <!-- High-Graphic Virtual Card with NT Tour & Dynamic NT ID -->
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-[#172554] via-[#1e3a8a] to-[#0f172a] border border-sky-400/30 shadow-xl relative overflow-hidden">
+            <div class="flex justify-between items-center">
+              <div class="w-9 h-7 rounded-md bg-amber-400/90 border border-amber-200"></div>
+              <span class="text-xs font-black tracking-wider text-sky-200">NT Tour</span>
+            </div>
+            <div class="my-5 text-center">
+              <div class="text-[11px] text-sky-300 font-semibold">Available Balance</div>
+              <div class="text-3xl font-black text-white mt-0.5">BDT ${appState.user.balance}</div>
+            </div>
+            <div class="flex justify-between items-center text-xs font-bold text-sky-200">
+              <span class="tracking-widest font-mono bg-black/30 px-2.5 py-1 rounded-lg border border-white/10">NT ID: #${appState.user.ntId}</span>
+              <span class="tracking-widest text-[11px]">WALLET</span>
+            </div>
+          </div>
+
+          <!-- Daily Withdraw Limit Box (Min 82 TK) -->
+          <div class="bg-[#141927] border border-amber-500/30 rounded-2xl p-3.5 space-y-3">
+            <div class="text-xs font-extrabold text-amber-400 flex items-center gap-1.5 font-bengali">
+              <i class="fa-solid fa-circle-info"></i> আজকের উইথড্র লিমিট
+            </div>
+            <p class="text-[11px] text-gray-300 font-bengali">আজ আপনি আরও 1 বার উইথড্র করতে পারবেন (সাধারণত ১-২ ঘণ্টার মধ্যে টাকা পাঠিয়ে দেওয়া হয়)</p>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-[#0d111c] p-2 rounded-xl border border-amber-500/30"><div class="text-sm font-black text-amber-400">1</div><div class="text-[10px] text-gray-400">বাকি</div></div>
+              <div class="bg-[#0d111c] p-2 rounded-xl border border-gray-800"><div class="text-sm font-black">0</div><div class="text-[10px] text-gray-400">ব্যবহৃত</div></div>
+              <div class="bg-[#0d111c] p-2 rounded-xl border border-gray-800"><div class="text-sm font-black text-emerald-400">1</div><div class="text-[10px] text-gray-400">প্রতিদিন</div></div>
+            </div>
+            <div class="text-xs font-extrabold text-amber-400 font-bengali">সর্বনিম্ন উইথড্র: ৳82</div>
+          </div>
+
+          <!-- Select Payment Method (ONLY bKash & Nagad, NO Rocket) -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-gray-300">Select Payment Method</div>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="appState.selectedWithdrawMethod='bKash'; renderCurrentSubView()" class="p-3.5 rounded-2xl border ${appState.selectedWithdrawMethod === 'bKash' ? 'border-pink-500 bg-pink-500/15' : 'border-gray-800 bg-[#141927]'} flex flex-col items-center gap-1.5 transition">
+                <span class="w-10 h-10 rounded-xl bg-pink-600 text-white font-black flex items-center justify-center text-lg">b</span>
+                <span class="text-xs font-extrabold">bKash</span>
+              </button>
+              <button onclick="appState.selectedWithdrawMethod='Nagad'; renderCurrentSubView()" class="p-3.5 rounded-2xl border ${appState.selectedWithdrawMethod === 'Nagad' ? 'border-orange-500 bg-orange-500/15' : 'border-gray-800 bg-[#141927]'} flex flex-col items-center gap-1.5 transition">
+                <span class="w-10 h-10 rounded-xl bg-orange-600 text-white font-black flex items-center justify-center text-lg">ন</span>
+                <span class="text-xs font-extrabold">Nagad</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Withdrawal Inputs -->
+          <div class="space-y-2.5">
+            <input id="wd-phone" type="tel" placeholder="Mobile Number (01XXXXXXXXX)" class="w-full bg-[#141927] border border-gray-800 rounded-xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-amber-500" />
+            <input id="wd-amount" type="number" placeholder="Amount to Withdraw (Min ৳82)" class="w-full bg-[#141927] border border-gray-800 rounded-xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-amber-500" />
+            <button onclick="processWithdraw()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm shadow-lg active:scale-95 transition">
+              Request Withdrawal
+            </button>
+          </div>
+        </div>
+      `;
     }
-    const r = rulesSet[key];
-    document.getElementById('ruleBox').innerHTML = `
-      <h3>${r.title}</h3>
-      <ul>${r.list.map(item => `<li>${item}</li>`).join('')}</ul>
-    `;
-  }
-  renderRule('cs');
 
-  // 4. Screen & Modal Controls
-  function goScreen(id, btn) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    if (btn) {
-      document.querySelectorAll('.b-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    function processWithdraw() {
+      const phone = document.getElementById('wd-phone').value.trim();
+      const amount = Number(document.getElementById('wd-amount').value);
+
+      if (!appState.selectedWithdrawMethod) {
+        showToast('Please select a payment method (bKash / Nagad)');
+        return;
+      }
+      if (!phone || phone.length < 11) {
+        showToast('সঠিক মোবাইল নম্বর দিন');
+        return;
+      }
+      if (!amount || amount < 82) {
+        openModal(`
+          <div class="text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-500 mx-auto flex items-center justify-center text-2xl"><i class="fa-solid fa-xmark"></i></div>
+            <h3 class="text-base font-extrabold text-red-400">Withdrawal Failed</h3>
+            <p class="text-xs text-gray-300 bg-red-500/10 border border-red-500/30 p-2.5 rounded-xl font-bold">The minimum withdrawal amount is ৳82</p>
+            <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold">OK</button>
+          </div>
+        `);
+        return;
+      }
+      if (appState.user.balance < amount) {
+        const shortBy = amount - appState.user.balance;
+        openModal(`
+          <div class="text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-500 mx-auto flex items-center justify-center text-2xl"><i class="fa-solid fa-xmark"></i></div>
+            <h3 class="text-base font-extrabold text-red-400">Withdrawal Failed</h3>
+            <p class="text-xs text-gray-300 bg-red-500/10 border border-red-500/30 p-3 rounded-xl font-bengali">
+              Insufficient funds. Available balance: <b>৳${appState.user.balance}</b>.<br/>
+              আরও <b>৳${shortBy}</b> ব্যালেন্স কম থাকার কারণে আপনি উইথড্র নিতে পারছেন না।
+            </p>
+            <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold">OK</button>
+          </div>
+        `);
+        return;
+      }
+
+      appState.user.balance -= amount;
+      appState.user.winningBalance = Math.max(0, appState.user.winningBalance - amount);
+      appState.transactions.withdraw.unshift({
+        amount,
+        method: appState.selectedWithdrawMethod,
+        date: new Date().toLocaleString('en-GB')
+      });
+      updateHeaderAndStats();
+      showToast('উইথড্র রিকোয়েস্ট সফল! ১-২ ঘণ্টার মধ্যে টাকা পেয়ে যাবেন।');
+      goBack();
     }
-    window.scrollTo(0, 0);
-  }
 
-  function openPrizeModal(matchTitle) {
-    document.getElementById('prizeMatchName').innerText = matchTitle;
-    document.getElementById('prizeModal').classList.add('open');
-  }
+    // ==================== ADD MONEY (DEPOSIT) FLOW ====================
+    function renderAddMoneyStep1(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-6 text-center space-y-3">
+            <div class="text-xs font-bold text-gray-400 font-bengali">কত টাকা যোগ করবেন?</div>
+            <input id="deposit-amount-input" type="number" value="${appState.selectedDepositAmount || ''}" placeholder="0" class="w-full text-center text-4xl font-black bg-transparent text-white focus:outline-none" />
+            <div id="deposit-warning" class="hidden text-xs font-bold text-red-400 font-bengali">৳10 থেকে ৳9999-এর মধ্যে পূর্ণ টাকার পরিমাণ দিন।</div>
+            <div class="text-xs font-bold text-amber-400 font-bengali">সর্বনিম্ন ৳10 - সর্বোচ্চ ৳9999</div>
 
-  function showNotice(title, body) {
-    document.getElementById('nTitle').innerText = title;
-    document.getElementById('nBody').innerText = body;
-    document.getElementById('noticeModal').classList.add('open');
-  }
+            <!-- Quick Amount Chips -->
+            <div class="grid grid-cols-4 gap-2 pt-2">
+              ${[100, 200, 500, 1000].map(amt => `
+                <button onclick="document.getElementById('deposit-amount-input').value=${amt}" class="py-2 rounded-xl bg-[#0d111c] border border-gray-800 hover:border-amber-500 text-xs font-extrabold transition">৳${amt}</button>
+              `).join('')}
+            </div>
 
-  function openWithdrawModal() {
-    document.getElementById('withdrawModal').classList.add('open');
-  }
-
-  function submitWithdraw() {
-    const num = document.getElementById('wNumber').value.trim();
-    const amt = Number(document.getElementById('wAmount').value);
-    const method = document.getElementById('wMethod').value;
-
-    if (!num || num.length < 11) {
-      alert("সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।");
-      return;
+            <button onclick="proceedToPaymentMethods()" class="w-full py-3.5 mt-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm shadow-lg font-bengali active:scale-95 transition">
+              পেমেন্ট মেথড দেখুন
+            </button>
+          </div>
+        </div>
+      `;
     }
-    if (amt < 82 || amt > 305) {
-      alert("সর্বনিম্ন ৮২ টাকা থেকে সর্বোচ্চ ৩০৫ টাকার মধ্যে পরিমাণ লিখুন।");
-      return;
+
+    function proceedToPaymentMethods() {
+      const val = Number(document.getElementById('deposit-amount-input').value);
+      if (!val || val < 10 || val > 9999) {
+        document.getElementById('deposit-warning').classList.remove('hidden');
+        return;
+      }
+      appState.selectedDepositAmount = val;
+      openSubView('add-money-methods');
     }
-    closePop('withdrawModal');
-    showNotice('উইথড্র রিকোয়েস্ট সফল!', `${method} (${num}) নাম্বারে ${amt} টাকার উইথড্র রিকোয়েস্ট পাঠানো হয়েছে। ৩০-৪০ মিনিটের মধ্যে পেমেন্ট পেয়ে যাবেন।`);
-  }
 
-  function closePop(id) {
-    document.getElementById(id).classList.remove('open');
-  }
-</script>
+    function renderAddMoneyStep2(container) {
+      const invId = 'INV' + Date.now().toString().slice(-10);
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 text-center space-y-1">
+            <div class="text-2xl font-black text-amber-400">${appState.selectedDepositAmount} BDT</div>
+            <div class="text-[11px] text-gray-400">Invoice: ${invId}</div>
+          </div>
 
+          <button onclick="goBack()" class="w-full py-3 rounded-xl bg-[#1a2234] border border-amber-500/40 text-amber-400 text-xs font-extrabold font-bengali">
+            পরিমাণ পরিবর্তন করুন
+          </button>
+
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-gray-400">Mobile Banking (Only bKash & Nagad)</div>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="openSubView('add-money-gateway', 'bKash')" class="bg-[#141927] border border-pink-500/40 rounded-2xl p-4 flex flex-col items-center gap-2 relative active:scale-95 transition">
+                <span class="absolute -top-2 bg-amber-400 text-black text-[9px] font-extrabold px-2 py-0.5 rounded-full">Recommended</span>
+                <span class="w-11 h-11 rounded-xl bg-pink-600 text-white font-black text-xl flex items-center justify-center">b</span>
+                <span class="text-xs font-extrabold">bKash</span>
+                <span class="text-[10px] text-gray-400">Payment</span>
+              </button>
+
+              <button onclick="openSubView('add-money-gateway', 'Nagad')" class="bg-[#141927] border border-orange-500/40 rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-95 transition">
+                <span class="w-11 h-11 rounded-xl bg-orange-600 text-white font-black text-xl flex items-center justify-center">ন</span>
+                <span class="text-xs font-extrabold">Nagad</span>
+                <span class="text-[10px] text-gray-400">Send Money</span>
+              </button>
+            </div>
+          </div>
+
+          <button onclick="showDepositWarningModal()" class="w-full py-2.5 text-center text-xs font-bold text-amber-400 flex items-center justify-center gap-1.5 font-bengali">
+            <i class="fa-solid fa-triangle-exclamation"></i> ডিপোজিটের গুরুত্বপূর্ণ সতর্কতা দেখুন
+          </button>
+        </div>
+      `;
+    }
+
+    function showDepositWarningModal() {
+      openModal(`
+        <div class="space-y-3 text-center">
+          <h3 class="text-sm font-extrabold text-amber-400 font-bengali flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation"></i> ডিপোজিটের গুরুত্বপূর্ণ সতর্কতা দেখুন
+          </h3>
+          <p class="text-xs text-gray-300 font-bengali leading-relaxed">
+            নির্দেশনা অনুযায়ী নির্ধারিত নম্বরে সঠিক পরিমাণ পাঠান। শুধু পূর্ণ টাকা গ্রহণ করা হয়।
+          </p>
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-amber-400 text-black text-xs font-extrabold">OK</button>
+        </div>
+      `);
+    }
+
+    function renderAddMoneyStep3(method, container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl ${method === 'bKash' ? 'bg-pink-600' : 'bg-orange-600'} text-white font-black flex items-center justify-center text-lg">${method === 'bKash' ? 'b' : 'ন'}</span>
+              <div>
+                <div class="text-sm font-extrabold">${method}</div>
+                <div class="text-xs text-amber-400 font-bold">Payment - ৳${appState.selectedDepositAmount}</div>
+              </div>
+            </div>
+            <button onclick="goBack()" class="text-xs text-amber-400 font-bold font-bengali">পরিবর্তন</button>
+          </div>
+
+          <!-- Transaction ID Input -->
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 space-y-3">
+            <div class="text-xs font-extrabold font-bengali">ট্রানজেকশন আইডি দিন</div>
+            <p class="text-[11px] text-gray-400 font-bengali">টাকা পাঠানোর পর ট্রানজেকশন আইডি দিয়ে নিচের বাটনে ক্লিক করে যাচাই করুন।</p>
+            <input id="deposit-trx-id" type="text" placeholder="ট্রানজেকশন আইডি" class="w-full bg-[#0d111c] border border-gray-700 rounded-xl px-3.5 py-3 text-xs font-bold focus:outline-none focus:border-amber-400" />
+            <button onclick="verifyDeposit('${method}')" class="w-full py-3 rounded-xl bg-amber-400 text-black font-extrabold text-xs font-bengali shadow active:scale-95 transition">
+              ট্রানজেকশন যাচাই করুন
+            </button>
+          </div>
+
+          <!-- Instructions with Empty Number Frame as requested -->
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 space-y-3">
+            <div class="text-xs font-extrabold font-bengali">কিভাবে পেমেন্ট করবেন</div>
+            <div class="text-xs text-amber-400 font-bold font-bengali">১. নিচের নম্বরে ৳${appState.selectedDepositAmount} পাঠান</div>
+            <!-- Empty Number Frame (No hardcoded phone number as requested) -->
+            <div class="bg-[#0d111c] border-2 border-dashed border-gray-700 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs text-gray-500 font-mono italic">[ নম্বর এডমিন প্যানেল থেকে যুক্ত হবে ]</span>
+              <span class="px-3 py-1.5 rounded-lg bg-gray-800 text-gray-400 text-xs font-bold font-bengali">কপি</span>
+            </div>
+            <ol class="text-[11px] text-gray-300 space-y-2 list-decimal list-inside font-bengali">
+              <li>আপনার ${method} অ্যাপ খুলে ${method === 'bKash' ? 'Payment' : 'Send Money'} নির্বাচন করুন।</li>
+              <li>প্রাপক হিসেবে উপরের নম্বরটি দিন এবং নির্ধারিত পরিমাণের পূর্ণ টাকা লিখুন।</li>
+              <li>নম্বর ও পরিমাণ মিলিয়ে আপনার পিন দিয়ে নিশ্চিত করুন।</li>
+              <li>টাকা পাঠানোর পর পাওয়া Transaction ID সংরক্ষণ করুন এবং এই পেজে যাচাই করুন।</li>
+            </ol>
+            <button onclick="showToast('নির্দেশনার ভিডিও লিংক শীঘ্রই যুক্ত হবে')" class="w-full py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 text-xs font-bold font-bengali">
+              ▶ নির্দেশনার ভিডিও দেখুন
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function verifyDeposit(method) {
+      const trx = document.getElementById('deposit-trx-id').value.trim();
+      if (!trx) {
+        showToast('অনুগ্রহ করে ট্রানজেকশন আইডি দিন');
+        return;
+      }
+      const amt = appState.selectedDepositAmount;
+      appState.user.balance += amt;
+      appState.user.depositBalance += amt;
+      appState.transactions.addMoney.unshift({
+        amount: amt,
+        method,
+        date: new Date().toLocaleString('en-GB')
+      });
+      updateHeaderAndStats();
+      showToast(`সফলভাবে ৳${amt} অ্যাড মানি সম্পন্ন হয়েছে!`);
+      switchTab('play');
+    }
+
+    // ==================== MY PROFILE SCREEN ====================
+    function renderMyProfileScreen(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase text-amber-400">Personal Account Info</h3>
+            <div class="space-y-2 text-xs">
+              <div class="bg-[#0d111c] p-3 rounded-xl border border-gray-800"><span class="text-gray-500 block text-[10px]">Username</span><b>${appState.user.username}</b></div>
+              <div class="bg-[#0d111c] p-3 rounded-xl border border-gray-800"><span class="text-gray-500 block text-[10px]">Phone Number</span><b>${appState.user.phone}</b></div>
+              <div class="bg-[#0d111c] p-3 rounded-xl border border-gray-800"><span class="text-gray-500 block text-[10px]">Gmail Account</span><b>${appState.user.email}</b></div>
+            </div>
+          </div>
+
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase text-amber-400">Change Password</h3>
+            <input type="password" placeholder="Current Password" class="w-full bg-[#0d111c] border border-gray-800 rounded-xl px-3.5 py-2.5 text-xs" />
+            <input type="password" placeholder="New Password" class="w-full bg-[#0d111c] border border-gray-800 rounded-xl px-3.5 py-2.5 text-xs" />
+            <button onclick="showToast('পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে!')" class="w-full py-2.5 rounded-xl bg-amber-500 text-black font-extrabold text-xs">Update Password</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== THEME TOGGLE + WELCOME TO NT TOUR 2.0 POPUP ====================
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      document.getElementById('theme-label').textContent = isDark ? 'Dark' : 'Light';
+      document.getElementById('theme-emoji-box').textContent = isDark ? '🌙' : '☀️';
+      const dot = document.getElementById('theme-switch-dot');
+      dot.textContent = isDark ? '🌙' : '☀️';
+      dot.style.transform = isDark ? 'translateX(20px)' : 'translateX(0px)';
+
+      // Trigger the Notice Popup on every toggle as requested
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-amber-500 font-extrabold text-sm">
+            <i class="fa-solid fa-circle-info"></i> Notice
+          </div>
+          <h3 class="text-base font-black text-gray-900 dark:text-white">WELCOME TO NT TOUR 2.0</h3>
+          <div class="text-xs text-gray-600 dark:text-gray-300 space-y-2 font-bengali leading-relaxed">
+            <p>যেকোনো সমস্যায় টেলিগ্রাম সাপোর্টে মেসেজ করবেন 🎧</p>
+            <p>➡️ বিকাশে ডিপোজিট করুন পেমেন্ট এর মাধ্যমে কোন চার্জ ছাড়াই।</p>
+            <p>1️⃣ ফ্রি-ফায়ার আইডির নাম গেম থেকে কপি করে জয়েন দিবেন ✅ রুলস বাধ্যতামূলক</p>
+            <p>3️⃣ সময় শেষে ম্যাচ এ জয়েন করবেন না আসল টাকা রিফান্ড দেওয়া হবে না 🚫</p>
+            <p>4️⃣ উইথড্র প্রতিদিন রাতে দেওয়া হয়। বেশির ভাগ সময় উইথড্র ১-২ ঘণ্টার মধ্যে দিয়ে দেওয়া হয় ✅</p>
+          </div>
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs shadow">Got it</button>
+        </div>
+      `);
+    }
+
+    // ==================== ALL RULES SCREEN ====================
+    function renderAllRulesScreen(container) {
+      container.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${categories.map(cat => `
+              <button onclick="appState.selectedRuleCategory='${cat.id}'; renderCurrentSubView()" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold ${appState.selectedRuleCategory === cat.id ? 'bg-amber-400 text-black' : 'bg-[#141927] text-gray-400 border border-gray-800'}">
+                ${cat.name}
+              </button>
+            `).join('')}
+          </div>
+          <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4">
+            <pre class="whitespace-pre-wrap font-bengali text-xs text-gray-200 leading-relaxed">${rulesData[appState.selectedRuleCategory] || rulesData['br-duo']}</pre>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== TOP PLAYERS LEADERBOARD SCREEN ====================
+    function renderTopPlayersScreen(container) {
+      const list = topPlayersData[appState.leaderboardTab] || topPlayersData.daily;
+      const p1 = list[0], p2 = list[1], p3 = list[2];
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-2 bg-[#141927] p-1.5 rounded-2xl border border-gray-800">
+            ${['daily', 'weekly', 'monthly'].map(tab => `
+              <button onclick="appState.leaderboardTab='${tab}'; renderCurrentSubView()" class="py-2 rounded-xl text-xs font-extrabold capitalize ${appState.leaderboardTab === tab ? 'bg-indigo-600 text-white shadow' : 'text-gray-400'}">${tab}</button>
+            `).join('')}
+          </div>
+
+          <!-- Top 3 Podium -->
+          <div class="grid grid-cols-3 gap-2.5 items-end text-center pt-2">
+            <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3 space-y-1">
+              <div class="text-xs font-black text-gray-400">#2</div>
+              <div class="w-11 h-11 rounded-full bg-gray-700 mx-auto flex items-center justify-center text-lg">🥈</div>
+              <div class="text-xs font-extrabold truncate">${p2.name}</div>
+              <div class="text-xs font-black text-amber-400">${p2.won} TK</div>
+              <div class="text-[10px] text-gray-500">${p2.kills} kills</div>
+            </div>
+
+            <div class="bg-gradient-to-b from-amber-500/20 to-[#141927] border border-amber-500/50 rounded-2xl p-3.5 space-y-1 shadow-lg">
+              <div class="text-xs font-black text-amber-400">#1</div>
+              <div class="w-13 h-13 rounded-full bg-amber-500/20 mx-auto flex items-center justify-center text-2xl">👑</div>
+              <div class="text-xs font-extrabold truncate">${p1.name}</div>
+              <div class="text-sm font-black text-amber-400">${p1.won} TK</div>
+              <div class="text-[10px] text-gray-400">${p1.kills} kills</div>
+            </div>
+
+            <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3 space-y-1">
+              <div class="text-xs font-black text-amber-700">#3</div>
+              <div class="w-11 h-11 rounded-full bg-gray-700 mx-auto flex items-center justify-center text-lg">🥉</div>
+              <div class="text-xs font-extrabold truncate">${p3.name}</div>
+              <div class="text-xs font-black text-amber-400">${p3.won} TK</div>
+              <div class="text-[10px] text-gray-500">${p3.kills} kills</div>
+            </div>
+          </div>
+
+          <!-- Ranked List -->
+          <div class="space-y-2">
+            ${list.slice(3).map((pl, idx) => `
+              <div class="bg-[#141927] border border-gray-800 rounded-xl px-3.5 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-black text-gray-400 w-5">${idx + 4}</span>
+                  <div>
+                    <div class="text-xs font-extrabold">${pl.name}</div>
+                    <div class="text-[11px] text-gray-400">${pl.kills} kills | ${pl.matches} matches</div>
+                  </div>
+                </div>
+                <span class="text-xs font-black text-amber-400">${pl.won} TK</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== NOTIFICATIONS SCREEN ====================
+    function renderNotificationsScreen(container) {
+      container.innerHTML = `
+        <div class="space-y-2.5">
+          ${notificationsList.map(n => `
+            <div class="bg-[#141927] border border-gray-800 rounded-2xl p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="bg-red-500/20 text-red-400 font-bold px-2 py-0.5 rounded">${n.type}</span>
+                <span class="text-gray-400">${n.time}</span>
+              </div>
+              <h4 class="text-xs font-extrabold text-amber-400 font-bengali">${n.title}</h4>
+              <p class="text-[11px] text-gray-300 font-bengali leading-relaxed">${n.body}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== PROFILE AVATAR (IMAGE / VIDEO UPLOAD) ====================
+    function handleAvatarChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const imgEl = document.getElementById('profile-avatar-img');
+      const vidEl = document.getElementById('profile-avatar-vid');
+      const headerImg = document.getElementById('header-avatar');
+
+      if (file.type.startsWith('video/')) {
+        imgEl.classList.add('hidden');
+        vidEl.classList.remove('hidden');
+        vidEl.src = url;
+        showToast('প্রোফাইল ভিডিও সেট করা হয়েছে!');
+      } else {
+        vidEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+        imgEl.src = url;
+        headerImg.src = url;
+        showToast('প্রোফাইল ছবি পরিবর্তন করা হয়েছে!');
+      }
+    }
+
+    // ==================== EXIT APP CONFIRMATION MODAL ====================
+    function openExitModal() {
+      openModal(`
+        <div class="text-center space-y-3">
+          <div class="w-11 h-11 rounded-full bg-red-500/20 text-red-500 mx-auto flex items-center justify-center text-xl"><i class="fa-solid fa-xmark"></i></div>
+          <h3 class="text-base font-extrabold">Exit App</h3>
+          <p class="text-xs text-gray-400">Are you sure you want to exit the app?</p>
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button onclick="closeModal()" class="py-2.5 rounded-xl bg-gray-800 text-xs font-bold">Cancel</button>
+            <button onclick="closeModal(); showToast('অ্যাপ থেকে বের হয়েছেন')" class="py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold">Exit</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // ==================== HELPERS (MODAL, TOAST, CLIPBOARD) ====================
+    function openModal(html) {
+      document.getElementById('custom-modal-box').innerHTML = html;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    function copyText(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(successMsg);
+    }
+
+    window.onload = initApp;
+  </script>
 </body>
 </html>
+```
