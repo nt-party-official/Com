@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="bn" class="dark">
 <head>
@@ -119,7 +118,7 @@
     <!-- ==================== MAIN CONTENT AREA ==================== -->
     <main id="main-content" class="flex-1 pb-24 overflow-y-auto no-scrollbar">
 
-      <!-- ==================== TAB 1: PLAY ==================== -->
+      <!-- ==================== TAB 1: PLAY (HOME DASHBOARD) ==================== -->
       <section id="tab-play" class="p-3.5 space-y-4">
         <!-- Promo Banner Carousel -->
         <div class="relative rounded-2xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-800">
@@ -204,6 +203,28 @@
           </div>
         </div>
 
+        <!-- 1A) LIVE MATCHES SECTION IN HOME DASHBOARD -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold tracking-wider uppercase text-red-500 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> LIVE MATCHES
+            </h2>
+            <span id="home-live-badge" class="text-[11px] bg-red-500/15 text-red-400 font-bold px-2 py-0.5 rounded-full">0 Live</span>
+          </div>
+          <div id="home-live-matches" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 1B) UPCOMING MATCHES SECTION IN HOME DASHBOARD -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold tracking-wider uppercase text-amber-500 flex items-center gap-2">
+              <i class="fa-regular fa-clock text-xs"></i> UPCOMING MATCHES
+            </h2>
+            <span id="home-upcoming-badge" class="text-[11px] bg-amber-500/15 text-amber-400 font-bold px-2 py-0.5 rounded-full">0 Upcoming</span>
+          </div>
+          <div id="home-upcoming-matches" class="space-y-2.5"></div>
+        </div>
+
         <!-- FREE FIRE Categories Grid -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
@@ -219,15 +240,21 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: MY MATCHES ==================== -->
+      <!-- ==================== TAB 2: MY MATCHES (Joined / Upcoming / Completed) ==================== -->
       <section id="tab-mymatches" class="hidden p-3.5 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold tracking-wide">MY MATCHES</h2>
           <span id="mymatches-count" class="text-xs bg-amber-500/15 text-amber-500 font-bold px-2.5 py-1 rounded-full">0 Joined</span>
         </div>
-        <div id="mymatches-list" class="space-y-3">
-          <!-- Starts empty as requested -->
+
+        <!-- Separate Tabs: Joined | Upcoming | Completed -->
+        <div class="grid grid-cols-3 gap-2 bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 p-1.5 rounded-xl">
+          <button onclick="setMyMatchesSubTab('joined')" data-mmtab="joined" class="mm-subtab-btn py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-black transition">Joined</button>
+          <button onclick="setMyMatchesSubTab('upcoming')" data-mmtab="upcoming" class="mm-subtab-btn py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">Upcoming</button>
+          <button onclick="setMyMatchesSubTab('completed')" data-mmtab="completed" class="mm-subtab-btn py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">Completed</button>
         </div>
+
+        <div id="mymatches-list" class="space-y-3"></div>
       </section>
 
       <!-- ==================== TAB 3: RESULTS ==================== -->
@@ -397,6 +424,7 @@
     const appState = {
       activeTab: 'play',
       viewStack: [],
+      myMatchesSubTab: 'joined',
       user: {
         username: 'saim2015',
         ntId: '285650',
@@ -420,7 +448,7 @@
       selectedPaymentMethod: '',
       selectedWithdrawMethod: '',
       selectedResultCategory: 'br-duo',
-      selectedRuleCategory: 'br-duo',
+      selectedRuleCategory: 'general',
       leaderboardTab: 'daily'
     };
 
@@ -440,14 +468,15 @@
 
     const matchesByCategory = {
       'br-duo': [
-        { serial: '#108973', title: 'DUO TIME II MOBILE II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন', time: '2026-11-30 at 09:00 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Duo', map: 'Bermuda', maxSlots: 48, joined: 14, countdown: '03h:54m:23s', participants: ['XF_RIHAN', 'RONG PERSON', 'MD, SIFATISL'] },
-        { serial: '#108975', title: 'DUO TIME II MOBILE II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন', time: '2026-11-30 at 09:30 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Duo', map: 'Bermuda', maxSlots: 48, joined: 8, countdown: '04h:24m:23s', participants: ['UL-TRON', 'ABN SAKIB'] }
+        { serial: '#108973', status: 'live', title: 'DUO TIME II MOBILE II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন', time: '2026-11-30 at 09:00 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Duo', map: 'Bermuda', maxSlots: 48, joined: 14, countdown: '03h:54m:23s', participants: ['XF_RIHAN', 'RONG PERSON', 'MD, SIFATISL'] },
+        { serial: '#108975', status: 'upcoming', title: 'DUO TIME II MOBILE II REGULAR || সবাই DUO এন্ট্রি করার চেষ্টা করবেন', time: '2026-11-30 at 09:30 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Duo', map: 'Bermuda', maxSlots: 48, joined: 8, countdown: '04h:24m:23s', participants: ['UL-TRON', 'ABN SAKIB'] }
       ],
       'br-solo': [
-        { serial: '#108752', title: 'Solo Time | Mobile | Regular রুম ঢুকার পর কেউ আনরেজিস্ট্রেশন প্লেয়ার ইনভাইট করবেন না', time: '2026-11-30 at 10:00 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Solo', map: 'Bermuda', maxSlots: 48, joined: 22, countdown: '04h:54m:10s', participants: ['tipusikder12', 'RR.SPEED69x!', 'Hossain.69x$'] }
+        { serial: '#108752', status: 'upcoming', title: 'Solo Time | Mobile | Regular রুম ঢুকার পর কেউ আনরেজিস্ট্রেশন প্লেয়ার ইনভাইট করবেন না', time: '2026-11-30 at 10:00 AM', winPrize: 405, perKill: 5, entryFee: 10, type: 'Solo', map: 'Bermuda', maxSlots: 48, joined: 22, countdown: '04h:54m:10s', participants: ['tipusikder12', 'RR.SPEED69x!', 'Hossain.69x$'] }
       ],
       'br-squad': Array.from({ length: 10 }, (_, i) => ({
         serial: `#1002${20 + i}`,
+        status: 'upcoming',
         title: `BR SQUAD SURVIVAL MATCH #${i + 1} || সবাই সবার SQUAD নিয়ে জয়েন করবেন`,
         time: `2026-11-30 at 0${(i % 8) + 1}:00 PM`,
         winPrize: 250,
@@ -461,25 +490,26 @@
         participants: ['EXP-ATT4CK', 'TWR JUNAID X', 'MAHIN exe!']
       })),
       'lw-headshot': [
-        { serial: '#108791', title: 'LONE WOLF 2v2 || 1.3 v 2.4 || (Headshot Only)', time: '2026-11-30 at 11:30 AM', winPrize: 100, perKill: 0, entryFee: 30, type: '2v2', map: 'Iron Cage', maxSlots: 4, joined: 2, countdown: '01h:15m:00s', participants: ['FRS.P4iNX', 'STØME'] }
+        { serial: '#108791', status: 'upcoming', title: 'LONE WOLF 2v2 || 1.3 v 2.4 || (Headshot Only)', time: '2026-11-30 at 11:30 AM', winPrize: 100, perKill: 0, entryFee: 30, type: '2v2', map: 'Iron Cage', maxSlots: 4, joined: 2, countdown: '01h:15m:00s', participants: ['FRS.P4iNX', 'STØME'] }
       ],
       'lone-wolf': [
-        { serial: '#108839', title: 'LONE WOLF || 2 V 2 || 1.3 V 2.4 || ম্যাচ এ কোনো রুলস নেই', time: '2026-11-30 at 12:00 PM', winPrize: 160, perKill: 0, entryFee: 50, type: '2v2', map: 'Iron Cage', maxSlots: 4, joined: 1, countdown: '02h:10m:00s', participants: ['TEAM_√.7'] }
+        { serial: '#108839', status: 'upcoming', title: 'LONE WOLF || 2 V 2 || 1.3 V 2.4 || ম্যাচ এ কোনো রুলস নেই', time: '2026-11-30 at 12:00 PM', winPrize: 160, perKill: 0, entryFee: 50, type: '2v2', map: 'Iron Cage', maxSlots: 4, joined: 1, countdown: '02h:10m:00s', participants: ['TEAM_√.7'] }
       ],
       'lost-to-win': [
-        { serial: '#108899', title: 'LOSS TO WIN (যে আগে ৫ টি রাউন্ড হারবে সেই উইনার) ২ জন প্লেয়ার ম্যাচ', time: '2026-11-30 at 01:00 PM', winPrize: 70, perKill: 0, entryFee: 40, type: 'Solo (1v1)', map: 'Map 1', maxSlots: 2, joined: 1, countdown: '00h:45m:12s', participants: ['vanitas'] }
+        { serial: '#108899', status: 'upcoming', title: 'LOSS TO WIN (যে আগে ৫ টি রাউন্ড হারবে সেই উইনার) ২ জন প্লেয়ার ম্যাচ', time: '2026-11-30 at 01:00 PM', winPrize: 70, perKill: 0, entryFee: 40, type: 'Solo (1v1)', map: 'Map 1', maxSlots: 2, joined: 1, countdown: '00h:45m:12s', participants: ['vanitas'] }
       ],
       'clash-squad': [
-        { serial: '#108939', title: 'CS 4V 4 || 1,3,5,7vs 2,4,6,8 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 02:30 PM', winPrize: 200, perKill: 0, entryFee: 30, type: 'Squad', map: 'Bermuda', maxSlots: 8, joined: 4, countdown: '02h:20m:00s', participants: ['Rxe-', '!!乂NARUTO!', 'fahim', 'TAMIM'] },
-        { serial: '#108940', title: 'CS 4V 4 PRO || 1,3,5,7vs 2,4,6,8 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 03:30 PM', winPrize: 320, perKill: 0, entryFee: 50, type: 'Squad', map: 'Bermuda', maxSlots: 8, joined: 2, countdown: '03h:20m:00s', participants: ['PRIME MAHIN', '111 Asil'] }
+        { serial: '#108939', status: 'upcoming', title: 'CS 4V 4 || 1,3,5,7vs 2,4,6,8 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 02:30 PM', winPrize: 200, perKill: 0, entryFee: 30, type: 'Squad', map: 'Bermuda', maxSlots: 8, joined: 4, countdown: '02h:20m:00s', participants: ['Rxe-', '!!乂NARUTO!', 'fahim', 'TAMIM'] },
+        { serial: '#108940', status: 'upcoming', title: 'CS 4V 4 PRO || 1,3,5,7vs 2,4,6,8 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 03:30 PM', winPrize: 320, perKill: 0, entryFee: 50, type: 'Squad', map: 'Bermuda', maxSlots: 8, joined: 2, countdown: '03h:20m:00s', participants: ['PRIME MAHIN', '111 Asil'] }
       ],
       'cs-1v1': [
-        { serial: '#108972', title: 'CS 1 VS 1 || 1,,v,,2,, || ছাদের উপর উঠবেন না', time: '2026-11-30 at 04:00 PM', winPrize: 80, perKill: 0, entryFee: 50, type: '1v1', map: 'Bermuda', maxSlots: 2, joined: 1, countdown: '01h:50m:00s', participants: ['LE MAHIN'] },
-        { serial: '#108974', title: 'CS 2VS 2 || 1,,3,,V,,2,,4 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 04:30 PM', winPrize: 160, perKill: 0, entryFee: 50, type: '2v2', map: 'Bermuda', maxSlots: 4, joined: 2, countdown: '02h:50m:00s', participants: ['THR VIPER', 'LE MAHIN'] }
+        { serial: '#108972', status: 'upcoming', title: 'CS 1 VS 1 || 1,,v,,2,, || ছাদের উপর উঠবেন না', time: '2026-11-30 at 04:00 PM', winPrize: 80, perKill: 0, entryFee: 50, type: '1v1', map: 'Bermuda', maxSlots: 2, joined: 1, countdown: '01h:50m:00s', participants: ['LE MAHIN'] },
+        { serial: '#108974', status: 'upcoming', title: 'CS 2VS 2 || 1,,3,,V,,2,,4 || ছাদের উপর উঠবেন না', time: '2026-11-30 at 04:30 PM', winPrize: 160, perKill: 0, entryFee: 50, type: '2v2', map: 'Bermuda', maxSlots: 4, joined: 2, countdown: '02h:50m:00s', participants: ['THR VIPER', 'LE MAHIN'] }
       ],
       'nt-special': [
         {
           serial: '#86907',
+          status: 'upcoming',
           title: 'NT TOUR SPECIAL MATCH - লিমিটেড স্লট প্রথম ৪৮ জন ঢুকতে পারবেন রুমের মধ্যে স্পেশাল ম্যাচ 🚨',
           time: '2026-12-05 at 10:00 PM',
           winPrize: 1000,
@@ -501,6 +531,7 @@
         },
         {
           serial: '#86908',
+          status: 'upcoming',
           title: 'NT TOUR SPECIAL MATCH - ১ টাকার স্পেশাল ধামাকা ম্যাচ 🚨',
           time: '2026-12-10 at 10:00 PM',
           winPrize: 1000,
@@ -524,6 +555,7 @@
       'free-match': [
         {
           serial: '#98820',
+          status: 'upcoming',
           title: 'ফ্রী ম্যাচ! রুম আইডি এবং পাসওয়ার্ড টেলিগ্রাম চ্যানেলে দেওয়া হয় তাই সকলেই টেলিগ্রাম চ্যানেলে জয়েন করে আমাদের সাথে থাকুন (লিংক শীঘ্রই যুক্ত হবে)',
           time: '2026-12-04 at 04:00 PM',
           winPrize: 200,
@@ -546,6 +578,7 @@
         },
         {
           serial: '#98821',
+          status: 'upcoming',
           title: 'ফ্রী ম্যাচ গিভওয়ে! রুম আইডি ও পাসওয়ার্ড টেলিগ্রাম চ্যানেলে দেওয়া হবে',
           time: '2026-12-11 at 04:00 PM',
           winPrize: 200,
@@ -682,8 +715,15 @@
       ]
     };
 
-    // ==================== BENGALI RULES DATA ====================
+    // ==================== BENGALI RULES DATA (GENERAL + EACH MATCH MODE) ====================
     const rulesData = {
+      'general': `NT TOUR সাধারণ নিয়মাবলী (GENERAL RULES):
+১. প্রতিটি ম্যাচ শুরুর ৫-১০ মিনিট আগে Room ID ও Password দেওয়া হবে। নির্ধারিত সময়ে রুমে প্রবেশ করতে হবে।
+২. যেকোনো ধরনের হ্যাক, প্যানেল, স্ক্রিপ্ট বা বাগ/গ্লিচ ব্যবহার করলে সাথে সাথে একাউন্ট ব্যান করা হবে।
+৩. নিজের গেম আইডির সঠিক নাম দিয়ে রেজিস্ট্রেশন করতে হবে; আনরেজিস্ট্রেশন প্লেয়ার রুমে ঢুকলে বা ইনভাইট দিলে কিক করা হবে।
+৪. নেট সমস্যা, ডিভাইস ল্যাগ বা নিজের ভুলের কারণে ম্যাচ মিস করলে বা সময় শেষে জয়েন করলে কোনো রিফান্ড দেওয়া হবে না।
+৫. একদিনে একবারের বেশি উইথড্র দেওয়া যাবে না; সর্বনিম্ন উইথড্র ৳৮২ এবং সর্বোচ্চ ৳৩০৫।
+৬. ম্যাচ শেষ হওয়ার পর ভেরিফিকেশন শেষে নির্দিষ্ট সময়ের মধ্যে উইনিং প্রাইজ ওয়ালেটে যোগ হবে এবং এডমিনের সিদ্ধান্তই চূড়ান্ত।`,
       'br-duo': `1. ম্যাচে কোনো গাড়ি চালানো যাবে না। যে গাড়ি চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না ❌\n2. ম্যাচে মধ্যে কোনো প্রকার স্নাইপার চালানো যাবে না ❌ যদি চালান তাকে ঐ ম্যাচের রেওয়ার্ড দেওয়া হবে না ❌ না ম্যাচে Female ক্যারেক্টার দিয়ে খেললে বেন খেলা যাবে না ❌ Female ক্যারেক্টার দিয়ে খেললে কোনো প্রকার রেওয়ার্ড পাবেন না ❌ BR ম্যাচ এ ৬ কিলের অধিক/বেশি করলে ডাবল এর রেওয়ার্ড দেওয়া হবে ✅\n3. ম্যাচে ডাবল ভেক্টর / শর্ট গান চালানো যাবে না ❌ যে ডাবল ভেক্টর / শর্ট গান চালাবে তাকে ঐ ম্যাচের রিওয়ার্ড দেওয়া হবে না ❌\n4. ম্যাচ টাইমের ৪-৫ মিনিট আগে পাসওয়ার্ড দেওয়া হবে ✅ কাস্টম রুমে এন্ট্রি এডমিন আপনাদের কিল দেখে ডাবল স্ক্রিন রেকর্ডিং ভিডিও দিতে হবে। তারপর রিফান্ড পাবেন ⭕ নেট সমস্যা বা সার্ভার প্রবলেম এর কারণে কেউ যদি কাস্টম রুমে জয়েন করতে না পারেন, তাহলে কোন প্রকার রিফান্ড দেওয়া হবে না ❌\n5. আপনার ফ্রি ফায়ার আইডি লেভেল ৫০ এর নিচে হলে কাস্টম রুম থেকে কিক করা হবে এবং কোন প্রকার রিফান্ড দেওয়া হবে না ❌\n6. কাস্টম রুমে ঠিক টাইমে ঢুকতে না পারলে কোন রিফান্ড পাবেন না ❌ যাতে জয়েন ব্যতীত কোন বাহিরের প্লেয়ার ইনভাইট করবেন না ❌ কাস্টম রুমের আইডি এবং পাসওয়ার্ড অন্যদের মাঝে শেয়ার করবেন না।\n7. কাস্টম রুম শেষ হওয়ার ২০-২৫ মিনিটের মধ্যে সবাই সবার রিওয়ার্ড পেয়ে যাবেন। যদি ২০-২৫ মিনিটের মধ্যে রিওয়ার্ড না পান তাহলে এক ঘণ্টা অপেক্ষা করবেন তারপর না পাইলে আমাদের টেলিগ্রামে জানাবেন ✅\n8. যদি কোনো প্লেয়ার হ্যাক বা প্যানেল ব্যবহার করে তাহলে তাকে ব্যান করা হবে ❌\n9. একদিনে একবারের বেশি উইথড্র দেওয়া যাবে না। কেউ যদি একদিনে দুইবার উইথড্র দেয় তাহলে উইথড্রর পুরো টাকা ডিপোজিট ব্যালেন্সে অ্যাড করে দেওয়া হবে ❌\n10. উইথড্র লিমিট সর্বোচ্চ ৩০৫ টাকা ✅ উইথড্র এর টাকা বিকাশ দিলে ৩০ মিনিটের মধ্যে পেয়ে যাবেন আর নগদ দিলে ২ ঘণ্টার মধ্যে পেয়ে যাবেন। পারলে সবাই বিকাশে দেওয়া চেষ্টা করবেন ✅\n11. যেকোনো সমস্যার জন্য টেলিগ্রাম সাপোর্ট মেসেজ দিবেন ✅\n12. এডমিনের সিদ্ধান্ত চূড়ান্ত সিদ্ধান্ত।`,
       'br-squad': `➡️ CHARACTER YES | ➡️ Vehicles Yes | ➡️ ALL GUN ALLOW\n✅ ম্যাচ সময়ের ২-৪ মিনিট আগে ROOM DETAILS ও পাসওয়ার্ড দেওয়া হবে ✅ সময়মতো ঢুকতে না পারলে কোন প্রকার রিফান্ড পাবেন না ❌ যদি রুম ফুল থাকে তাহলে অবজারভে যাই থাকি থাকে অবজার্ভে যাবেন ✅\n! কোন কারণ ছাড়া ভুল ক্রমে রুম থেকে কিক মারলে স্ক্রিন রেকর্ড দিতে হবে। অবশ্যই (Host Has Banned You From The Room) এই লিখা থাকা অবস্থায় স্ক্রিনশট দিয়ে দিতে না পারলে রিফান্ড দেওয়া সম্ভব না।\nID Name Stylish হলে অবশ্যই Stylish Name লিখে রেজিস্ট্রেশন করতে হবে।\n🚫 Unregistered প্লেয়ার যে ইনভাইট দিবে তাকে সহ রুম থেকে কিক দেয়া হবে। এবং ওই ম্যাচে রিফান্ড পাবেন না।\n🚫 সন্দেহজনক User কে কোন নোটিশ ছাড়াই BAN করা হবে।\n🚫 কোন প্রকার Glitch ব্যবহার করলে BAN করা হবে\n🚫 কোনো পিসি প্লেয়ার গ্রহণযোগ্য না।\n🚫 ম্যাচে জয়েন করার পরে কোনো ধরনের রিফান্ড করা হবে না।\n> কাস্টম রুমে জয়েন করার পরে কারো কোনো SERVER PROBLEM/NETWORK ISSUE হলে তার দায়িত্ব "NT TOUR" কর্তৃপক্ষ দায়ী থাকবে না। এবং কোন প্রকার রিফান্ড পাবেন না।`,
       'lw-headshot': `DEFAULT COIN : unlimited | ROUND : 5 | LIMITED AMMO : YES ✅ | CHARACTER SKILL: NO ❌ | GUN ABILITY : NO ❌\n১. ম্যাচে সব গান চালানো যাবে LONE WOLF কোন রুলস নেই।\n২. ম্যাচ টাইমের ২-৪ মিনিট আগে পাসওয়ার্ড দেওয়া হবে। নেট সমস্যা বা সার্ভার প্রবলেম এর কারণে কেউ যদি কাস্টম রুমে জয়েন করতে না পারেন, তাহলে রিফান্ড দেওয়া হবে না\n👉 ম্যাচে ৪ জনের মধ্যে যদি ১ জন প্লেয়ার না আসে তাহলে ১/১ হবে আর যেই প্লেয়ার খেলবে না তাকে রিফান্ড দেওয়া হবে\n৩. ম্যাচে যদি (2 VS 2) হয় তাহলে ১ নাম্বার রেজিস্ট্রেশন প্লেয়ার এর সাথে ৩ নাম্বার রেজিস্ট্রেশন প্লেয়ার খেলবে এবং ২ নাম্বার রেজিস্ট্রেশন প্লেয়ার এর সাথে ৪ নাম্বার রেজিস্ট্রেশন প্লেয়ার খেলবে।\n৪. CS/LONE WOLF ম্যাচ শেষ হওয়ার পর যে টিম উইন হবে সাথে সাথে সাপোর্টে স্ক্রিনশট দিবেন। কাস্টম রুম শেষ হওয়ার ১০-২০ মিনিটের মধ্যে সবাই সবার রিওয়ার্ড পেয়ে যাবেন।`,
@@ -744,6 +784,7 @@
 
     // ==================== INITIALIZATION & UI UPDATERS ====================
     function initApp() {
+      renderHomeLiveAndUpcoming();
       renderCategoriesGrid();
       renderResultsTabs();
       renderResultsList();
@@ -779,6 +820,73 @@
       }, 3500);
     }
 
+    // ==================== HOME DASHBOARD LIVE & UPCOMING MATCHES ====================
+    function getFlattenedMatches() {
+      const list = [];
+      Object.entries(matchesByCategory).forEach(([catId, arr]) => {
+        arr.forEach((m, idx) => {
+          list.push({ ...m, catId, idx });
+        });
+      });
+      return list;
+    }
+
+    function renderHomeMatchMiniCard(m, tagType) {
+      const isJoined = appState.joinedMatches.some(jm => jm.serial === m.serial);
+      const badgeCls = tagType === 'live'
+        ? 'bg-red-600 text-white'
+        : 'bg-amber-500/20 text-amber-400';
+
+      return `
+        <div onclick="openSubView('match-details', { catId: '${m.catId}', idx: ${m.idx} })" class="bg-white dark:bg-[#141927] border ${tagType === 'live' ? 'border-red-500/40' : 'border-gray-200 dark:border-gray-800'} hover:border-amber-500/50 rounded-xl p-3 shadow-sm cursor-pointer transition">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${badgeCls}">${tagType.toUpperCase()}</span>
+                <span class="text-[11px] font-bold text-gray-400">${m.serial}</span>
+              </div>
+              <h4 class="text-xs font-bold truncate font-bengali text-gray-900 dark:text-white">${m.title}</h4>
+              <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">${m.time}</p>
+            </div>
+            <button onclick="event.stopPropagation(); openSubView('match-details', { catId: '${m.catId}', idx: ${m.idx} })" class="shrink-0 ${isJoined ? 'bg-emerald-600 text-white' : 'bg-amber-500 hover:bg-amber-400 text-black'} text-[11px] font-extrabold px-3 py-1.5 rounded-lg transition">
+              ${isJoined ? 'Joined' : 'Details'}
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 bg-gray-100 dark:bg-[#0e121d] rounded-lg p-2 text-center text-[11px]">
+            <div><span class="text-[10px] text-gray-500 block">WIN PRIZE</span><strong class="text-amber-400">${m.winPrize} TK</strong></div>
+            <div><span class="text-[10px] text-gray-500 block">PER KILL</span><strong>${m.perKill} TK</strong></div>
+            <div><span class="text-[10px] text-gray-500 block">ENTRY FEE</span><strong class="text-emerald-400">${m.entryFee === 0 ? 'FREE' : m.entryFee + ' TK'}</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeLiveAndUpcoming() {
+      const all = getFlattenedMatches();
+      const liveMatches = all.filter(m => m.status === 'live');
+      const upcomingMatches = all.filter(m => m.status !== 'live').slice(0, 3);
+
+      const liveBadge = document.getElementById('home-live-badge');
+      const upBadge = document.getElementById('home-upcoming-badge');
+      const liveContainer = document.getElementById('home-live-matches');
+      const upContainer = document.getElementById('home-upcoming-matches');
+
+      if (liveBadge) liveBadge.textContent = `${liveMatches.length} Live`;
+      if (upBadge) upBadge.textContent = `${all.filter(m => m.status !== 'live').length} Upcoming`;
+
+      if (liveContainer) {
+        liveContainer.innerHTML = liveMatches.length
+          ? liveMatches.map(m => renderHomeMatchMiniCard(m, 'live')).join('')
+          : `<div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-xl p-3 text-xs text-gray-500 text-center font-bengali">এই মুহূর্তে কোনো লাইভ ম্যাচ নেই</div>`;
+      }
+
+      if (upContainer) {
+        upContainer.innerHTML = upcomingMatches.length
+          ? upcomingMatches.map(m => renderHomeMatchMiniCard(m, 'upcoming')).join('')
+          : `<div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-xl p-3 text-xs text-gray-500 text-center font-bengali">আপকামিং ম্যাচ শিগগিরই আসছে</div>`;
+      }
+    }
+
     // ==================== NAVIGATION ====================
     function switchTab(tabId) {
       appState.activeTab = tabId;
@@ -799,6 +907,7 @@
           : 'nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-500 dark:text-gray-400 transition';
       });
 
+      if (tabId === 'play') renderHomeLiveAndUpcoming();
       if (tabId === 'mymatches') renderMyMatches();
       if (tabId === 'results') renderResultsList();
       updateHeaderAndStats();
@@ -1073,6 +1182,7 @@
       }
 
       updateHeaderAndStats();
+      renderHomeLiveAndUpcoming();
       renderCurrentSubView();
       showToast(`সফলভাবে ${m.serial} ম্যাচে জয়েন সম্পন্ন হয়েছে!`);
     }
@@ -1184,39 +1294,91 @@
       `;
     }
 
-    // ==================== MY MATCHES SCREEN ====================
+    // ==================== MY MATCHES SCREEN (Joined / Upcoming / Completed) ====================
+    function setMyMatchesSubTab(subTab) {
+      appState.myMatchesSubTab = subTab;
+      document.querySelectorAll('.mm-subtab-btn').forEach(btn => {
+        const active = btn.dataset.mmtab === subTab;
+        btn.className = `mm-subtab-btn py-1.5 rounded-lg text-xs transition ${active ? 'font-extrabold bg-amber-500 text-black' : 'font-bold text-gray-400 hover:text-white'}`;
+      });
+      renderMyMatches();
+    }
+
+    function getFlattenedCompletedMatches() {
+      const list = [];
+      Object.entries(resultsData).forEach(([catId, arr]) => {
+        arr.forEach((r, idx) => {
+          list.push({ ...r, catId, idx });
+        });
+      });
+      return list;
+    }
+
     function renderMyMatches() {
       const listEl = document.getElementById('mymatches-list');
       document.getElementById('mymatches-count').textContent = `${appState.joinedMatches.length} Joined`;
+      const mode = appState.myMatchesSubTab;
 
-      if (appState.joinedMatches.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-8 text-center space-y-2">
-            <div class="w-14 h-14 rounded-full bg-gray-800 text-gray-500 mx-auto flex items-center justify-center text-2xl">
-              <i class="fa-solid fa-gamepad"></i>
+      if (mode === 'joined') {
+        if (appState.joinedMatches.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-8 text-center space-y-2">
+              <div class="w-14 h-14 rounded-full bg-gray-800 text-gray-500 mx-auto flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <h3 class="text-sm font-extrabold">কোনো ম্যাচে জয়েন করা হয়নি</h3>
+              <p class="text-xs text-gray-500 font-bengali">আপনি যখন Play ট্যাব থেকে কোনো ম্যাচে জয়েন করবেন, তখন সেটি অটোমেটিক এখানে যুক্ত হবে।</p>
+              <button onclick="switchTab('play')" class="mt-2 px-5 py-2 rounded-xl bg-amber-500 text-black text-xs font-extrabold">ম্যাচ দেখুন</button>
             </div>
-            <h3 class="text-sm font-extrabold">কোনো ম্যাচে জয়েন করা হয়নি</h3>
-            <p class="text-xs text-gray-500 font-bengali">আপনি যখন Play ট্যাব থেকে কোনো ম্যাচে জয়েন করবেন, তখন সেটি অটোমেটিক এখানে যুক্ত হবে।</p>
-            <button onclick="switchTab('play')" class="mt-2 px-5 py-2 rounded-xl bg-amber-500 text-black text-xs font-extrabold">ম্যাচ দেখুন</button>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = appState.joinedMatches.map((jm, idx) => `
+          <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow relative">
+            <span class="absolute top-3 right-3 bg-sky-500/20 text-sky-400 text-[11px] font-extrabold px-2 py-0.5 rounded">TK ${jm.entryFee}</span>
+            <div class="flex items-start gap-3 pr-14">
+              <span class="text-sm font-black text-gray-400 mt-1">${idx + 1}</span>
+              <div>
+                <h3 class="text-xs font-extrabold text-emerald-400 font-bengali">${jm.title}</h3>
+                <p class="text-[11px] text-gray-400 mt-1">${jm.time}</p>
+                <p class="text-xs font-bold mt-1">Won Amount: <span class="text-amber-400">${jm.wonAmount} TK</span></p>
+              </div>
+            </div>
+            <span class="absolute bottom-3 right-3 text-xs font-bold text-gray-500">${jm.serial}</span>
           </div>
-        `;
-        return;
+        `).join('');
+      } else if (mode === 'upcoming') {
+        const upcoming = getFlattenedMatches().filter(m => m.status !== 'live');
+        listEl.innerHTML = upcoming.map(m => `
+          <div onclick="openSubView('match-details', { catId: '${m.catId}', idx: ${m.idx} })" class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow space-y-2 cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">UPCOMING</span>
+              <span class="text-xs font-bold text-gray-400">${m.serial}</span>
+            </div>
+            <h3 class="text-xs font-extrabold font-bengali">${m.title}</h3>
+            <div class="flex items-center justify-between text-[11px] text-gray-400 pt-1">
+              <span>${m.time}</span>
+              <span class="text-amber-400 font-bold">Entry: ${m.entryFee} TK</span>
+            </div>
+          </div>
+        `).join('');
+      } else if (mode === 'completed') {
+        const completed = getFlattenedCompletedMatches();
+        listEl.innerHTML = completed.map(r => `
+          <div onclick="openSubView('result-details', { catId: '${r.catId}', idx: ${r.idx} })" class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow space-y-2 cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">COMPLETED</span>
+              <span class="text-xs font-bold text-gray-400">${r.serial}</span>
+            </div>
+            <h3 class="text-xs font-extrabold font-bengali">${r.title}</h3>
+            <div class="flex items-center justify-between text-[11px] text-gray-400 pt-1">
+              <span>${r.time}</span>
+              <span class="text-emerald-400 font-bold">Prize Pool: ${r.prizePool} TK</span>
+            </div>
+          </div>
+        `).join('');
       }
-
-      listEl.innerHTML = appState.joinedMatches.map((jm, idx) => `
-        <div class="bg-white dark:bg-[#141927] border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow relative">
-          <span class="absolute top-3 right-3 bg-sky-500/20 text-sky-400 text-[11px] font-extrabold px-2 py-0.5 rounded">TK ${jm.entryFee}</span>
-          <div class="flex items-start gap-3 pr-14">
-            <span class="text-sm font-black text-gray-400 mt-1">${idx + 1}</span>
-            <div>
-              <h3 class="text-xs font-extrabold text-emerald-400 font-bengali">${jm.title}</h3>
-              <p class="text-[11px] text-gray-400 mt-1">${jm.time}</p>
-              <p class="text-xs font-bold mt-1">Won Amount: <span class="text-amber-400">${jm.wonAmount} TK</span></p>
-            </div>
-          </div>
-          <span class="absolute bottom-3 right-3 text-xs font-bold text-gray-500">${jm.serial}</span>
-        </div>
-      `).join('');
     }
 
     // ==================== RESULTS SCREEN & LEADERBOARD ====================
@@ -1305,7 +1467,7 @@
             </div>
           </div>
 
-          <!-- ALL PLAYERS LIST -->
+          <!-- ALL PLAYERS LIST (Position, Winner, Kills, Won) -->
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-bold text-gray-400 px-1">
               <span>All players</span>
@@ -1314,10 +1476,10 @@
             ${res.players.map((pl, idx) => `
               <div class="bg-[#141927] border border-gray-800 rounded-xl px-3.5 py-3 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                  <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'} font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
+                  <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'} font-extrabold text-xs flex items-center justify-center">#${idx + 1}</span>
                   <div>
                     <div class="text-xs font-extrabold">${pl.name}</div>
-                    <div class="text-[11px] text-gray-400">${pl.kills} kills</div>
+                    <div class="text-[11px] text-gray-400">Position #${idx + 1} • ${pl.kills} kills</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1741,19 +1903,23 @@
       `);
     }
 
-    // ==================== ALL RULES SCREEN ====================
+    // ==================== ALL RULES SCREEN (GENERAL + EACH MATCH MODE) ====================
     function renderAllRulesScreen(container) {
+      const ruleTabs = [
+        { id: 'general', name: 'সাধারণ নিয়ম (General)' },
+        ...categories
+      ];
       container.innerHTML = `
         <div class="space-y-3">
           <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            ${categories.map(cat => `
-              <button onclick="appState.selectedRuleCategory='${cat.id}'; renderCurrentSubView()" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold ${appState.selectedRuleCategory === cat.id ? 'bg-amber-400 text-black' : 'bg-[#141927] text-gray-400 border border-gray-800'}">
-                ${cat.name}
+            ${ruleTabs.map(tab => `
+              <button onclick="appState.selectedRuleCategory='${tab.id}'; renderCurrentSubView()" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold ${appState.selectedRuleCategory === tab.id ? 'bg-amber-400 text-black' : 'bg-[#141927] text-gray-400 border border-gray-800'}">
+                ${tab.name}
               </button>
             `).join('')}
           </div>
           <div class="bg-[#141927] border border-gray-800 rounded-2xl p-4">
-            <pre class="whitespace-pre-wrap font-bengali text-xs text-gray-200 leading-relaxed">${rulesData[appState.selectedRuleCategory] || rulesData['br-duo']}</pre>
+            <pre class="whitespace-pre-wrap font-bengali text-xs text-gray-200 leading-relaxed">${rulesData[appState.selectedRuleCategory] || rulesData['general']}</pre>
           </div>
         </div>
       `;
@@ -1907,4 +2073,3 @@
   </script>
 </body>
 </html>
-```
